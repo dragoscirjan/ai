@@ -20,7 +20,7 @@ The parent assigns the current worktree, branch, and exact writable paths. Worke
 
 Require delegation authority from the user's request or applicable project instructions. Honor its task or session scope. Installing or discovering this skill does not authorize delegation, edits, experiments, installations, or publication. Each worker inherits the task's approval gates and permission ceiling.
 
-Check the available child-agent tools for asynchronous launch, completion notification, status, cancellation, and output artifacts. Check live inspection and steering separately. Read [harness guidance](references/harnesses.md) for Pi, Claude Code, or an unfamiliar runtime before the first launch. Use only capabilities present in this session. Do not install extensions or alter permissions without approval.
+Check the available child-agent tools for asynchronous launch, completion notification, status, cancellation, and output artifacts. Check live inspection and steering separately. Read only the guide for the active harness before the first launch: [Pi](references/harnesses/pi.md), [Claude Code](references/harnesses/claude-code.md), or [OpenCode and unlisted harnesses](references/harnesses/other.md). Do not load the other harness guides. Use only capabilities present in this session. Do not install extensions or alter permissions without approval.
 
 If background execution or completion delivery is unavailable, explain the limitation and ask for an execution-mode decision. A failed launch is a blocker, not permission to start a foreground worker, an alternate CLI, or a long parent-owned job. Preserve the run state and any partial changes before an authorized retry.
 

@@ -46,7 +46,7 @@ Use [`background-agents`](/skills/background-agents) when the operator or projec
 
 The main agent assigns the current worktree, branch, and exact writable paths. Workers do not create, switch, or remove worktrees or branches, and they do not commit. The main agent schedules one writer per directory, including tests and builds that write files. It reviews each handoff before assigning the next writer. Independent read-only work can run in parallel when its inputs remain stable.
 
-Confirm asynchronous execution and completion notification before launching. Keep a durable task record and return concise handoffs with evidence and artifact paths. Tell the user how to inspect, steer, or stop workers using the installed runtime. A live observer is not an interactive worker session. The skill documents Pi and Claude Code capabilities; other runtimes need capability checks, not invented commands.
+Confirm asynchronous execution and completion notification before launching. Keep a durable task record and return concise handoffs with evidence and artifact paths. Tell the user how to inspect, steer, or stop workers using the installed runtime. A live observer is not an interactive worker session. Load only the skill's reference for the active harness. Pi and Claude Code have separate guides; OpenCode and unlisted runtimes use a capability-check guide rather than invented commands.
 
 Delegation is an execution choice, not a mandatory step between planning and coding. A task list or skill installation alone does not authorize launching workers. If background support is unavailable or launch fails, report it and ask for an execution-mode decision rather than silently blocking the main conversation.
 
