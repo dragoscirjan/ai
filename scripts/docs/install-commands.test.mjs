@@ -113,15 +113,15 @@ test("all maintained overviews have usage and independent pinned install example
 
 test("no other skill depends on or hands off to the personal instruction skill", () => {
   const pages = generatedPages();
-  for (const entry of catalog().skills.filter((item) => item.name !== "sync-my-agents")) {
-    assert.ok(!entry.prerequisites.includes("sync-my-agents"), entry.name);
+  for (const entry of catalog().skills.filter((item) => item.name !== "sync-my-agents-md")) {
+    assert.ok(!entry.prerequisites.includes("sync-my-agents-md"), entry.name);
     assert.equal(Object.hasOwn(notes[entry.name], "companions"), false, entry.name);
-    assert.ok(!pages.get(`skills/${entry.name}.md`).includes("/skills/sync-my-agents"), entry.name);
+    assert.ok(!pages.get(`skills/${entry.name}.md`).includes("/skills/sync-my-agents-md"), entry.name);
   }
   for (const recipe of workflows)
     if (
-      recipe.steps.some((step) => step.skill === "sync-my-agents") ||
-      recipe.optional.includes("sync-my-agents")
+      recipe.steps.some((step) => step.skill === "sync-my-agents-md") ||
+      recipe.optional.includes("sync-my-agents-md")
     )
       assert.equal(
         recipe.id,
@@ -148,7 +148,7 @@ test("startup and reader guidance hard-stop on missing instructions and require 
   );
   assert.match(
     policy,
-    /Do not add `sync-my-agents` as another skill's prerequisite, companion, handoff, or recovery step/,
+    /Do not add `sync-my-agents-md` as another skill's prerequisite, companion, handoff, or recovery step/,
   );
   assert.match(policy, /Invoke it only when the user explicitly requests instruction maintenance/);
   assert.match(

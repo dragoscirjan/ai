@@ -42,7 +42,7 @@ When a change modifies the Node.js CLI or shared catalog:
 - Verify the CLI never edits `AGENTS.md` or referenced instruction documents, never registers personal agent commands, and creates no custom manager-owned lock or apply-plan protocol.
 - Keep documentation renderer caching and provenance validation independent of the removed manager. Test unsafe source paths, links, and incomplete downloads without network access.
 
-When a change modifies `sync-my-agents`:
+When a change modifies `sync-my-agents-md`:
 
 - Verify user-only invocation, no declared skill dependencies, and instruction-document-only scope.
 - Verify evidence gathering, unresolved-decision clarification, exact diff approval, preservation of existing policy, and explicit handling of missing referenced documents.

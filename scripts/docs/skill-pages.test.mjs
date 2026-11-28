@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { catalog, groups, localInstructions, root } from "./data.mjs";
@@ -36,9 +36,9 @@ const expected = {
     "excalidraw",
     "archify",
   ],
-  "agentic-work": ["writing-for-agents", "sync-my-agents"],
-  utility: ["init-project", "isolated-workspace", "cleanup-workspaces"],
-  unpolished: ["instruction-maintenance", "subagent-orchestration"],
+  "agentic-work": ["writing-for-agents", "sync-my-agents-md"],
+  utility: ["init-project", "isolated-workspace", "cleanup-workspaces", "background-agents"],
+  unpolished: ["instruction-maintenance"],
 };
 
 test("documentation uses the owner's six groups, external memberships and utility initializer", () => {
@@ -52,6 +52,80 @@ test("documentation uses the owner's six groups, external memberships and utilit
   const documented = groups.flatMap((group) => group.skills);
   assert.equal(documented.length, new Set(documented).size);
   assert.deepEqual(new Set(documented), new Set(catalog().skills.map((entry) => entry.name)));
+});
+
+test("background workers replace orchestration routing without requiring specialist definitions", () => {
+  const text = localInstructions("background-agents");
+  assert.match(text, /launch asynchronously/i);
+  assert.match(text, /yield the turn/i);
+  assert.match(text, /general-purpose workers/i);
+  assert.match(text, /at most three workers and two reviewers/);
+  assert.match(text, /Prohibit child delegation/);
+  assert.match(text, /durable task/);
+  assert.match(text, /inspection/);
+  assert.match(text, /failed launch is a blocker/i);
+  assert.match(text, /final acceptance/);
+  assert.doesNotMatch(text, /^requires:/m);
+  const routing = readFileSync(join(root, "AGENTS.md"), "utf8");
+  assert.match(routing, /\.agents\/skills\/utility\/background-agents\/SKILL\.md/);
+  assert.doesNotMatch(routing, /subagent-orchestration/);
+  assert.equal(catalog().byName.has("subagent-orchestration"), false);
+  const page = generatedPages().get("skills/background-agents.md");
+  assert.match(page, /asynchronous runtime support/);
+  assert.match(page, /unsupported inspection or steering/);
+});
+
+test("background writers use parent-owned current-worktree assignments", () => {
+  const text = localInstructions("background-agents");
+  assert.match(text, /The parent assigns the current worktree, branch, and exact writable paths/);
+  assert.match(text, /Workers must not create, switch, or remove worktrees or branches/);
+  assert.match(text, /references\/write-ownership\.md/);
+  const directory = join(root, ".agents/skills/utility/background-agents");
+  const ownership = readFileSync(join(directory, "references/write-ownership.md"), "utf8");
+  assert.match(ownership, /one active writer per working directory/i);
+  assert.match(ownership, /Tests, builds, formatters, and generators that write/);
+  assert.match(ownership, /The parent owns commits/);
+  assert.match(ownership, /before assigning the next writer/);
+  assert.doesNotMatch(
+    text + ownership,
+    /one isolated sibling workspace|--lane-|temporary-lane cleanup/,
+  );
+  const pi = readFileSync(join(directory, "references/harnesses/pi.md"), "utf8");
+  const claude = readFileSync(join(directory, "references/harnesses/claude-code.md"), "utf8");
+  assert.match(pi, /worktree: false/);
+  assert.match(claude, /Do not request `isolation: worktree`/);
+  const entry = catalog().byName.get("background-agents");
+  assert.equal(entry.safety, "bounded-child-agents-and-parent-owned-writes");
+  assert.ok(
+    entry.runtime.includes(
+      "Writable workers require a parent-assigned working directory and exclusive write ownership.",
+    ),
+  );
+  const page = generatedPages().get("skills/background-agents.md");
+  assert.match(page, /parent-assigned paths/);
+  assert.doesNotMatch(page, /Writable lanes require|isolated write ownership/);
+});
+
+test("background harness guidance selects one guide without loading other runtimes", () => {
+  const text = localInstructions("background-agents");
+  const directory = join(root, ".agents/skills/utility/background-agents");
+  assert.match(text, /Read only the guide for the active harness/);
+  assert.match(text, /Do not load the other harness guides/);
+  assert.doesNotMatch(text, /references\/harnesses\.md/);
+  const references = [...text.matchAll(/\]\((references\/harnesses\/[^)]+)\)/g)].map(
+    (match) => match[1],
+  );
+  for (const name of ["pi", "claude-code", "other"])
+    assert.ok(references.includes(`references/harnesses/${name}.md`), name);
+  for (const reference of references) assert.ok(existsSync(join(directory, reference)), reference);
+  assert.equal(existsSync(join(directory, "references/harnesses.md")), false);
+  const pi = readFileSync(join(directory, "references/harnesses/pi.md"), "utf8");
+  const claude = readFileSync(join(directory, "references/harnesses/claude-code.md"), "utf8");
+  const other = readFileSync(join(directory, "references/harnesses/other.md"), "utf8");
+  assert.doesNotMatch(pi, /code\.claude\.com|^## Claude Code/m);
+  assert.doesNotMatch(claude, /subagents_enable|pi-subagents/);
+  assert.match(other, /Inspect the available tools/);
+  assert.match(other, /Do not invent commands/);
 });
 
 test("goal-based navigation keeps every existing recipe reachable without changing its URL", () => {
@@ -97,7 +171,7 @@ test("each skill page has exactly one command selecting only its own catalog ski
 });
 
 test("instruction review is explicit, evidence-based, and separate from installation", () => {
-  const page = generatedPages().get("skills/sync-my-agents.md");
+  const page = generatedPages().get("skills/sync-my-agents-md.md");
   assert.match(page, /Inspect project evidence/);
   assert.match(page, /show exact diffs before editing/);
   assert.match(page, /Do not install skills or impose a template bundle/);
@@ -119,7 +193,7 @@ test("required instructions have separate install links instead of widening the 
   const pages = generatedPages();
   assert.match(pages.get("skills/coding-with-rules.md"), /\/skills\/coding#install-this-skill/);
   assert.match(pages.get("skills/research.md"), /\/skills\/grilling#install-this-skill/);
-  assert.match(pages.get("skills/sync-my-agents.md"), /personal installation/);
+  assert.match(pages.get("skills/sync-my-agents-md.md"), /personal installation/);
 });
 
 test("installation commands reject broadened selection and quote source arguments", () => {

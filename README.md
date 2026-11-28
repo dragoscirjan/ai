@@ -4,7 +4,7 @@ This repository contains reusable skills, instructions, configuration assets, an
 
 ## Synchronize skills
 
-The Node.js CLI installs skills. The separate `sync-my-agents` skill maintains project instructions. Neither operation launches the other.
+The Node.js CLI installs skills. The separate `sync-my-agents-md` skill maintains project instructions. Neither operation launches the other.
 
 The root `package.json` maps the `sync-skills` executable to [`scripts/skills/sync.mjs`](scripts/skills/sync.mjs). It reads the [shared catalog](catalog/skill-catalog.yaml) and runs its pinned Skills CLI commands. Node.js 24, npm/npx, and Git are required.
 
@@ -36,11 +36,11 @@ Relative output paths are resolved under `--target`; absolute output paths must 
 
 ## Maintain agent instructions
 
-Invoke [`sync-my-agents`](.agents/skills/agentic-work/sync-my-agents/SKILL.md) explicitly to review `AGENTS.md` and the instruction documents it references, such as `CONTRIBUTING.md` and `VALIDATION.md`. It gathers evidence, asks about unresolved decisions, shows exact diffs, and applies only approved changes.
+Invoke [`sync-my-agents-md`](.agents/skills/agentic-work/sync-my-agents-md/SKILL.md) explicitly to generate or update project instructions from project evidence and bundled templates. Only `AGENTS.md` is mandatory. Supporting documents are selected by their templates and prepared before the entry-point files. The skill asks about unresolved decisions, shows exact diffs, and applies only approved changes.
 
-Here, dependencies mean instruction documents, not skill prerequisites. The skill never installs skills or imposes a fixed document bundle. See its [skill overview](.agents/skills/agentic-work/sync-my-agents/README.md).
+Here, dependencies mean instruction documents, not skill prerequisites. The skill never installs skills or imposes a fixed document bundle. See its [skill overview](.agents/skills/agentic-work/sync-my-agents-md/README.md).
 
-`sync-my-agents` is available in project checklists and for explicit personal installation with `--scope personal`. Installing it never invokes it or authorizes instruction edits.
+`sync-my-agents-md` is available in project checklists and for explicit personal installation with `--scope personal`. Installing it never invokes it or authorizes instruction edits.
 
 The combined `sync-my-skills` manager is removed. Existing installations, personal command registrations, and legacy locks in other projects are not migrated or deleted automatically. The agreed split is tracked in [issue #95](https://github.com/dragoscirjan/ai/issues/95); merged [PR #96](https://github.com/dragoscirjan/ai/pull/96) describes the earlier implementation.
 
@@ -143,7 +143,7 @@ python3 -B -m unittest discover -s .github/scripts -p 'test_*.py' -v
 
 - [`.agents/skills/`](.agents/skills/) contains categorized skill sources.
 - [`docs/`](docs/index.md) contains task guides, catalog references, and maintenance instructions.
-- [`templates/`](templates/README.md) contains reusable project instruction templates and their population contract.
+- [Instruction templates](.agents/skills/agentic-work/sync-my-agents-md/templates/) contain the skill's authoring rules and project instruction layouts.
 - [`AGENTS.md`](AGENTS.md) contains the small startup routing and safety contract for agents.
 - [`CLAUDE.md`](CLAUDE.md) imports `AGENTS.md` for Claude Code.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) contains contribution policy loaded before actionable change planning.

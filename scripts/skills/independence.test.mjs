@@ -19,7 +19,7 @@ for (const [label, body] of [
   ["optional companion", "Optionally use `code-review`."],
   ["negated peer", "`scaffold` is not a dependency."],
   ["plain negated peer", "This does not require scaffold."],
-  ["sync skill handoff", "Next run `sync-my-agents`."],
+  ["sync skill handoff", "Next run `sync-my-agents-md`."],
   ["Pi invocation", "/skill:code-review Inspect the changes."],
   ["Skill tool invocation", '`Skill("scaffold")`'],
   ["example helper import", '```js\nimport helper from "../coding-with-rules/helper.mjs";\n```'],
