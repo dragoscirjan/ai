@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -44,8 +44,8 @@ test("catalog covers every tracked/local skill and six shared groups", () => {
   assert.equal(c.skills.length, 28);
   assert.equal(Object.keys(c.groups).length, 6);
   assert.equal(c.byName.has("sync-my-skills"), false);
-  assert.equal(c.byName.get("sync-my-agents").scope, "both");
-  assert.deepEqual(c.byName.get("sync-my-agents").prerequisites, []);
+  assert.equal(c.byName.get("sync-my-agents-md").scope, "both");
+  assert.deepEqual(c.byName.get("sync-my-agents-md").prerequisites, []);
   assert.deepEqual(closure(["coding-with-rules"], c), ["coding", "coding-with-rules"]);
 });
 for (const [label, text] of [
@@ -95,20 +95,58 @@ test("Archify 3.3.2 is pinned with complete legal records and no extra skill dep
     ],
   );
 });
-test("instruction maintenance remains user-only with no skill prerequisites", () => {
-  const text = readFileSync(
-    join(PACKAGE_ROOT, ".agents/skills/agentic-work/sync-my-agents/SKILL.md"),
-    "utf8",
-  );
-  const meta = frontmatter(text, "sync-my-agents");
+test("instruction synchronization keeps workflow in the skill and content guidance in templates", () => {
+  const directory = join(PACKAGE_ROOT, ".agents/skills/agentic-work/sync-my-agents-md");
+  const text = readFileSync(join(directory, "SKILL.md"), "utf8");
+  const meta = frontmatter(text, "sync-my-agents-md");
+
   assert.equal(meta["disable-model-invocation"], true);
   assert.equal(meta.requires, undefined);
-  assert.match(text, /Dependencies in this workflow are instruction documents/);
-  assert.match(text, /Do not install skills or resolve their installation prerequisites/);
-  assert.match(text, /Show every affected path and its exact diff/);
-  assert.match(text, /Obtain explicit approval/);
-  assert.match(text, /Do not impose a fixed document bundle/);
+  assert.equal((text.match(/^\d+\. /gm) ?? []).length, 2);
+  assert.ok(text.includes("templates/*.template.md"));
+  assert.match(text, /relative to this skill/);
+  assert.doesNotMatch(
+    text,
+    /starting with the authoring instructions in|^# Authoring instructions$|^## This output$/m,
+  );
+  assert.doesNotMatch(text, /templates\/README\.md/);
+
+  for (const requirement of [
+    "Only `AGENTS.md` is mandatory.",
+    "ask whether to keep or delete",
+    "exact diff",
+    "explicit approval",
+    "Use no remote substitutes.",
+    "No change is a valid result.",
+  ]) {
+    assert.ok(text.includes(requirement), requirement);
+  }
+
+  const templates = join(directory, "templates");
+  const names = readdirSync(templates).filter((name) => name.endsWith(".template.md"));
+
+  assert.ok(names.includes("AGENTS.template.md"));
+  assert.throws(() => readFileSync(join(templates, "README.md"), "utf8"), { code: "ENOENT" });
+
+  for (const name of names) {
+    const template = readFileSync(join(templates, name), "utf8");
+    assert.doesNotMatch(
+      template,
+      /^# (?:Authoring instructions|Output)$|Generation contract|Generation prerequisites?:|Applicability:/im,
+      name,
+    );
+    for (const [, field] of template.matchAll(/\{\{([A-Z_]+)\}\}/g)) {
+      assert.match(template, new RegExp(`<!-- ${field}: [^\\n]+ -->`), `${name}: ${field}`);
+    }
+  }
 });
+test("the old instruction skill name is deprecated without an automatic migration", () => {
+  const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT);
+  assert.equal(c.byName.has("sync-my-agents"), false);
+  assert.deepEqual(c.deprecations["sync-my-agents"].replacements, ["sync-my-agents-md"]);
+  assert.match(c.deprecations["sync-my-agents"].reason, /Do not migrate or remove/);
+});
+
 test("YAML size and nesting are bounded", () => {
   assert.throws(() => parseYaml("x".repeat(1024 * 1024 + 1)), /size/);
   assert.throws(() => parseYaml("[".repeat(45) + "0" + "]".repeat(45)), /nested/);
@@ -244,7 +282,7 @@ test("ambiguous source URLs and missing personal global scope are rejected", (t)
     () =>
       loadCatalog(
         changed(t, (c) => {
-          c.skills["sync-my-agents"].install.argv.pop();
+          c.skills["sync-my-agents-md"].install.argv.pop();
         }),
       ),
     /catalogued source/,

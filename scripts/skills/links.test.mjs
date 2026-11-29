@@ -145,7 +145,7 @@ test("custom and personal outputs use their actual destination layouts", (t) => 
       "[Delegate](../background-agents/SKILL.md)",
     );
   }
-  const f = fixture(t, { skills: ["sync-my-agents"], scope: "personal" });
+  const f = fixture(t, { skills: ["sync-my-agents-md"], scope: "personal" });
   assert.match(
     rewriteMarkdown("[Guide](../../../../docs/guide/install.md)", { ...f, file: "README.md" }).text,
     new RegExp(`/blob/${ref}/docs/guide/install.md`),

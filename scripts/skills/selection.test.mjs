@@ -86,19 +86,19 @@ test("project checklist includes the user-only instruction maintenance skill che
     prompts: {
       checkbox: async (config) => {
         assert.equal(
-          config.choices.find((choice) => choice.value === "sync-my-agents").checked,
+          config.choices.find((choice) => choice.value === "sync-my-agents-md").checked,
           true,
         );
-        return ["sync-my-agents"];
+        return ["sync-my-agents-md"];
       },
       confirm: async () => true,
     },
     install: async (plan) => {
       installed = plan;
-      return ["sync-my-agents"];
+      return ["sync-my-agents-md"];
     },
   });
-  assert.deepEqual(installed.selected, ["sync-my-agents"]);
+  assert.deepEqual(installed.selected, ["sync-my-agents-md"]);
   assert.equal(installed.entries[0].argv.includes("--global"), false);
 });
 test("each selected category gets its own checklist and unchecked skills stay out", async (t) => {
@@ -171,7 +171,7 @@ test("personal scope only offers personal skills from the category", async (t) =
       checkbox: async (config) => {
         assert.deepEqual(
           config.choices.map((choice) => choice.value),
-          ["sync-my-agents"],
+          ["sync-my-agents-md"],
         );
         return [];
       },

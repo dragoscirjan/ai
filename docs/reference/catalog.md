@@ -37,7 +37,7 @@ The [YAML catalog](https://github.com/dragoscirjan/ai/blob/main/catalog/skill-ca
 | [`scaffold`](/skills/scaffold) | Authored here | optional |
 | [`specify`](/skills/specify) | Authored here | optional |
 | [`background-agents`](/skills/background-agents) | Authored here | optional |
-| [`sync-my-agents`](/skills/sync-my-agents) | Authored here | optional |
+| [`sync-my-agents-md`](/skills/sync-my-agents-md) | Authored here | optional |
 | [`systematic-debugging`](/skills/systematic-debugging) | Upstream-derived; maintained here | optional |
 | [`tdd`](/skills/tdd) | Upstream-derived; maintained here | optional |
 | [`unslop`](/skills/unslop) | Upstream-only; approved external setup | recommended |

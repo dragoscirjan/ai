@@ -22,7 +22,7 @@ groups:
   agentic-work:
     title: Agentic work
     summary: "Maintain project instructions and write agent-facing guidance."
-    skills: [writing-for-agents, sync-my-agents]
+    skills: [writing-for-agents, sync-my-agents-md]
   utility:
     title: Utility
     summary: "Run background agents, initialize projects, isolate changes, and clean approved workspaces."
@@ -740,12 +740,12 @@ skills:
       - path: .agents/skills/utility/background-agents/LICENSE
         target: LICENSE
         spdx: MIT
-  sync-my-agents:
+  sync-my-agents-md:
     kind: authored
-    description: Review AGENTS.md and referenced instruction documents, then apply only approved changes.
+    description: Generate or update AGENTS.md and selected instruction documents from project evidence and maintained templates.
     source:
       type: local
-      path: .agents/skills/agentic-work/sync-my-agents
+      path: .agents/skills/agentic-work/sync-my-agents-md
     scope: both
     category: agent-instructions
     selection: optional
@@ -760,9 +760,9 @@ skills:
           -y,
           skills@1.7.4,
           add,
-          https://github.com/dragoscirjan/ai/tree/main/.agents/skills/agentic-work/sync-my-agents,
+          https://github.com/dragoscirjan/ai/tree/main/.agents/skills/agentic-work/sync-my-agents-md,
           --skill,
-          sync-my-agents,
+          sync-my-agents-md,
         ]
     legal:
       - path: LICENSE
@@ -1064,13 +1064,18 @@ deprecations:
     reason:
       Language and extension guidance is now selected on demand by coding-with-rules. Retain or remove this exact
       installation only after approval.
-  sync-agent-assets:
-    replacements: [sync-my-agents]
+  sync-my-agents:
+    replacements: [sync-my-agents-md]
     reason:
-      The combined manager is retired. Use the Node.js CLI for skill installation and sync-my-agents only
+      Renamed to sync-my-agents-md for template-based instruction-document synchronization. Do not migrate or remove
+      an existing installation automatically.
+  sync-agent-assets:
+    replacements: [sync-my-agents-md]
+    reason:
+      The combined manager is retired. Use the Node.js CLI for skill installation and sync-my-agents-md only
       for instruction documents. Do not migrate or remove an existing installation automatically.
   sync-my-skills:
-    replacements: [sync-my-agents]
+    replacements: [sync-my-agents-md]
     reason:
-      The combined manager is retired. Use the Node.js CLI for skill installation and sync-my-agents only
+      The combined manager is retired. Use the Node.js CLI for skill installation and sync-my-agents-md only
       for instruction documents. Do not migrate or remove an existing installation automatically.

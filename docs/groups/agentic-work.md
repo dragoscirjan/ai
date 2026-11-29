@@ -14,9 +14,9 @@ Writing documents for agents. Use when creating or editing skills, or modifying 
 
 **Choose it when:** The reader is an agent: you are authoring or revising skills, prompts, agent instructions, or their reference documents.
 
-## [`sync-my-agents`](/skills/sync-my-agents)
+## [`sync-my-agents-md`](/skills/sync-my-agents-md)
 
-Review AGENTS.md and referenced instruction documents, then apply only approved changes.
+Generate or update AGENTS.md and selected instruction documents from project evidence and maintained templates.
 
 **Choose it when:** You explicitly want to review AGENTS.md and its referenced instruction documents.
 

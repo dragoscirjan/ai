@@ -168,7 +168,7 @@ for (const [agent, scope, root] of [
   for (const stale of [false, true])
     test(`native ${agent} ${scope} output normalizes safely with stale canonical=${stale}`, async (t) => {
       const f = fixture(t),
-        name = scope === "personal" ? "sync-my-agents" : "coding";
+        name = scope === "personal" ? "sync-my-agents-md" : "coding";
       const plan = buildPlan(
         options(f.target, { skills: [name], agents: [agent], scope, overwrite: stale }),
         catalog,
@@ -201,16 +201,16 @@ test("mixed personal agents distinguish universal output from customized final p
     };
   const plan = buildPlan(
     options(f.target, {
-      skills: ["sync-my-agents"],
+      skills: ["sync-my-agents-md"],
       scope: "personal",
       agents: ["opencode", "claude-code"],
     }),
     catalog,
     { home: f.home, env },
   );
-  const canonical = join(f.home, ".agents/skills/sync-my-agents"),
-    claude = join(env.CLAUDE_CONFIG_DIR, "skills/sync-my-agents"),
-    opencode = join(env.XDG_CONFIG_HOME, "opencode/skills/sync-my-agents");
+  const canonical = join(f.home, ".agents/skills/sync-my-agents-md"),
+    claude = join(env.CLAUDE_CONFIG_DIR, "skills/sync-my-agents-md"),
+    opencode = join(env.XDG_CONFIG_HOME, "opencode/skills/sync-my-agents-md");
   assert.deepEqual(plan.entries[0].nativeDestinations, [canonical, claude]);
   await executePlan(plan, {
     confirmed: true,
@@ -225,12 +225,12 @@ test("mixed personal agents distinguish universal output from customized final p
 });
 test("a native projection inside the canonical folder is blocked before any installation", (t) => {
   const f = fixture(t),
-    env = { CLAUDE_CONFIG_DIR: join(f.home, ".agents/skills/sync-my-agents") };
+    env = { CLAUDE_CONFIG_DIR: join(f.home, ".agents/skills/sync-my-agents-md") };
   assert.throws(
     () =>
       buildPlan(
         options(f.target, {
-          skills: ["sync-my-agents"],
+          skills: ["sync-my-agents-md"],
           scope: "personal",
           agents: ["claude-code"],
           overwrite: true,
@@ -246,7 +246,7 @@ test("a custom Claude directory equal to the canonical root needs no self-projec
   const f = fixture(t),
     env = { CLAUDE_CONFIG_DIR: join(f.home, ".agents") };
   const plan = buildPlan(
-    options(f.target, { skills: ["sync-my-agents"], scope: "personal", agents: ["claude-code"] }),
+    options(f.target, { skills: ["sync-my-agents-md"], scope: "personal", agents: ["claude-code"] }),
     catalog,
     { home: f.home, env },
   );
@@ -357,11 +357,11 @@ test("verification rejects an undeclared skill recommendation in a freshly acqui
         await installer(plan)(argv);
         writeFileSync(
           join(plan.entries[0].destinations[0], "README.md"),
-          "Next run `sync-my-agents`.",
+          "Next run `sync-my-agents-md`.",
         );
       },
     }),
-    /Undeclared skill reference.*sync-my-agents/,
+    /Undeclared skill reference.*sync-my-agents-md/,
   );
 });
 test("planning resolves prerequisite order and explicit agent commands without writes", (t) => {
@@ -384,9 +384,9 @@ test("category expansion includes project-compatible dual-scope instruction main
       f.context,
     );
   assert.deepEqual(plan.excludedByScope, []);
-  assert.deepEqual(plan.selected, ["writing-for-agents", "sync-my-agents"]);
+  assert.deepEqual(plan.selected, ["writing-for-agents", "sync-my-agents-md"]);
   assert.equal(
-    plan.entries.find((entry) => entry.name === "sync-my-agents").argv.includes("--global"),
+    plan.entries.find((entry) => entry.name === "sync-my-agents-md").argv.includes("--global"),
     false,
   );
   assert.deepEqual(plan.blocked, []);
@@ -394,12 +394,12 @@ test("category expansion includes project-compatible dual-scope instruction main
 test("personal scope explicitly adds global installation without changing default project scope", (t) => {
   const f = fixture(t),
     plan = buildPlan(
-      { target: f.target, skills: ["sync-my-agents"], scope: "personal", agents: ["pi"] },
+      { target: f.target, skills: ["sync-my-agents-md"], scope: "personal", agents: ["pi"] },
       catalog,
       f.context,
     );
   assert.ok(plan.entries[0].argv.includes("--global"));
-  assert.deepEqual(plan.entries[0].destinations, [join(f.home, ".agents/skills/sync-my-agents")]);
+  assert.deepEqual(plan.entries[0].destinations, [join(f.home, ".agents/skills/sync-my-agents-md")]);
   assert.throws(
     () =>
       buildPlan(options(f.target, { skills: ["coding"], scope: "personal" }), catalog, f.context),
@@ -601,7 +601,7 @@ test("personal destinations reject relative config and symlinked home ancestors"
   symlinkSync(f.home, alias, "dir");
   assert.throws(
     () =>
-      buildPlan(options(f.target, { skills: ["sync-my-agents"], scope: "personal" }), catalog, {
+      buildPlan(options(f.target, { skills: ["sync-my-agents-md"], scope: "personal" }), catalog, {
         home: alias,
         env: {},
       }),

@@ -51,7 +51,7 @@ Write technical documentation and explanations, or create editable and interacti
 Maintain project instructions and write agent-facing guidance.
 
 - [`writing-for-agents`](/skills/writing-for-agents) — Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
-- [`sync-my-agents`](/skills/sync-my-agents) — Review AGENTS.md and referenced instruction documents, then apply only approved changes.
+- [`sync-my-agents-md`](/skills/sync-my-agents-md) — Generate or update AGENTS.md and selected instruction documents from project evidence and maintained templates.
 
 ## [Utility](/groups/utility)
 
