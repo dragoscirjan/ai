@@ -1,6 +1,6 @@
 # Install skills and maintain instructions separately
 
-Use the Node.js CLI to install skills. Use `sync-my-agents` only when you explicitly want instruction-document changes. Neither operation requires or automatically launches the other.
+Use the Node.js CLI to install skills. Use `sync-my-agents-md` only when you explicitly want instruction-document changes. Neither operation requires or automatically launches the other.
 
 ## Run the Node.js CLI
 
@@ -123,14 +123,14 @@ This acquires only the named skill. Raw Skills CLI commands do not automatically
 Install the separate user-invoked skill only when wanted:
 
 ```sh
-npx -y skills@1.7.4 add https://github.com/dragoscirjan/ai/tree/main/.agents/skills/agentic-work/sync-my-agents --skill sync-my-agents
+npx -y skills@1.7.4 add https://github.com/dragoscirjan/ai/tree/main/.agents/skills/agentic-work/sync-my-agents-md --skill sync-my-agents-md
 ```
 
-Use a published ref containing that skill. The command above installs into the project. The wrapper also includes `sync-my-agents` in the Agentic work checklist by default. To install personally, use explicit `--skill sync-my-agents --scope personal --agent pi` with the wrapper, or add `--global` to the direct command. Personal scope is never inferred from a category selection. Installing the skill does not invoke it, run setup, or authorize instruction edits.
+Use a published ref containing that skill. The command above installs into the project. The wrapper also includes `sync-my-agents-md` in the Agentic work checklist by default. To install personally, use explicit `--skill sync-my-agents-md --scope personal --agent pi` with the wrapper, or add `--global` to the direct command. Personal scope is never inferred from a category selection. Installing the skill does not invoke it, run setup, or authorize instruction edits.
 
-Invoke `sync-my-agents` and identify the project and requested instruction work. It follows relevant document references, inspects evidence, clarifies material unknowns, and presents exact diffs. Approve those diffs separately before editing. It preserves existing policy and custom instructions and does not impose a template bundle.
+Invoke `sync-my-agents-md` and identify the project and requested instruction work. It follows relevant document references, inspects evidence, clarifies material unknowns, and presents exact diffs. Approve those diffs separately before editing. It preserves existing policy and custom instructions and does not impose a template bundle.
 
-Dependencies here mean instruction documents, not skill installation prerequisites. Missing required skills stop the affected phase; `sync-my-agents` never installs them. A review that finds no necessary change leaves documents untouched.
+Dependencies here mean instruction documents, not skill installation prerequisites. Missing required skills stop the affected phase; `sync-my-agents-md` never installs them. A review that finds no necessary change leaves documents untouched.
 
 ## Migrate from the combined manager
 

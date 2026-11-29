@@ -25,7 +25,7 @@ Stop before the gated phase if a required document or skill is unavailable. Do n
 
 Use skill frontmatter descriptions to select task-specific skills; do not preload every skill. Before applying a selected skill, inspect its frontmatter and resolve its `requires` skills recursively in array order, then apply the selected skill. Names may resolve to local skills or installed external skills registered in `catalog/skill-catalog.yaml`. A catalog entry identifies a source; it does not count as an installed requirement or authorize fetching it. Stop on cycles. If a selected skill or one of its declared requirements is not installed, stop the task. List the missing skills and ask the user to install them. Do not fetch, install, synchronize, substitute, or continue without those instructions. Resume only after the user confirms installation and availability is verified. Requirements load instructions, not authority to act. The declaration format is defined in `CONTRIBUTING.md`.
 
-Skill installation is a separate, explicitly requested CLI operation. Do not add `sync-my-agents` as another skill's prerequisite, companion, handoff, or recovery step. Invoke it only when the user explicitly requests instruction maintenance. The catalog's storage location does not create a skill dependency.
+Skill installation is a separate, explicitly requested CLI operation. Do not add `sync-my-agents-md` as another skill's prerequisite, companion, handoff, or recovery step. Invoke it only when the user explicitly requests instruction maintenance. The catalog's storage location does not create a skill dependency.
 
 ## Skill discovery
 
@@ -35,6 +35,7 @@ Before proposing a skill solution in this project, including revisions to curren
 - https://github.com/obra/superpowers/tree/main/skills/
 - https://github.com/cursor/plugins/
 - https://github.com/vercel-labs/skills
+- https://github.com/affaan-m/ECC
 
 Read relevant skill instructions, compare them with local capabilities, and explain what to reuse, adapt, or write anew. Report unavailable sources; do not treat an unsuccessful search as evidence that no suitable skill exists.
 

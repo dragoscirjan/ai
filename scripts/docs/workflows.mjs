@@ -57,9 +57,9 @@ export const workflows = [
       { tool: "sync-skills", label: "Install selected skills", kind: "work" },
       { tool: "sync-skills", label: "Verify files and notices", kind: "work" },
     ],
-    optional: ["isolated-workspace", "sync-my-agents", "instruction-maintenance"],
+    optional: ["isolated-workspace", "sync-my-agents-md", "instruction-maintenance"],
     limit:
-      "Use the Node.js CLI for installation. Existing destinations require explicit overwrite approval; unsupported semantic adaptations stop installation. Instruction review is a separate, explicitly requested sync-my-agents operation, not an installation step.",
+      "Use the Node.js CLI for installation. Existing destinations require explicit overwrite approval; unsupported semantic adaptations stop installation. Instruction review is a separate, explicitly requested sync-my-agents-md operation, not an installation step.",
   },
   {
     id: "initialize-a-project",

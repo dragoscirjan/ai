@@ -304,13 +304,13 @@ test("custom output rejects symlinked paths and non-directory roots", (t) => {
 });
 test("personal catalogue entries can be copied without global installation", async (t) => {
   const f = fixture(t),
-    plan = planFor(f, { scope: "personal", skills: ["sync-my-agents"] }),
+    plan = planFor(f, { scope: "personal", skills: ["sync-my-agents-md"] }),
     workspaces = [];
   assert.equal(plan.entries[0].argv.includes("--global"), false);
-  assert.deepEqual(plan.entries[0].destinations, [join(f.target, "skills/sync-my-agents")]);
+  assert.deepEqual(plan.entries[0].destinations, [join(f.target, "skills/sync-my-agents-md")]);
   await executePlan(plan, { confirmed: true, fetcher, run: installer(plan, workspaces) });
   assert.equal(existsSync(join(f.home, ".agents")), false);
-  assert.equal(existsSync(join(f.target, "skills/sync-my-agents/SKILL.md")), true);
+  assert.equal(existsSync(join(f.target, "skills/sync-my-agents-md/SKILL.md")), true);
 });
 test("verified plugin output contains flat portable skill folders and preserves metadata", async (t) => {
   const f = fixture(t),

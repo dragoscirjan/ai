@@ -36,7 +36,7 @@ const expected = {
     "excalidraw",
     "archify",
   ],
-  "agentic-work": ["writing-for-agents", "sync-my-agents"],
+  "agentic-work": ["writing-for-agents", "sync-my-agents-md"],
   utility: ["init-project", "isolated-workspace", "cleanup-workspaces", "background-agents"],
   unpolished: ["instruction-maintenance"],
 };
@@ -171,7 +171,7 @@ test("each skill page has exactly one command selecting only its own catalog ski
 });
 
 test("instruction review is explicit, evidence-based, and separate from installation", () => {
-  const page = generatedPages().get("skills/sync-my-agents.md");
+  const page = generatedPages().get("skills/sync-my-agents-md.md");
   assert.match(page, /Inspect project evidence/);
   assert.match(page, /show exact diffs before editing/);
   assert.match(page, /Do not install skills or impose a template bundle/);
@@ -193,7 +193,7 @@ test("required instructions have separate install links instead of widening the 
   const pages = generatedPages();
   assert.match(pages.get("skills/coding-with-rules.md"), /\/skills\/coding#install-this-skill/);
   assert.match(pages.get("skills/research.md"), /\/skills\/grilling#install-this-skill/);
-  assert.match(pages.get("skills/sync-my-agents.md"), /personal installation/);
+  assert.match(pages.get("skills/sync-my-agents-md.md"), /personal installation/);
 });
 
 test("installation commands reject broadened selection and quote source arguments", () => {
