@@ -15,11 +15,7 @@
 ## Implementation and tests
 
 - Prefer adequate existing project code, platform features, and maintained modules over writing replacements. Use custom code when reuse cannot meet the requirements or would add more integration and maintenance work. Keep the solution complete and the reuse/build rationale proportional to risk.
-- Before adopting third-party code, use the project-root `PERMITED_LICENSES.md`. If absent, use an available installed fallback list. Treat an unreadable project policy or missing list as a blocker. Preserve project restrictions and configured checks. Resolve policy conflicts before affected adoption.
-
-  Confirm the component/version, intended use, modification and distribution, applicable grants, and relevant embedded/transitive code. Resolve dual-license choices explicitly. The terms must allow proprietary code to remain private without separately negotiated permission. Refer unknown, incompatible, or ambiguous terms to the owner. Apply only approved project-specific exceptions.
-
-  Retain required notices and attribution. Record changes and honor downstream, patent, and trademark conditions where applicable. A license identifier or passing metadata check does not establish compliance for the whole product. Use existing authorized checks. License eligibility grants neither installation approval nor permission to change project policy or enforcement.
+- Before adopting third-party code, use the project-root `PERMITED_LICENSES.md`. If absent, use an available installed fallback list. Preserve project restrictions and checks; resolve missing or unreadable lists, conflicts, and unclear terms with the owner before adoption. Confirm selected grants, including dual-license choices, cover the component/version, relevant embedded/transitive code, and intended use, modification, and distribution without requiring proprietary source disclosure or negotiated permission. Honor required notices, attribution, change records, and downstream, patent, and trademark conditions. Use only approved exceptions and authorized checks; list membership or passing checks do not prove product compliance. License eligibility grants neither installation approval nor permission to change project policy or enforcement.
 
 <!-- IMPLEMENTATION_AND_TESTS: Project conventions, invariants, test organization, compatibility requirements, and canonical guidance. Identify policy ownership, configured checks, approved project-specific exceptions, and unresolved inputs. -->
 {{IMPLEMENTATION_AND_TESTS}}
