@@ -14,7 +14,14 @@
 
 ## Implementation and tests
 
-<!-- IMPLEMENTATION_AND_TESTS: Project conventions, invariants, test organization, compatibility requirements, and canonical guidance. Require minimum-sufficient changes and a reuse/build rationale proportional to risk. Identify the applicable PERMITED_LICENSES.md or existing canonical dependency/license policy, its scope and precedence, and configured checks. Record any available installed fallback policy and unresolved policy inputs. Preserve existing restrictions and approval gates. Surface unresolved terms or conflicts before affected adoption. Reference detailed procedures in their canonical home. -->
+- Prefer adequate existing project code, platform features, and maintained modules over writing replacements. Use custom code when reuse cannot meet the requirements or would add more integration and maintenance work. Keep the solution complete and the reuse/build rationale proportional to risk.
+- Before adopting third-party code, use the project-root `PERMITED_LICENSES.md`. If absent, use an available installed fallback list. Treat an unreadable project policy or missing list as a blocker. Preserve project restrictions and configured checks. Resolve policy conflicts before affected adoption.
+
+  Confirm the component/version, intended use, modification and distribution, applicable grants, and relevant embedded/transitive code. Resolve dual-license choices explicitly. The terms must allow proprietary code to remain private without separately negotiated permission. Refer unknown, incompatible, or ambiguous terms to the owner. Apply only approved project-specific exceptions.
+
+  Retain required notices and attribution. Record changes and honor downstream, patent, and trademark conditions where applicable. A license identifier or passing metadata check does not establish compliance for the whole product. Use existing authorized checks. License eligibility grants neither installation approval nor permission to change project policy or enforcement.
+
+<!-- IMPLEMENTATION_AND_TESTS: Project conventions, invariants, test organization, compatibility requirements, and canonical guidance. Identify policy ownership, configured checks, approved project-specific exceptions, and unresolved inputs. -->
 {{IMPLEMENTATION_AND_TESTS}}
 
 ## Configuration

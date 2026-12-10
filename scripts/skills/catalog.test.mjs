@@ -140,6 +140,46 @@ test("instruction synchronization keeps workflow in the skill and content guidan
     }
   }
 });
+test("license defaults stay data-only and contributor rules are emitted outside placeholders", () => {
+  const coding = join(PACKAGE_ROOT, ".agents/skills/coding/coding");
+  assert.deepEqual(
+    readFileSync(join(coding, "PERMITED_LICENSES.md"), "utf8").trim().split(/\r?\n/),
+    [
+      "- 0BSD",
+      "- Apache-2.0",
+      "- BSD-2-Clause",
+      "- BSD-3-Clause",
+      "- BlueOak-1.0.0",
+      "- CC-BY-3.0",
+      "- CC-BY-4.0",
+      "- CC0-1.0",
+      "- ISC",
+      "- MIT",
+      "- Python-2.0",
+      "- Unlicense",
+    ],
+  );
+  const template = readFileSync(
+    join(
+      PACKAGE_ROOT,
+      ".agents/skills/agentic-work/sync-my-agents-md/templates/CONTRIBUTING.template.md",
+    ),
+    "utf8",
+  ).replace(/<!--[\s\S]*?-->/g, "");
+  assert.match(template, /^- Prefer .*maintained modules over writing replacements\./m);
+  assert.match(
+    template,
+    /^- Before adopting third-party code, use the project-root `PERMITED_LICENSES\.md`\./m,
+  );
+  assert.match(
+    template,
+    /License eligibility grants neither installation approval nor permission to change project policy or enforcement\./,
+  );
+  assert.match(
+    readFileSync(join(coding, "SKILL.md"), "utf8"),
+    /Prefer adequate existing project code, platform features, and maintained modules over writing replacements\./,
+  );
+});
 test("the old instruction skill name is deprecated without an automatic migration", () => {
   const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT);
   assert.equal(c.byName.has("sync-my-agents"), false);
