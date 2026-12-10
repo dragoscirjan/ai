@@ -175,10 +175,12 @@ test("license defaults stay data-only and contributor rules are emitted outside 
     template,
     /License eligibility grants neither installation approval nor permission to change project policy or enforcement\./,
   );
+  const instructions = readFileSync(join(coding, "SKILL.md"), "utf8");
   assert.match(
-    readFileSync(join(coding, "SKILL.md"), "utf8"),
+    instructions,
     /Prefer adequate existing project code, platform features, and maintained modules over writing replacements\./,
   );
+  assert.doesNotMatch(instructions, /PERMITED_LICENSES\.md/);
 });
 test("the old instruction skill name is deprecated without an automatic migration", () => {
   const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT);

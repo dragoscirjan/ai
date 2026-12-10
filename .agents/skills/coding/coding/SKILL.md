@@ -38,7 +38,7 @@ Continue when the design covers the known requirements without speculative mecha
 - Use domain names and focused functions/modules.
 - Make state changes and side effects visible. Preserve module and API invariants.
 - Handle errors where context or recovery is available; propagate failures rather than discarding them.
-- Before introducing third-party code or changing how it is used, check its licenses against the project-root `PERMITED_LICENSES.md`, or the [bundled list](PERMITED_LICENSES.md) when absent. Check fit, compatibility, security, and integration evidence. Follow project policy and resolve material unknowns or conflicts before affected adoption.
+- Check third-party code for fit, compatibility, security, and integration cost. Follow project policy and resolve material unknowns or conflicts before adoption.
 - Comment decisions, constraints, and non-obvious risks rather than narrating obvious code.
 - Preserve public API compatibility unless its change is approved.
 - Remove dead code introduced by this change while leaving unrelated cleanup out of scope.
