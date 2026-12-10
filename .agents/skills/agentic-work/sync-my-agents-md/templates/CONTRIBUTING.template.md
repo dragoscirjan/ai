@@ -1,4 +1,5 @@
 <!-- PROJECT_NAME: Verified project name. -->
+
 # Contributing to {{PROJECT_NAME}}
 
 ## Contribution workflow
@@ -13,7 +14,7 @@
 
 ## Implementation and tests
 
-<!-- IMPLEMENTATION_AND_TESTS: Project conventions, invariants, test organization, compatibility requirements, and canonical guidance. -->
+<!-- IMPLEMENTATION_AND_TESTS: Project conventions, invariants, test organization, compatibility requirements, and canonical guidance. Require minimum-sufficient changes and a reuse/build rationale proportional to risk. Identify the applicable PERMITED_LICENSES.md or existing canonical dependency/license policy, its scope and precedence, and configured checks. Record any available installed fallback policy and unresolved policy inputs. Preserve existing restrictions and approval gates. Surface unresolved terms or conflicts before affected adoption. Reference detailed procedures in their canonical home. -->
 {{IMPLEMENTATION_AND_TESTS}}
 
 ## Configuration

@@ -19,7 +19,7 @@ Use established architecture, terminology, tools, and conventions unless unsafe 
 
 ## 2. Choose the design
 
-Use principles to answer concrete design questions:
+Check whether the requirement is already met or unnecessary. Prefer adequate project code and platform features. For material functionality or a new dependency, compare reuse with a direct implementation. Choose by required behavior and total integration and maintenance cost. A small readable helper can cost less than a new package. Assess maintenance from support, relevant fixes, and compatibility rather than release age alone. Keep the rationale proportional to risk.
 
 - KISS favors the simplest design covering known requirements and failure modes.
 - YAGNI keeps hypothetical extension points and generalized infrastructure out of the change.
@@ -38,7 +38,7 @@ Continue when the design covers the known requirements without speculative mecha
 - Use domain names and focused functions/modules.
 - Make state changes and side effects visible. Preserve module and API invariants.
 - Handle errors where context or recovery is available; propagate failures rather than discarding them.
-- Use standard-library features when sufficient and keep new dependencies justified.
+- Before introducing or changing third-party code use, apply the project-root `PERMITED_LICENSES.md`, or the [bundled policy](PERMITED_LICENSES.md) when absent. Check fit, compatibility, security, and integration evidence. Resolve material unknowns or policy conflicts before affected adoption.
 - Comment decisions, constraints, and non-obvious risks rather than narrating obvious code.
 - Preserve public API compatibility unless its change is approved.
 - Remove dead code introduced by this change while leaving unrelated cleanup out of scope.
