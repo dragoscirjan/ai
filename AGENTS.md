@@ -31,10 +31,11 @@ Skill installation is a separate, explicitly requested CLI operation. Do not add
 
 Before proposing a skill solution in this project, including revisions to current drafts, search all four sources:
 
-- https://github.com/mattpocock/skills/tree/main/skills/
-- https://github.com/obra/superpowers/tree/main/skills/
-- https://github.com/cursor/plugins/
+- https://github.com/mattpocock/skills/tree/main/skills
+- https://github.com/obra/superpowers/tree/main/skills
+- https://github.com/cursor/plugins
 - https://github.com/vercel-labs/skills
+- https://github.com/affaan-m/ECC/tree/main/.agents/skills
 
 Read relevant skill instructions, compare them with local capabilities, and explain what to reuse, adapt, or write anew. Report unavailable sources; do not treat an unsuccessful search as evidence that no suitable skill exists.
 
