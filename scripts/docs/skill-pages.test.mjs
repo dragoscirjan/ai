@@ -95,10 +95,6 @@ test("background writers use parent-owned current-worktree assignments", () => {
     text + ownership,
     /one isolated sibling workspace|--lane-|temporary-lane cleanup/,
   );
-  const pi = readFileSync(join(directory, "references/harnesses/pi.md"), "utf8");
-  const claude = readFileSync(join(directory, "references/harnesses/claude-code.md"), "utf8");
-  assert.match(pi, /worktree: false/);
-  assert.match(claude, /Do not request `isolation: worktree`/);
   const entry = catalog().byName.get("background-agents");
   assert.equal(entry.safety, "bounded-child-agents-and-parent-owned-writes");
   assert.ok(
@@ -111,33 +107,33 @@ test("background writers use parent-owned current-worktree assignments", () => {
   assert.doesNotMatch(page, /Writable lanes require|isolated write ownership/);
 });
 
-test("background harness guidance selects one guide without loading other runtimes", () => {
+test("background safeguards define orchestration operations without harness-specific guides", () => {
   const text = localInstructions("background-agents");
   const directory = join(root, ".agents/skills/utility/background-agents");
-  assert.match(text, /Read only the guide for the active harness/);
-  assert.match(text, /Do not load the other harness guides/);
-  assert.doesNotMatch(text, /references\/harnesses\.md/);
-  const references = [...text.matchAll(/\]\((references\/harnesses\/[^)]+)\)/g)].map(
-    (match) => match[1],
-  );
+  assert.match(text, /Prefer integrated tools, actions, or MCPs/);
+  assert.match(text, /before choosing external sources/);
+  assert.match(text, /Launch a background child/);
+  assert.match(text, /Answer a worker question/);
+  assert.match(text, /confirm settlement/i);
+  assert.match(text, /Verify effective child tools and permissions/);
   for (const name of ["pi", "claude-code", "other"])
-    assert.ok(references.includes(`references/harnesses/${name}.md`), name);
-  for (const reference of references) assert.ok(existsSync(join(directory, reference)), reference);
-  assert.equal(existsSync(join(directory, "references/harnesses.md")), false);
-  const pi = readFileSync(join(directory, "references/harnesses/pi.md"), "utf8");
-  const claude = readFileSync(join(directory, "references/harnesses/claude-code.md"), "utf8");
-  const other = readFileSync(join(directory, "references/harnesses/other.md"), "utf8");
-  assert.doesNotMatch(pi, /code\.claude\.com|^## Claude Code/m);
-  assert.doesNotMatch(claude, /subagents_enable|pi-subagents/);
-  assert.match(other, /Inspect the available tools/);
-  assert.match(other, /Do not invent commands/);
+    assert.equal(existsSync(join(directory, `references/harnesses/${name}.md`)), false);
+  for (const file of [
+    "SKILL.md",
+    "references/protocol.md",
+    "references/acceptance.md",
+    "references/write-ownership.md",
+  ])
+    assert.doesNotMatch(
+      readFileSync(join(directory, file), "utf8"),
+      /references\/harnesses|pi-subagents|contact_supervisor|subagent_supervisor|Claude Code|OpenCode/,
+    );
 });
 
 test("background communication uses correlated parent-mediated tools and durable checkpoints", () => {
   const text = localInstructions("background-agents");
   const directory = join(root, ".agents/skills/utility/background-agents");
   const protocol = readFileSync(join(directory, "references/protocol.md"), "utf8");
-  const pi = readFileSync(join(directory, "references/harnesses/pi.md"), "utf8");
   assert.match(text, /references\/protocol\.md/);
   for (const field of ["assignment", "run", "request", "ownership", "checkpoint", "next action"])
     assert.match(protocol, new RegExp(field, "i"));
@@ -146,12 +142,6 @@ test("background communication uses correlated parent-mediated tools and durable
   assert.match(protocol, /full transcript/i);
   assert.match(protocol, /last valid checkpoint/i);
   assert.match(protocol, /any natural language, pseudocode, or structured notation/);
-  for (const tool of ["contact_supervisor", "subagent_supervisor", "replyTo"])
-    assert.ok(pi.includes(tool), tool);
-  assert.match(pi, /mode: "auto"/);
-  assert.match(pi, /compaction abort/i);
-  assert.match(pi, /compatibility.*blocked/i);
-  assert.match(pi, /not.*end-to-end tested/i);
 });
 
 test("background acceptance covers all agreed criteria without claiming live proof", () => {
@@ -165,10 +155,7 @@ test("background acceptance covers all agreed criteria without claiming live pro
   );
   assert.match(acceptance, /separate.*authoriz/i);
   assert.match(acceptance, /not.*runtime proof/i);
-  assert.match(
-    text,
-    /Automatic steering recovery and automatic retained-session relaunch after a compaction abort are prohibited/,
-  );
+  assert.match(text, /Automatic worker relaunch is prohibited, regardless of trigger/);
   const routing = readFileSync(join(root, "AGENTS.md"), "utf8");
   assert.match(
     routing,
@@ -191,10 +178,38 @@ test("background package remains standalone and generated guides preserve its ga
     assert.match(text, /correlated parent-worker/);
     assert.match(text, /stop confirmation/);
     assert.match(text, /automatic.*relaunch/);
-    assert.match(text, /compatibility remains blocked/);
+    assert.match(text, /[Ii]nstruction checks do not replace/);
   }
   assert.match(guide, /no lifetime launch quota/);
   assert.match(guide, /checkpoints must work without context telemetry/);
+});
+
+test("background harness setup and smoke limits stay on the existing skill page", () => {
+  const page = generatedPages().get("skills/background-agents.md");
+  for (const heading of [
+    "### Pi",
+    "### Claude Code",
+    "### OpenCode",
+    "## Basic harness smoke tests",
+  ])
+    assert.ok(page.includes(heading), heading);
+  for (const evidence of [
+    "pi install npm:pi-subagents",
+    "replyTo",
+    'mode: "auto"',
+    "worktree: false",
+    "isolation: worktree",
+    "V1",
+    "V2",
+    "npx -y",
+    "OpenRouter",
+  ])
+    assert.ok(page.includes(evidence), evidence);
+  assert.match(page, /does not prove.*orchestration/);
+  assert.match(page, /not.*live-tested/i);
+  assert.match(page, /harness-smoke\.mjs/);
+  assert.doesNotMatch(page, /\/guide\/background-execution|references\/harnesses/);
+  assert.equal(generatedPages().has("guide/background-execution.md"), false);
 });
 
 test("goal-based navigation keeps every existing recipe reachable without changing its URL", () => {
@@ -224,9 +239,15 @@ test("each skill page has exactly one command selecting only its own catalog ski
   const pages = generatedPages();
   for (const entry of catalog().skills) {
     const page = pages.get(`skills/${entry.name}.md`);
-    const commands = [...page.matchAll(/```sh\n([^]*?)\n```/g)].map((match) => match[1]);
+    const installation = page.split("\n## Install this skill\n")[1]?.split("\n## ")[0];
+    assert.ok(installation, entry.name);
+    const commands = [...installation.matchAll(/```sh\n([^]*?)\n```/g)].map((match) => match[1]);
     assert.equal(commands.length, 1, entry.name);
     assert.equal(commands[0], entry.install.argv.join(" "), entry.name);
+    const skillAcquisitions = [...page.matchAll(/^npx -y skills@[^\n]+$/gm)].map(
+      (match) => match[0],
+    );
+    assert.deepEqual(skillAcquisitions, [entry.install.argv.join(" ")], entry.name);
     const argv = commands[0].split(/\s+/);
     assert.deepEqual(argv.slice(0, 2), ["npx", "-y"]);
     assert.equal(argv.filter((arg) => arg === "--skill").length, 1);

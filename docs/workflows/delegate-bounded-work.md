@@ -35,7 +35,7 @@ Before launch, verify background execution, completion delivery, correlated pare
 
 The parent assigns the current worktree and exact writable paths, with one writer per directory. Workers do not manage worktrees or branches. Use correlated questions, replies, and control receipts. Milestone checkpoints must work without context telemetry. Before launching a successor, the parent confirms that the predecessor can no longer write and accounts for partial effects. Preserve completed effects during recovery.
 
-Report unsupported inspection or controls and preserve approval and acceptance gates. Pi compatibility remains blocked until automatic compaction-abort relaunch can be prevented. Instruction checks do not replace separately authorized runtime verification.
+Report unsupported inspection or controls and preserve approval and acceptance gates. Check the selected harness's setup and limitations on the background-agents skill page. Instruction checks do not replace separately authorized runtime verification.
 
 ## Optional branches
 

@@ -14,9 +14,21 @@ Delegate substantial execution to focused, fresh-context, general-purpose worker
 
 ## 1. Confirm authority and capabilities
 
-Require delegation authority from the user or applicable project instructions. Installation grants no delegation, edits, experiments, setup, or publication authority. Workers inherit every approval gate and permission ceiling.
+Require delegation authority from the user or applicable project instructions. Installation grants no delegation, edits, experiments, setup, or publication authority. Require workers to obey every approval gate and permission ceiling. Verify effective child tools and permissions; do not assume the runtime inherits those restrictions.
 
-Read only the guide for the active harness: [Pi](references/harnesses/pi.md), [Claude Code](references/harnesses/claude-code.md), or [OpenCode and unlisted harnesses](references/harnesses/other.md). Do not load the other harness guides. Verify asynchronous launch, completion delivery, status, correlated parent-worker communication, stop confirmation, approved durable storage, and a mode without automatic relaunches. Check live inspection separately.
+Use the harness's default child-delegation interfaces for orchestration. Prefer integrated tools, actions, or MCPs for each operation below before choosing external sources.
+
+| Operation | Required evidence |
+| --- | --- |
+| Launch a background child | Child/run identity and return before completion |
+| Receive completion and inspect status | Outcome associated with that child |
+| Receive a worker question | Request identity and parent delivery |
+| Answer a worker question | Reply correlated with the pending request |
+| Send changed instructions | Targeted child and delivery receipt |
+| Request a stop and confirm settlement | Stop result and confirmation that write activity ended |
+| Preserve task state | Approved persistent artifact storage |
+
+Verify the selected interfaces meet these requirements and effective execution limits before dispatch. Check live inspection separately.
 
 Missing required support or a failed launch is a blocker. Preserve run state and partial effects; ask for an execution-mode decision rather than silently using foreground execution, another launcher, or a long parent-owned job. Source documentation is not runtime proof.
 
@@ -44,7 +56,7 @@ Stop affected work before conflicting reassignment. A stop request does not prov
 
 Checkpoint at milestones and before planned handoff or replacement. Optional context telemetry can trigger an earlier checkpoint; absence of telemetry must not prevent progress. Follow the durable record and handoff contract, keeping secrets and full transcripts out.
 
-Only the parent may authorize and launch a successor. Automatic steering recovery and automatic retained-session relaunch after a compaction abort are prohibited. An uncertain stop blocks write-ownership transfer.
+Only the parent may authorize and launch a successor. Automatic worker relaunch is prohibited, regardless of trigger. An uncertain stop blocks write-ownership transfer.
 
 Inspect the previous worker's checkpoint, settlement evidence, and partial changes before transfer. A fresh successor receives the concise handoff and relevant references, not the full predecessor transcript. Revalidate changing state and reconcile uncertain effects before continuing. After a crash, use the last valid checkpoint; after parent reconnection, inspect recorded runs before relaunching anything.
 
