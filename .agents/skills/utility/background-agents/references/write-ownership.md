@@ -1,6 +1,6 @@
 # Parent-owned write assignments
 
-Read this before assigning any command that can change files or repository state. The main skill owns delegation authority, task-wide limits, and final acceptance. This reference assigns responsibility for the current working tree.
+Read this before assigning any command that can change files or repository state. The main skill owns delegation authority, effective execution limits, and final acceptance. This reference assigns responsibility for the current working tree.
 
 ## Assign the existing worktree and paths
 
@@ -26,6 +26,6 @@ The parent inspects the worker's reported paths, diff, verification evidence, an
 
 The parent owns commits and other version-control operations. Workers return uncommitted changes and evidence. Preserve task-approved history; this skill does not authorize rewriting it. There is no per-worker branch integration or worktree-cleanup phase for assignments in the current worktree.
 
-Arrange validation against the accepted combined state after writers have stopped. A mutating validation command needs its own writer assignment. Keep review read-only and identify the exact diff or revision it checked. If fixes are needed, issue another bounded assignment within the task's remaining worker limits.
+Arrange validation against the accepted combined state after writers have stopped. A mutating validation command needs its own writer assignment. Keep review read-only and identify the exact diff or revision it checked. If fixes are needed, issue another bounded assignment within verified effective execution limits.
 
 Close an assignment only after its write activity has ended, its changes are accounted for, and the parent has recorded acceptance or unresolved concerns. Retain and report partial work on failure. Any later workspace cleanup requires the normal parent-owned approval procedure, not a worker's initiative.

@@ -44,10 +44,10 @@ Resolve required instructions in their declared order before applying the skill.
 
 **Runtime and setup:**
 
-- Requires asynchronous child-agent execution and completion notification. Monitoring and steering depend on the harness.
+- Requires asynchronous child-agent execution, completion delivery, correlated parent-worker communication, stop confirmation, and approved durable task storage. The selected mode must prevent automatic relaunches.
 - Writable workers require a parent-assigned working directory and exclusive write ownership.
 
-Delegation needs task or project authority and asynchronous runtime support. Installation grants neither. Preserve worker limits, parent-assigned paths, one writer per directory, and final acceptance by the parent. Workers do not manage worktrees or branches. Report unsupported inspection or steering; do not silently switch to foreground execution.
+Delegation needs task or project authority and asynchronous runtime support. Installation grants neither. Require correlated parent-worker communication, stop confirmation, durable recovery state, and a mode without automatic relaunches. Preserve effective execution limits, parent-assigned paths, one writer per directory, and final acceptance by the parent. Workers do not manage worktrees or branches. Report unsupported inspection or steering; missing required capabilities block dispatch, not authorize foreground fallback. Pi compatibility remains blocked until its automatic compaction-abort relaunch can be prevented.
 
 ## Source and harness support
 

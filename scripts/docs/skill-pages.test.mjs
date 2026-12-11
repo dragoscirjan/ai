@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { catalog, groups, localInstructions, root } from "./data.mjs";
 import { availability, generatedPages, installCommand } from "./generate.mjs";
 import { workflowGuides, workflows } from "./workflows.mjs";
-import { verifyMarkdownIndependence } from "../skills/independence.mjs";
+import { verifyMarkdownIndependence, verifySkillIndependence } from "../skills/independence.mjs";
 import { notes } from "./skill-notes.mjs";
 
 const expected = {
@@ -59,7 +59,12 @@ test("background workers replace orchestration routing without requiring special
   assert.match(text, /launch asynchronously/i);
   assert.match(text, /yield the turn/i);
   assert.match(text, /general-purpose workers/i);
-  assert.match(text, /at most three workers and two reviewers/);
+  assert.match(
+    text,
+    /ready independent work, dependencies, available resources, and verified effective runtime limits/,
+  );
+  assert.match(text, /There is no task-wide launch quota/);
+  assert.doesNotMatch(text, /at most three workers and two reviewers/);
   assert.match(text, /Prohibit child delegation/);
   assert.match(text, /durable task/);
   assert.match(text, /inspection/);
@@ -126,6 +131,70 @@ test("background harness guidance selects one guide without loading other runtim
   assert.doesNotMatch(claude, /subagents_enable|pi-subagents/);
   assert.match(other, /Inspect the available tools/);
   assert.match(other, /Do not invent commands/);
+});
+
+test("background communication uses correlated parent-mediated tools and durable checkpoints", () => {
+  const text = localInstructions("background-agents");
+  const directory = join(root, ".agents/skills/utility/background-agents");
+  const protocol = readFileSync(join(directory, "references/protocol.md"), "utf8");
+  const pi = readFileSync(join(directory, "references/harnesses/pi.md"), "utf8");
+  assert.match(text, /references\/protocol\.md/);
+  for (const field of ["assignment", "run", "request", "ownership", "checkpoint", "next action"])
+    assert.match(protocol, new RegExp(field, "i"));
+  assert.match(protocol, /queue acceptance, consumption, compliance/);
+  assert.match(protocol, /Duplicate, stale, or late/);
+  assert.match(protocol, /full transcript/i);
+  assert.match(protocol, /last valid checkpoint/i);
+  assert.match(protocol, /any natural language, pseudocode, or structured notation/);
+  for (const tool of ["contact_supervisor", "subagent_supervisor", "replyTo"])
+    assert.ok(pi.includes(tool), tool);
+  assert.match(pi, /mode: "auto"/);
+  assert.match(pi, /compaction abort/i);
+  assert.match(pi, /compatibility.*blocked/i);
+  assert.match(pi, /not.*end-to-end tested/i);
+});
+
+test("background acceptance covers all agreed criteria without claiming live proof", () => {
+  const text = localInstructions("background-agents");
+  const directory = join(root, ".agents/skills/utility/background-agents");
+  const acceptance = readFileSync(join(directory, "references/acceptance.md"), "utf8");
+  assert.match(text, /references\/acceptance\.md/);
+  assert.deepEqual(
+    [...acceptance.matchAll(/^\| (AC-\d+) \|/gm)].map((match) => match[1]),
+    Array.from({ length: 13 }, (_, index) => `AC-${String(index + 1).padStart(2, "0")}`),
+  );
+  assert.match(acceptance, /separate.*authoriz/i);
+  assert.match(acceptance, /not.*runtime proof/i);
+  assert.match(
+    text,
+    /Automatic steering recovery and automatic retained-session relaunch after a compaction abort are prohibited/,
+  );
+  const routing = readFileSync(join(root, "AGENTS.md"), "utf8");
+  assert.match(
+    routing,
+    /When background delegation is authorized, before substantial execution or any child launch/,
+  );
+});
+
+test("background package remains standalone and generated guides preserve its gates", () => {
+  const c = catalog();
+  const entry = c.byName.get("background-agents");
+  verifySkillIndependence(join(root, entry.source.path), entry, {
+    repository: c.repository,
+    ref: c.ref,
+    linkSources: c.skills,
+  });
+  const pages = generatedPages();
+  const guide = pages.get("workflows/delegate-bounded-work.md");
+  const profile = pages.get("skills/background-agents.md");
+  for (const text of [guide, profile]) {
+    assert.match(text, /correlated parent-worker/);
+    assert.match(text, /stop confirmation/);
+    assert.match(text, /automatic.*relaunch/);
+    assert.match(text, /compatibility remains blocked/);
+  }
+  assert.match(guide, /no lifetime launch quota/);
+  assert.match(guide, /checkpoints must work without context telemetry/);
 });
 
 test("goal-based navigation keeps every existing recipe reachable without changing its URL", () => {

@@ -2,11 +2,11 @@
 
 Keep the main conversation available while task-scoped, general-purpose workers do substantial work in the background. The parent coordinates assignments and assesses concise, evidence-backed results.
 
-Requires a runtime with asynchronous child-agent execution and completion notification. Live inspection and steering depend on the runtime. Writable workers use parent-assigned paths in the current worktree. The parent owns workspace decisions and schedules one writer per directory. There are no required instruction packages.
+Requires asynchronous child-agent execution, completion delivery, correlated parent-worker communication, stop confirmation, and approved durable task storage. The selected mode must prevent automatic relaunches. Writable workers use parent-assigned paths in the current worktree, with one writer per directory. Runtime compatibility must be verified; source documentation alone is insufficient. There are no required instruction packages.
 
 ## Origin
 
-Created for [issue #98](https://github.com/dragoscirjan/ai/issues/98). The workflow retains the write-ownership safeguards of this repository's earlier orchestration skill. Separate worker contexts and structured handoffs also appear in [Obra's parallel-agent workflow](https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md) and [Cursor's orchestration workflow](https://github.com/cursor/plugins/blob/main/orchestrate/skills/orchestrate/SKILL.md).
+Created for [issue #98](https://github.com/dragoscirjan/ai/issues/98), with communication and recoverable handoffs specified in [issue #114](https://github.com/dragoscirjan/ai/issues/114#issuecomment-7635791097). The workflow retains the write-ownership safeguards of this repository's earlier orchestration skill. Separate worker contexts and structured handoffs also appear in [Obra's parallel-agent workflow](https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md) and [Cursor's orchestration workflow](https://github.com/cursor/plugins/blob/main/orchestrate/skills/orchestrate/SKILL.md).
 
 ## Usage
 

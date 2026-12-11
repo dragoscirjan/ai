@@ -722,7 +722,7 @@ skills:
     harnesses: [pi, opencode, claude-code]
     prerequisites: []
     runtime:
-      - Requires asynchronous child-agent execution and completion notification. Monitoring and steering depend on the harness.
+      - Requires asynchronous child-agent execution, completion delivery, correlated parent-worker communication, stop confirmation, and approved durable task storage. The selected mode must prevent automatic relaunches.
       - Writable workers require a parent-assigned working directory and exclusive write ownership.
     signals: {}
     install:
