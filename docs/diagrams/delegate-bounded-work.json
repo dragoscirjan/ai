@@ -8,7 +8,7 @@
     "output": ".docs-artifacts/archify/delegate-bounded-work.html",
     "repository": {
       "url": "git@github.com:dragoscirjan/ai.git",
-      "revision": "86e4b7ff9e29c14939121bde5205d660f7136f7e",
+      "revision": "10a0d3a645960b209dd1a98ef6ac203378c47d7b",
       "link_mode": "local-only"
     },
     "legend": {
@@ -50,7 +50,7 @@
         {
           "path": ".agents/skills/utility/background-agents/SKILL.md",
           "line": 1,
-          "end_line": 67,
+          "end_line": 87,
           "label": "Authoritative skill instructions"
         }
       ]
@@ -67,7 +67,7 @@
         {
           "path": ".agents/skills/utility/background-agents/SKILL.md",
           "line": 1,
-          "end_line": 67,
+          "end_line": 87,
           "label": "Authoritative skill instructions"
         }
       ]
@@ -84,7 +84,7 @@
         {
           "path": ".agents/skills/utility/background-agents/SKILL.md",
           "line": 1,
-          "end_line": 67,
+          "end_line": 87,
           "label": "Authoritative skill instructions"
         }
       ]
@@ -101,7 +101,7 @@
         {
           "path": ".agents/skills/utility/background-agents/SKILL.md",
           "line": 1,
-          "end_line": 67,
+          "end_line": 87,
           "label": "Authoritative skill instructions"
         }
       ]
@@ -147,7 +147,7 @@
       "dot": "amber",
       "title": "Scope and stopping point",
       "items": [
-        "Confirm background execution and completion delivery before launch. The parent assigns the current worktree and exact writable paths, with one writer per directory. Workers do not manage worktrees or branches. Report unsupported monitoring or steering, and preserve approval and acceptance gates.",
+        "Before launch, verify background execution, completion delivery, correlated parent-worker messages, stop confirmation, approved durable storage, effective limits, and a mode without automatic relaunches. Choose staffing from ready independent work and available capacity; no lifetime launch quota applies. Missing requirements block dispatch rather than authorize another launcher.\n\nThe parent assigns the current worktree and exact writable paths, with one writer per directory. Workers do not manage worktrees or branches. Use correlated questions, replies, and control receipts. Milestone checkpoints must work without context telemetry. Before launching a successor, the parent confirms that the predecessor can no longer write and accounts for partial effects. Preserve completed effects during recovery.\n\nReport unsupported inspection or controls and preserve approval and acceptance gates. Check the selected harness's setup and limitations on the background-agents skill page. Instruction checks do not replace separately authorized runtime verification.",
         "Suggested handoffs are not declared instruction dependencies or permission for another phase."
       ]
     }

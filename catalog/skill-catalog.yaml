@@ -712,7 +712,7 @@ skills:
         ]
   background-agents:
     kind: authored
-    description: "When background delegation is authorized, keep the main agent available by assigning substantial work to task-scoped workers, tracking progress, and assessing concise results."
+    description: "Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state."
     source:
       type: local
       path: .agents/skills/utility/background-agents
@@ -722,7 +722,7 @@ skills:
     harnesses: [pi, opencode, claude-code]
     prerequisites: []
     runtime:
-      - Requires asynchronous child-agent execution and completion notification. Monitoring and steering depend on the harness.
+      - Requires asynchronous child execution, completion delivery, correlated parent-worker controls, confirmed stopping, durable task storage, and parent-controlled recovery.
       - Writable workers require a parent-assigned working directory and exclusive write ownership.
     signals: {}
     install:

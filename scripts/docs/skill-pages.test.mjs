@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { catalog, groups, localInstructions, root } from "./data.mjs";
 import { availability, generatedPages, installCommand } from "./generate.mjs";
 import { workflowGuides, workflows } from "./workflows.mjs";
-import { verifyMarkdownIndependence } from "../skills/independence.mjs";
+import { verifyMarkdownIndependence, verifySkillIndependence } from "../skills/independence.mjs";
 import { notes } from "./skill-notes.mjs";
 
 const expected = {
@@ -54,78 +54,123 @@ test("documentation uses the owner's six groups, external memberships and utilit
   assert.deepEqual(new Set(documented), new Set(catalog().skills.map((entry) => entry.name)));
 });
 
-test("background workers replace orchestration routing without requiring specialist definitions", () => {
-  const text = localInstructions("background-agents");
-  assert.match(text, /launch asynchronously/i);
-  assert.match(text, /yield the turn/i);
-  assert.match(text, /general-purpose workers/i);
-  assert.match(text, /at most three workers and two reviewers/);
-  assert.match(text, /Prohibit child delegation/);
-  assert.match(text, /durable task/);
-  assert.match(text, /inspection/);
-  assert.match(text, /failed launch is a blocker/i);
-  assert.match(text, /final acceptance/);
-  assert.doesNotMatch(text, /^requires:/m);
+test("background package is complete, explicit-only and below the instruction word budget", () => {
+  const c = catalog();
+  const entry = c.byName.get("background-agents");
+  assert.ok(entry);
+  assert.equal(c.byName.has("background-agents-2"), false);
+  assert.deepEqual(entry.prerequisites, []);
+  assert.equal(entry.selection, "optional");
+  assert.equal(entry.safety, "bounded-child-agents-and-parent-owned-writes");
+  const directory = join(root, entry.source.path);
+  assert.deepEqual(readdirSync(directory).sort(), ["LICENSE", "README.md", "SKILL.md"]);
+  const text = localInstructions(entry.name);
+  assert.match(text, /^name: background-agents$/m);
+  assert.match(text, /^disable-model-invocation: true$/m);
+  assert.doesNotMatch(
+    text,
+    /^requires:|references\/|pi-subagents|contact_supervisor|subagent_supervisor|Claude Code|OpenCode/m,
+  );
+  assert.ok(
+    text.trim().split(/\s+/).length < 2000,
+    "Instruction budget excludes README and license",
+  );
+  const readme = readFileSync(join(directory, "README.md"), "utf8");
+  assert.match(readme, /^# background-agents$/m);
+  assert.match(readme, /--skill background-agents\s*$/m);
+  assert.doesNotMatch(readme, /background-agents-2/);
+  assert.equal(
+    readFileSync(join(directory, "LICENSE"), "utf8"),
+    readFileSync(join(root, ".agents/skills/retired/background-agents-v1/LICENSE"), "utf8"),
+  );
+  verifySkillIndependence(directory, entry, {
+    repository: c.repository,
+    ref: c.ref,
+    linkSources: c.skills,
+  });
+});
+
+test("background safeguards and profiles use only the canonical active package", () => {
+  const supporting = readFileSync(join(root, "docs/workflows/supporting-tools.md"), "utf8");
+  assert.match(supporting, /Use parent-mediated worker questions and correlated parent replies/);
+  assert.doesNotMatch(supporting, /Use native worker questions/);
+  const c = catalog();
+  assert.ok(c.skills.every((entry) => !entry.source.path.startsWith(".agents/skills/retired/")));
+  const pages = generatedPages();
+  const profile = pages.get("skills/background-agents.md");
+  assert.equal(pages.has("skills/background-agents-2.md"), false);
+  const guide = pages.get("workflows/delegate-bounded-work.md");
+  for (const text of [guide, profile]) {
+    assert.match(text, /correlated parent-worker/);
+    assert.match(text, /stop confirmation/);
+    assert.match(text, /automatic.*relaunch/);
+    assert.match(text, /[Ii]nstruction checks do not replace/);
+  }
+  assert.match(guide, /no lifetime launch quota/);
+  assert.match(guide, /checkpoints must work without context telemetry/);
+  assert.ok(
+    !workflows
+      .find((recipe) => recipe.id === "delegate-bounded-work")
+      .optional.includes("background-agents-2"),
+  );
   const routing = readFileSync(join(root, "AGENTS.md"), "utf8");
   assert.match(routing, /\.agents\/skills\/utility\/background-agents\/SKILL\.md/);
-  assert.doesNotMatch(routing, /subagent-orchestration/);
-  assert.equal(catalog().byName.has("subagent-orchestration"), false);
-  const page = generatedPages().get("skills/background-agents.md");
-  assert.match(page, /asynchronous runtime support/);
-  assert.match(page, /unsupported inspection or steering/);
+  assert.doesNotMatch(routing, /background-agents-2/);
 });
 
-test("background writers use parent-owned current-worktree assignments", () => {
-  const text = localInstructions("background-agents");
-  assert.match(text, /The parent assigns the current worktree, branch, and exact writable paths/);
-  assert.match(text, /Workers must not create, switch, or remove worktrees or branches/);
-  assert.match(text, /references\/write-ownership\.md/);
-  const directory = join(root, ".agents/skills/utility/background-agents");
-  const ownership = readFileSync(join(directory, "references/write-ownership.md"), "utf8");
-  assert.match(ownership, /one active writer per working directory/i);
-  assert.match(ownership, /Tests, builds, formatters, and generators that write/);
-  assert.match(ownership, /The parent owns commits/);
-  assert.match(ownership, /before assigning the next writer/);
-  assert.doesNotMatch(
-    text + ownership,
-    /one isolated sibling workspace|--lane-|temporary-lane cleanup/,
-  );
-  const pi = readFileSync(join(directory, "references/harnesses/pi.md"), "utf8");
-  const claude = readFileSync(join(directory, "references/harnesses/claude-code.md"), "utf8");
-  assert.match(pi, /worktree: false/);
-  assert.match(claude, /Do not request `isolation: worktree`/);
-  const entry = catalog().byName.get("background-agents");
-  assert.equal(entry.safety, "bounded-child-agents-and-parent-owned-writes");
-  assert.ok(
-    entry.runtime.includes(
-      "Writable workers require a parent-assigned working directory and exclusive write ownership.",
-    ),
-  );
+test("background harness setup and smoke limits stay on the existing skill page", () => {
   const page = generatedPages().get("skills/background-agents.md");
-  assert.match(page, /parent-assigned paths/);
-  assert.doesNotMatch(page, /Writable lanes require|isolated write ownership/);
+  for (const heading of [
+    "### Pi",
+    "### Claude Code",
+    "### OpenCode",
+    "## Basic harness smoke tests",
+  ])
+    assert.ok(page.includes(heading), heading);
+  for (const evidence of [
+    "pi install npm:pi-subagents",
+    "replyTo",
+    'mode: "auto"',
+    "worktree: false",
+    "isolation: worktree",
+    "V1",
+    "V2",
+    "npx -y",
+    "OpenRouter",
+  ])
+    assert.ok(page.includes(evidence), evidence);
+  assert.match(page, /does not prove.*orchestration/);
+  assert.match(page, /not.*live-tested/i);
+  assert.match(page, /harness-smoke\.mjs/);
+  assert.doesNotMatch(page, /\/guide\/background-execution|references\/harnesses/);
+  assert.equal(generatedPages().has("guide/background-execution.md"), false);
 });
 
-test("background harness guidance selects one guide without loading other runtimes", () => {
+test("background delegation preserves intent through a central parent-decision rule", () => {
   const text = localInstructions("background-agents");
-  const directory = join(root, ".agents/skills/utility/background-agents");
-  assert.match(text, /Read only the guide for the active harness/);
-  assert.match(text, /Do not load the other harness guides/);
-  assert.doesNotMatch(text, /references\/harnesses\.md/);
-  const references = [...text.matchAll(/\]\((references\/harnesses\/[^)]+)\)/g)].map(
-    (match) => match[1],
-  );
-  for (const name of ["pi", "claude-code", "other"])
-    assert.ok(references.includes(`references/harnesses/${name}.md`), name);
-  for (const reference of references) assert.ok(existsSync(join(directory, reference)), reference);
-  assert.equal(existsSync(join(directory, "references/harnesses.md")), false);
-  const pi = readFileSync(join(directory, "references/harnesses/pi.md"), "utf8");
-  const claude = readFileSync(join(directory, "references/harnesses/claude-code.md"), "utf8");
-  const other = readFileSync(join(directory, "references/harnesses/other.md"), "utf8");
-  assert.doesNotMatch(pi, /code\.claude\.com|^## Claude Code/m);
-  assert.doesNotMatch(claude, /subagents_enable|pi-subagents/);
-  assert.match(other, /Inspect the available tools/);
-  assert.match(other, /Do not invent commands/);
+  for (const contract of [
+    /Prefer integrated tools, actions, or MCPs/,
+    /failure, missing capability, uncertain outcome, retry, fallback/,
+    /parent.*decision/i,
+    /one writer per working directory/i,
+    /including the parent/,
+    /symlinks or path traversal/,
+    /no task-wide launch quota/i,
+    /parent model by default/i,
+    /No nested delegation/,
+    /yield the turn/,
+    /queue acceptance, consumption, and compliance/i,
+    /duplicate, stale, or late/i,
+    /checkpoint at milestones/i,
+    /telemetry is optional/i,
+    /Automatic worker relaunch is prohibited/,
+    /full transcript/,
+    /inspect recorded runs/,
+    /Standards and Spec/,
+    /passed, failed, blocked, or unrun/,
+    /Static checks.*do not prove/,
+  ])
+    assert.match(text, contract);
 });
 
 test("goal-based navigation keeps every existing recipe reachable without changing its URL", () => {
@@ -155,9 +200,15 @@ test("each skill page has exactly one command selecting only its own catalog ski
   const pages = generatedPages();
   for (const entry of catalog().skills) {
     const page = pages.get(`skills/${entry.name}.md`);
-    const commands = [...page.matchAll(/```sh\n([^]*?)\n```/g)].map((match) => match[1]);
+    const installation = page.split("\n## Install this skill\n")[1]?.split("\n## ")[0];
+    assert.ok(installation, entry.name);
+    const commands = [...installation.matchAll(/```sh\n([^]*?)\n```/g)].map((match) => match[1]);
     assert.equal(commands.length, 1, entry.name);
     assert.equal(commands[0], entry.install.argv.join(" "), entry.name);
+    const skillAcquisitions = [...page.matchAll(/^npx -y skills@[^\n]+$/gm)].map(
+      (match) => match[0],
+    );
+    assert.deepEqual(skillAcquisitions, [entry.install.argv.join(" ")], entry.name);
     const argv = commands[0].split(/\s+/);
     assert.deepEqual(argv.slice(0, 2), ["npx", "-y"]);
     assert.equal(argv.filter((arg) => arg === "--skill").length, 1);

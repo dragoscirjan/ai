@@ -60,7 +60,7 @@ Run background agents, initialize projects, isolate changes, and clean approved 
 - [`init-project`](/skills/init-project) — Initialize or adopt project foundations, TypeScript tooling, or Godot GDScript tooling only when explicitly requested.
 - [`isolated-workspace`](/skills/isolated-workspace) — Create a dedicated task branch or bookmark before repository edits. Choose the current checkout or an isolated Git worktree or Jujutsu workspace; ask the user when the location is unclear.
 - [`cleanup-workspaces`](/skills/cleanup-workspaces) — Audit integrated Git/Jujutsu workspaces, stale registrations, or authorized temporary lanes; apply only an approved exact cleanup plan.
-- [`background-agents`](/skills/background-agents) — When background delegation is authorized, keep the main agent available by assigning substantial work to task-scoped workers, tracking progress, and assessing concise results.
+- [`background-agents`](/skills/background-agents) — Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state.
 
 ## [Unpolished](/groups/unpolished)
 
