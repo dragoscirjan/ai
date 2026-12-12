@@ -10,6 +10,8 @@
 <!-- PHASE_RULES: Clear triggers for selected instruction documents and retained custom dependencies, the read-only route, and concise essential gates without separate documents. Route applicable inherited or approved simplicity/reuse, installed-skill selection, and orchestration policy to available canonical instructions. Distinguish mandatory gates, defaults, and optional techniques. Preserve explicit-invocation limits. -->
 {{PHASE_RULES}}
 
+Use an available background-delegation skill when useful, authorized, and permitted by its invocation rules.
+
 If required instructions or prerequisites are unavailable, stop the affected phase and report the gap. Obtain approval for a resolution rather than inventing a substitute.
 
 ## Working policy

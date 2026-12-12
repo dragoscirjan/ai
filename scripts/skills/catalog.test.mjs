@@ -250,6 +250,28 @@ test("instruction synchronization accounts for policy without adding skill depen
   assert.match(coverage, /A no-change result is valid/);
   assert.match(coverage, /not an executed generation test/);
 });
+test("background delegation guidance preserves authorization and invocation limits", () => {
+  const entry = readFileSync(join(PACKAGE_ROOT, "AGENTS.md"), "utf8");
+  const template = readFileSync(
+    join(
+      PACKAGE_ROOT,
+      ".agents/skills/agentic-work/sync-my-agents-md/templates/AGENTS.template.md",
+    ),
+    "utf8",
+  );
+  assert.match(
+    entry,
+    /When background delegation is authorized, before substantial execution or any child launch/,
+  );
+  assert.match(
+    entry,
+    /Use `background-agents` when useful and permitted by its invocation rules\./,
+  );
+  assert.match(
+    template,
+    /Use an available background-delegation skill when useful, authorized, and permitted by its invocation rules\./,
+  );
+});
 test("license defaults stay data-only and contributor rules are emitted outside placeholders", () => {
   const coding = join(PACKAGE_ROOT, ".agents/skills/coding/coding");
   assert.deepEqual(
