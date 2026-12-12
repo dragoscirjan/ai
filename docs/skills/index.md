@@ -4,7 +4,7 @@ title: "Find a skill"
 
 # Find a skill
 
-The catalog contains **29 skills**: 24 local entries and 5 remote-source entries. Search by an exact skill name or start with your task.
+The catalog contains **28 skills**: 23 local entries and 5 remote-source entries. Search by an exact skill name or start with your task.
 
 ![The collection's six groups include local and external skills; grouping is not a runtime dependency.](/diagrams/skill-groups.svg)
 
@@ -60,8 +60,7 @@ Run background agents, initialize projects, isolate changes, and clean approved 
 - [`init-project`](/skills/init-project) — Initialize or adopt project foundations, TypeScript tooling, or Godot GDScript tooling only when explicitly requested.
 - [`isolated-workspace`](/skills/isolated-workspace) — Create a dedicated task branch or bookmark before repository edits. Choose the current checkout or an isolated Git worktree or Jujutsu workspace; ask the user when the location is unclear.
 - [`cleanup-workspaces`](/skills/cleanup-workspaces) — Audit integrated Git/Jujutsu workspaces, stale registrations, or authorized temporary lanes; apply only an approved exact cleanup plan.
-- [`background-agents`](/skills/background-agents) — When background delegation is authorized, keep the main agent available by assigning substantial work to task-scoped workers, tracking progress, and assessing concise results.
-- [`background-agents-2`](/skills/background-agents-2) — Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state.
+- [`background-agents`](/skills/background-agents) — Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state.
 
 ## [Unpolished](/groups/unpolished)
 

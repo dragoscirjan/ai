@@ -28,15 +28,9 @@ Audit integrated Git/Jujutsu workspaces, stale registrations, or authorized temp
 
 ## [`background-agents`](/skills/background-agents)
 
-When background delegation is authorized, keep the main agent available by assigning substantial work to task-scoped workers, tracking progress, and assessing concise results.
-
-**Choose it when:** You authorize background workers for substantial work while keeping the main conversation available.
-
-## [`background-agents-2`](/skills/background-agents-2)
-
 Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state.
 
-**Choose it when:** You explicitly select the compact delegation workflow for comparison or authorized work.
+**Choose it when:** You explicitly select the compact delegation workflow for authorized work.
 
 ## Related procedures
 

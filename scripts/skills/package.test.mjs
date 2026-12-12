@@ -99,14 +99,14 @@ test("packed runtime executes its bin outside the checkout without development d
     timeout: 10000,
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(JSON.parse(result.stdout).skills.length, 29);
+  assert.equal(JSON.parse(result.stdout).skills.length, 28);
   const npx = spawnSync(
     "npx",
     ["-y", "--offline", "--cache", join(directory, "npm-cache"), packageRoot, "list", "--json"],
     { cwd: directory, encoding: "utf8", timeout: 30000 },
   );
   assert.equal(npx.status, 0, npx.stderr);
-  assert.equal(JSON.parse(npx.stdout).skills.length, 29);
+  assert.equal(JSON.parse(npx.stdout).skills.length, 28);
   const preview = spawnSync(
     bin,
     ["--skill", "coding-with-rules", "--agent", "pi", "--target", directory, "--dry-run", "--json"],

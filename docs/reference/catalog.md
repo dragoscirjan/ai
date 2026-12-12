@@ -43,9 +43,12 @@ The [YAML catalog](https://github.com/dragoscirjan/ai/blob/main/catalog/skill-ca
 | [`unslop`](/skills/unslop) | Upstream-only; approved external setup | recommended |
 | [`wait-what`](/skills/wait-what) | Upstream-derived; maintained here | optional |
 | [`writing-for-agents`](/skills/writing-for-agents) | Upstream-only; approved external setup | optional |
-| [`background-agents-2`](/skills/background-agents-2) | Authored here | optional |
 
 A recommended default is not approval. A declined skill stays unchanged; policy already active in the target project still applies. Read each profile for runtime setup and its authoritative source.
+
+## Retired skills
+
+The repository sync-skills CLI excludes `.agents/skills/retired/` from both Git-backed and filesystem source inventories. Archive files can remain tracked without becoming selectable skills. Catalog entries cannot use this subtree as an installation source. This does not configure a harness's own discovery or prevent an unrelated tool from acquiring an explicitly supplied archive path.
 
 ## What the harness labels mean
 

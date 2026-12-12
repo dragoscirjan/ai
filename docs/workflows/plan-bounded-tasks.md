@@ -36,6 +36,6 @@ Planning stops before execution. Delegation is optional and needs separate autho
 ## Optional branches
 
 - Choose [`specify`](/skills/specify) when the direction is agreed but observable behavior, acceptance criteria, constraints, or test boundaries remain unclear.
-- Choose [`background-agents`](/skills/background-agents) when you authorize background workers for substantial work while keeping the main conversation available.
+- Choose [`background-agents`](/skills/background-agents) when you explicitly select the compact delegation workflow for authorized work.
 
 Optional branches are not prerequisites or permission to launch another phase. You can omit them or stop at the stated result. See [relationship types](/reference/relationships) for the distinction.
