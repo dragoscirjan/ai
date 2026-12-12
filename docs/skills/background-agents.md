@@ -131,7 +131,7 @@ node scripts/harness-smoke.mjs --harness opencode-v1 --model '<provider/model>' 
 
 For V2, supply its verified argument array and output format instead of assuming this V1-style example applies. An explicit command may download its selected package and can enable features the default commands disable; review those effects before running it.
 
-The runner checks the numeric answer and exact response shape, reports configuration/process/output failures, bounds captured output, and defaults to a 120000 ms timeout. Override it with `--timeout-ms` when needed. It performs no retries or automatic model selection; a configured CLI may have its own recovery policy. Timeout termination is not evidence that delegated workers or external services have settled.
+The runner checks the numeric answer and exact response shape, reports configuration/process/output failures, bounds captured output, and defaults to a 120000 ms timeout. Override it with `--timeout-ms` when needed. It performs no retries or automatic model selection; a configured CLI may have its own recovery policy. SIGINT and SIGTERM request termination of the owned command group and clean up its temporary directory. On failure, the runner closes its output pipes and settles without waiting for escaped descendants to close theirs. Timeout or signal cleanup is not evidence that delegated workers or external services have settled.
 
 Only offline fixtures were executed for this revision. Missing executables, unsupported version interfaces, absent credentials, or provider failures must be reported as unavailable/failed, not counted as successful harness verification.
 

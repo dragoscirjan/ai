@@ -91,6 +91,9 @@ test("background package is complete, explicit-only and below the instruction wo
 });
 
 test("background safeguards and profiles use only the canonical active package", () => {
+  const supporting = readFileSync(join(root, "docs/workflows/supporting-tools.md"), "utf8");
+  assert.match(supporting, /Use parent-mediated worker questions and correlated parent replies/);
+  assert.doesNotMatch(supporting, /Use native worker questions/);
   const c = catalog();
   assert.ok(c.skills.every((entry) => !entry.source.path.startsWith(".agents/skills/retired/")));
   const pages = generatedPages();

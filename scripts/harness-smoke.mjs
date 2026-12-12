@@ -156,23 +156,37 @@ export async function runSmoke(options) {
       let bytes = 0;
       let failure;
       let settled = false;
+      let timer;
+      const signalHandlers = new Map();
       const finish = (error) => {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
-        if (error) reject(error);
-        else resolveOutput(output);
+        for (const [signal, handler] of signalHandlers) process.off(signal, handler);
+        if (error) {
+          child.stdout.destroy();
+          child.stderr.destroy();
+          child.unref();
+          reject(error);
+        } else resolveOutput(output);
       };
-      const terminate = (message) => {
-        failure ??= new Error(message);
+      const terminate = (message, signal) => {
+        if (settled) return;
+        failure ??= Object.assign(new Error(message), { signal });
         try {
           if (process.platform !== "win32" && child.pid) process.kill(-child.pid, "SIGKILL");
           else child.kill("SIGKILL");
         } catch {
-          /* The process may already have exited; wait for its close event. */
+          /* A wrapper may have exited while a descendant still holds its pipes. */
         }
+        finish(failure);
       };
-      const timer = setTimeout(() => terminate("Harness smoke command timed out."), timeoutMs);
+      for (const signal of ["SIGINT", "SIGTERM"]) {
+        const handler = () => terminate(`Harness smoke command interrupted by ${signal}.`, signal);
+        signalHandlers.set(signal, handler);
+        process.once(signal, handler);
+      }
+      timer = setTimeout(() => terminate("Harness smoke command timed out."), timeoutMs);
       child.stdout.setEncoding("utf8");
       child.stdout.on("data", (chunk) => {
         bytes += Buffer.byteLength(chunk);
@@ -248,5 +262,5 @@ async function main() {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)
   main().catch((error) => {
     console.error(JSON.stringify({ status: "failed", error: error.message }));
-    process.exitCode = 1;
+    process.exitCode = error.signal === "SIGINT" ? 130 : error.signal === "SIGTERM" ? 143 : 1;
   });
