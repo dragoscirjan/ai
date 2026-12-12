@@ -225,6 +225,31 @@ test("instruction synchronization keeps workflow in the skill and content guidan
     }
   }
 });
+test("instruction synchronization accounts for policy without adding skill dependencies", () => {
+  const directory = join(PACKAGE_ROOT, ".agents/skills/agentic-work/sync-my-agents-md");
+  const instructions = readFileSync(join(directory, "SKILL.md"), "utf8");
+  const coverage = readFileSync(join(directory, "references/policy-coverage.md"), "utf8");
+  const template = readFileSync(join(directory, "templates/AGENTS.template.md"), "utf8");
+
+  assert.match(instructions, /\[policy coverage review\]\(references\/policy-coverage\.md\)/);
+  assert.match(instructions, /Recheck the policy coverage record and mandatory-route availability/);
+  assert.equal(frontmatter(instructions, "sync-my-agents-md").requires, undefined);
+  for (const status of ["Inherited", "Approved new", "Inapplicable", "Unresolved"]) {
+    assert.ok(coverage.includes(`**${status}:**`), status);
+  }
+  for (const policy of ["Simplicity and reuse", "Installed-skill selection", "Orchestration"]) {
+    const rows = coverage.split("\n").filter((line) => line.startsWith(`| ${policy} `));
+    assert.equal(rows.length, 3, `${policy}: review and both examples`);
+  }
+  for (const policy of ["simplicity/reuse", "installed-skill selection", "orchestration"]) {
+    assert.ok(template.includes(policy), policy);
+  }
+  assert.match(coverage, /It is not a new mandatory project document/);
+  assert.match(coverage, /Existing policy can be inherited but blocked/);
+  assert.match(coverage, /conflicts with template defaults/);
+  assert.match(coverage, /A no-change result is valid/);
+  assert.match(coverage, /not an executed generation test/);
+});
 test("license defaults stay data-only and contributor rules are emitted outside placeholders", () => {
   const coding = join(PACKAGE_ROOT, ".agents/skills/coding/coding");
   assert.deepEqual(
