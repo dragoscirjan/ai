@@ -10,6 +10,7 @@ docs/.vitepress/dist/
 !/.agents/skills/coding/
 !/.agents/skills/documentation/
 !/.agents/skills/productivity/
+!/.agents/skills/retired/
 !/.agents/skills/unpolished/
 !/.agents/skills/utility/
 # Skills CLI installation lock.

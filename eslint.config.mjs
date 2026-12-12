@@ -5,6 +5,8 @@ export default [
   {
     ...js.configs.recommended,
     files: [
+      "scripts/harness-smoke.mjs",
+      "scripts/harness-smoke.test.mjs",
       "scripts/docs/**/*.mjs",
       "scripts/skills/**/*.mjs",
       "docs/.vitepress/**/*.mjs",

@@ -26,9 +26,11 @@
     "docs:check": "node --test scripts/docs/*.test.mjs && node scripts/docs/check.mjs",
     "docs:diagrams:setup": "node scripts/docs/archify.mjs setup",
     "docs:diagrams": "node scripts/docs/archify.mjs render",
-    "format:check": "prettier --check README.md docs scripts/docs scripts/skills catalog package.json eslint.config.mjs .prettierrc.json .github/workflows/docs.publish.yml",
-    "lint": "eslint scripts/docs scripts/skills docs/.vitepress eslint.config.mjs",
-    "test": "node --test scripts/skills/*.test.mjs scripts/install-dev-skills.test.mjs && bun test ./.agents/skills/utility/isolated-workspace/scripts/create.test.ts ./.agents/skills/utility/cleanup-workspaces/scripts/cleanup.test.ts"
+    "format:check": "prettier --check README.md docs scripts/docs scripts/skills scripts/harness-smoke.mjs scripts/harness-smoke.test.mjs catalog package.json eslint.config.mjs .prettierrc.json .github/workflows/docs.publish.yml",
+    "lint": "eslint scripts/docs scripts/skills scripts/harness-smoke.mjs scripts/harness-smoke.test.mjs docs/.vitepress eslint.config.mjs",
+    "test": "node --test scripts/skills/*.test.mjs scripts/install-dev-skills.test.mjs scripts/harness-smoke.test.mjs && bun test ./.agents/skills/utility/isolated-workspace/scripts/create.test.ts ./.agents/skills/utility/cleanup-workspaces/scripts/cleanup.test.ts",
+    "test:harnesses": "node --test scripts/harness-smoke.test.mjs",
+    "smoke:harness": "node scripts/harness-smoke.mjs"
   },
   "devDependencies": {
     "@catppuccin/vitepress": "0.1.4",

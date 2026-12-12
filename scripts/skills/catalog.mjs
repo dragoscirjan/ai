@@ -194,6 +194,9 @@ export function closure(names, catalog) {
   names.forEach(visit);
   return [...done];
 }
+function retiredSkillPath(path) {
+  return path === ".agents/skills/retired" || path.startsWith(".agents/skills/retired/");
+}
 function localSkillPaths(root) {
   const result = new Map();
   const git = spawnSync(
@@ -210,12 +213,14 @@ function localSkillPaths(root) {
       "-z",
       "--",
       ".agents/skills",
+      ":(exclude).agents/skills/retired/**",
     ],
     { encoding: "utf8", timeout: 30000, maxBuffer: 4 * 1024 * 1024 },
   );
   if (git.status === 0) {
     for (const path of git.stdout.split("\0")) {
-      if (!path.endsWith("/SKILL.md") || !existsSync(join(root, path))) continue;
+      if (retiredSkillPath(path) || !path.endsWith("/SKILL.md") || !existsSync(join(root, path)))
+        continue;
       noLinks(root, join(root, path));
       const name = basename(dirname(path));
       check(!result.has(name), `Duplicate local skill name: ${name}`);
@@ -235,9 +240,14 @@ function localSkillPaths(root) {
         return;
       }
       for (const entry of readdirSync(path, { withFileTypes: true })) {
-        if ([".git", "node_modules"].includes(entry.name)) continue;
+        const child = join(path, entry.name);
+        if (
+          [".git", "node_modules"].includes(entry.name) ||
+          retiredSkillPath(relative(root, child).split(sep).join("/"))
+        )
+          continue;
         check(!entry.isSymbolicLink(), "Symlink in skill inventory");
-        if (entry.isDirectory()) visit(join(path, entry.name), depth + 1);
+        if (entry.isDirectory()) visit(child, depth + 1);
       }
     }
     visit(join(root, ".agents/skills"));
@@ -304,6 +314,10 @@ export function loadCatalog(path = CATALOG_PATH, sourceRoot) {
       `Invalid skill kind: ${name}`,
     );
     source(definition.source);
+    check(
+      !retiredSkillPath(definition.source.path),
+      `Retired skills cannot be catalogued: ${name}`,
+    );
     if (definition.upstream) source(definition.upstream, true);
     check(
       definition.kind !== "upstream" || definition.source.type === "github",

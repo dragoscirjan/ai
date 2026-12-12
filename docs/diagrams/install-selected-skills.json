@@ -8,7 +8,7 @@
     "output": ".docs-artifacts/archify/install-selected-skills.html",
     "repository": {
       "url": "git@github.com:dragoscirjan/ai.git",
-      "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+      "revision": "10a0d3a645960b209dd1a98ef6ac203378c47d7b",
       "link_mode": "local-only"
     },
     "legend": {
@@ -201,7 +201,7 @@
       "dot": "amber",
       "title": "Scope and stopping point",
       "items": [
-        "Use the Node.js CLI for installation. Existing destinations require explicit overwrite approval; unsupported semantic adaptations stop installation. Instruction review is a separate, explicitly requested sync-my-agents operation, not an installation step.",
+        "Use the Node.js CLI for installation. Existing destinations require explicit overwrite approval; unsupported semantic adaptations stop installation. Instruction review is a separate, explicitly requested sync-my-agents-md operation, not an installation step.",
         "Suggested handoffs are not declared instruction dependencies or permission for another phase."
       ]
     }

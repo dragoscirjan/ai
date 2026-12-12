@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { parse, stringify } from "yaml";
 import {
@@ -39,6 +40,90 @@ function changed(t, mutate) {
   writeFileSync(path, stringify(data));
   return path;
 }
+function retirementFixture(t, useGit = false) {
+  const directory = mkdtempSync(join(tmpdir(), "retired-skill-inventory-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const catalog = loadCatalog();
+  const writeSkill = (path, text) => {
+    const file = join(directory, path, "SKILL.md");
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
+  };
+  for (const entry of catalog.skills.filter((entry) => entry.source.type === "local"))
+    writeSkill(
+      entry.source.path,
+      `---\nname: ${entry.name}\ndescription: "Inventory fixture"\n${entry.prerequisites.length ? `requires: ${JSON.stringify(entry.prerequisites)}\n` : ""}---\n`,
+    );
+  const archived = ".agents/skills/retired/background-agents-v1";
+  writeSkill(archived, "Archived historical content, intentionally invalid as an active skill.\n");
+  if (useGit) {
+    for (const args of [
+      ["init", "--quiet", directory],
+      ["-C", directory, "add", "--", ".agents/skills"],
+    ]) {
+      const git = spawnSync("git", args, { encoding: "utf8" });
+      assert.equal(git.status, 0, git.stderr);
+    }
+  }
+  writeSkill(".agents/skills/retired/another-archive", "Another inactive snapshot.\n");
+  return { directory, catalog, writeSkill, archived };
+}
+
+for (const useGit of [false, true])
+  test(`retired skills are excluded from ${useGit ? "Git-backed" : "filesystem"} source inventory and CLI output`, (t) => {
+    const fixture = retirementFixture(t, useGit);
+    const actual = loadCatalog(CATALOG_PATH, fixture.directory);
+    assert.deepEqual(
+      actual.skills.map((entry) => entry.name),
+      fixture.catalog.skills.map((entry) => entry.name),
+    );
+    const cli = spawnSync(
+      process.execPath,
+      [
+        join(PACKAGE_ROOT, "scripts/skills/sync.mjs"),
+        "list",
+        "--source-root",
+        fixture.directory,
+        "--json",
+      ],
+      { cwd: fixture.directory, encoding: "utf8" },
+    );
+    assert.equal(cli.status, 0, cli.stderr);
+    const result = JSON.parse(cli.stdout);
+    assert.deepEqual(
+      result.skills.map((entry) => entry.name),
+      fixture.catalog.skills.map((entry) => entry.name),
+    );
+    assert.doesNotMatch(cli.stdout, /background-agents-v1|another-archive/);
+    assert.match(
+      readFileSync(join(fixture.directory, fixture.archived, "SKILL.md"), "utf8"),
+      /Archived historical content/,
+    );
+  });
+
+test("retired skill exclusion does not hide other unregistered source directories", (t) => {
+  const fixture = retirementFixture(t);
+  fixture.writeSkill(
+    ".agents/skills/retired-tools/not-in-catalog",
+    "---\nname: not-in-catalog\ndescription: A normal unregistered skill\n---\n",
+  );
+  assert.throws(() => loadCatalog(CATALOG_PATH, fixture.directory), /Catalog coverage differs/);
+});
+
+for (const [label, name, path] of [
+  ["local archive", "background-agents", ".agents/skills/retired/background-agents"],
+  ["root archive", "background-agents", ".agents/skills/retired"],
+  ["remote archive", "archify", ".agents/skills/retired/archify"],
+])
+  test(`retired skills cannot enter the published catalog through a ${label}`, (t) => {
+    const pathToCatalog = changed(t, (data) => {
+      const entry = data.skills[name];
+      entry.source.path = path;
+      entry.install.argv[4] = `${entry.source.repository ?? data.repository}/tree/${entry.source.revision ?? data.ref}/${path}`;
+    });
+    assert.throws(() => loadCatalog(pathToCatalog), /Retired skills cannot be catalogued/);
+  });
+
 test("catalog covers every tracked/local skill and six shared groups", () => {
   const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT);
   assert.equal(c.skills.length, 28);
