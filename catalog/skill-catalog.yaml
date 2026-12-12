@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=./skill-catalog.schema.json
-# One authored catalog: sources, installation, adaptation intent, selection, and deprecations.
-# Installation argv describes an approved mechanism; inspection never executes it.
+# One authored catalog: sources, installation, adaptation intent, selection, and deprecations. Installation argv describes an approved mechanism; inspection never executes it.
 schemaVersion: 2
 repository: https://github.com/dragoscirjan/ai
 ref: main
@@ -26,7 +25,8 @@ groups:
   utility:
     title: Utility
     summary: "Run background agents, initialize projects, isolate changes, and clean approved workspaces."
-    skills: [init-project, isolated-workspace, cleanup-workspaces, background-agents]
+    skills:
+      [init-project, isolated-workspace, cleanup-workspaces, background-agents, background-agents-2]
   unpolished:
     title: Unpolished
     summary: "Audit instruction changes."
@@ -956,6 +956,36 @@ skills:
         ]
     legal:
       - path: LICENSE
+        target: LICENSE
+        spdx: MIT
+  background-agents-2:
+    kind: authored
+    description: "Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state."
+    source:
+      type: local
+      path: .agents/skills/utility/background-agents-2
+    category: orchestration
+    selection: optional
+    safety: bounded-child-agents-and-parent-owned-writes
+    harnesses: [pi, opencode, claude-code]
+    prerequisites: []
+    runtime:
+      - Requires asynchronous child execution, completion delivery, correlated parent-worker controls, confirmed stopping, durable task storage, and parent-controlled recovery.
+      - Writable workers require a parent-assigned working directory and exclusive write ownership.
+    signals: {}
+    install:
+      argv:
+        [
+          npx,
+          -y,
+          skills@1.7.4,
+          add,
+          https://github.com/dragoscirjan/ai/tree/main/.agents/skills/utility/background-agents-2,
+          --skill,
+          background-agents-2,
+        ]
+    legal:
+      - path: .agents/skills/utility/background-agents-2/LICENSE
         target: LICENSE
         spdx: MIT
 deprecations:

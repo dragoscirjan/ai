@@ -369,7 +369,7 @@ export const workflows = [
       work("background-agents", "Run authorized child work"),
       work("background-agents", "Integrate and validate"),
     ],
-    optional: ["isolated-workspace", "code-review"],
+    optional: ["isolated-workspace", "code-review", "background-agents-2"],
     limit:
       "Before launch, verify background execution, completion delivery, correlated parent-worker messages, stop confirmation, approved durable storage, effective limits, and a mode without automatic relaunches. Choose staffing from ready independent work and available capacity; no lifetime launch quota applies. Missing requirements block dispatch rather than authorize another launcher.\n\nThe parent assigns the current worktree and exact writable paths, with one writer per directory. Workers do not manage worktrees or branches. Use correlated questions, replies, and control receipts. Milestone checkpoints must work without context telemetry. Before launching a successor, the parent confirms that the predecessor can no longer write and accounts for partial effects. Preserve completed effects during recovery.\n\nReport unsupported inspection or controls and preserve approval and acceptance gates. Check the selected harness's setup and limitations on the background-agents skill page. Instruction checks do not replace separately authorized runtime verification.",
   },

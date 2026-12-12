@@ -41,5 +41,6 @@ Report unsupported inspection or controls and preserve approval and acceptance g
 
 - Choose [`isolated-workspace`](/skills/isolated-workspace) when a modifying task needs a dedicated branch or bookmark and a choice between the current checkout and a separate workspace.
 - Choose [`code-review`](/skills/code-review) when you want changes since a fixed commit, branch, tag, or merge-base checked against both standards and the originating specification.
+- Choose [`background-agents-2`](/skills/background-agents-2) when you explicitly select the compact delegation workflow for comparison or authorized work.
 
 Optional branches are not prerequisites or permission to launch another phase. You can omit them or stop at the stated result. See [relationship types](/reference/relationships) for the distinction.

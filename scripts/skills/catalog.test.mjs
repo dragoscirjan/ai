@@ -17,7 +17,7 @@ import {
 test("maintained packages contain their own complete legal files for standalone acquisition", () => {
   const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT),
     own = c.skills.filter((entry) => entry.source.type === "local");
-  assert.equal(own.length, 23);
+  assert.equal(own.length, 24);
   for (const entry of own) {
     assert.ok(
       readFileSync(join(PACKAGE_ROOT, entry.source.path, "README.md"), "utf8").includes("## Usage"),
@@ -41,7 +41,7 @@ function changed(t, mutate) {
 }
 test("catalog covers every tracked/local skill and six shared groups", () => {
   const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT);
-  assert.equal(c.skills.length, 28);
+  assert.equal(c.skills.length, 29);
   assert.equal(Object.keys(c.groups).length, 6);
   assert.equal(c.byName.has("sync-my-skills"), false);
   assert.equal(c.byName.get("sync-my-agents-md").scope, "both");

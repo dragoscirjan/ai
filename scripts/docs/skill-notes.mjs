@@ -224,3 +224,12 @@ export const notes = {
     stop: "A retrospective does not grant permission to rewrite policy, replace tools, or clean workspaces. Route each proposed change through its own approval boundary.",
   },
 };
+
+notes["background-agents-2"] = {
+  ...notes["background-agents"],
+  when: "You explicitly select the compact delegation workflow for comparison or authorized work.",
+  result:
+    "A self-contained instruction set with bounded workers, parent-owned decisions, recoverable state, and concise evidence-backed handoffs.",
+  prompt:
+    "Use background-agents-2 for this authorized task. Keep the parent available, assign bounded workers, and return evidence-backed handoffs.",
+};

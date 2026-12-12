@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { catalog, groups, localInstructions, root } from "./data.mjs";
@@ -37,7 +37,13 @@ const expected = {
     "archify",
   ],
   "agentic-work": ["writing-for-agents", "sync-my-agents-md"],
-  utility: ["init-project", "isolated-workspace", "cleanup-workspaces", "background-agents"],
+  utility: [
+    "init-project",
+    "isolated-workspace",
+    "cleanup-workspaces",
+    "background-agents",
+    "background-agents-2",
+  ],
   unpolished: ["instruction-maintenance"],
 };
 
@@ -210,6 +216,79 @@ test("background harness setup and smoke limits stay on the existing skill page"
   assert.match(page, /harness-smoke\.mjs/);
   assert.doesNotMatch(page, /\/guide\/background-execution|references\/harnesses/);
   assert.equal(generatedPages().has("guide/background-execution.md"), false);
+});
+
+test("compact background variant is independent, explicit-only and below the instruction word budget", () => {
+  const c = catalog();
+  const entry = c.byName.get("background-agents-2");
+  assert.ok(entry);
+  assert.deepEqual(entry.prerequisites, []);
+  assert.equal(entry.selection, "optional");
+  const directory = join(root, entry.source.path);
+  assert.deepEqual(readdirSync(directory).sort(), ["LICENSE", "README.md", "SKILL.md"]);
+  const text = localInstructions(entry.name);
+  assert.match(text, /^name: background-agents-2$/m);
+  assert.match(text, /^disable-model-invocation: true$/m);
+  assert.doesNotMatch(
+    text,
+    /^requires:|references\/|pi-subagents|contact_supervisor|subagent_supervisor|Claude Code|OpenCode/m,
+  );
+  assert.ok(
+    text.trim().split(/\s+/).length < 2000,
+    "Instruction word budget excludes README and license",
+  );
+  const original = join(root, ".agents/skills/utility/background-agents");
+  const originalInstructions = [
+    localInstructions("background-agents"),
+    ...["acceptance.md", "protocol.md", "write-ownership.md"].map((file) =>
+      readFileSync(join(original, "references", file), "utf8"),
+    ),
+  ].join("\n");
+  assert.ok(text.length < originalInstructions.length);
+  verifySkillIndependence(directory, entry, {
+    repository: c.repository,
+    ref: c.ref,
+    linkSources: c.skills,
+  });
+  assert.equal(
+    readFileSync(join(directory, "LICENSE"), "utf8"),
+    readFileSync(join(root, ".agents/skills/utility/background-agents/LICENSE"), "utf8"),
+  );
+  const page = generatedPages().get("skills/background-agents-2.md");
+  assert.ok(page.includes(notes["background-agents"].details));
+  assert.match(page, /Use background-agents-2/);
+  assert.ok(
+    workflows.find((recipe) => recipe.id === "delegate-bounded-work").optional.includes(entry.name),
+  );
+  const routing = readFileSync(join(root, "AGENTS.md"), "utf8");
+  assert.doesNotMatch(routing, /background-agents-2/);
+});
+
+test("compact background variant preserves intent through a central parent-decision rule", () => {
+  const text = localInstructions("background-agents-2");
+  for (const contract of [
+    /Prefer integrated tools, actions, or MCPs/,
+    /failure, missing capability, uncertain outcome, retry, fallback/,
+    /parent.*decision/i,
+    /one writer per working directory/i,
+    /including the parent/,
+    /symlinks or path traversal/,
+    /no task-wide launch quota/i,
+    /parent model by default/i,
+    /No nested delegation/,
+    /yield the turn/,
+    /queue acceptance, consumption, and compliance/i,
+    /duplicate, stale, or late/i,
+    /checkpoint at milestones/i,
+    /telemetry is optional/i,
+    /Automatic worker relaunch is prohibited/,
+    /full transcript/,
+    /inspect recorded runs/,
+    /Standards and Spec/,
+    /passed, failed, blocked, or unrun/,
+    /Static checks.*do not prove/,
+  ])
+    assert.match(text, contract);
 });
 
 test("goal-based navigation keeps every existing recipe reachable without changing its URL", () => {

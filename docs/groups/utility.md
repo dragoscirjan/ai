@@ -32,6 +32,12 @@ When background delegation is authorized, keep the main agent available by assig
 
 **Choose it when:** You authorize background workers for substantial work while keeping the main conversation available.
 
+## [`background-agents-2`](/skills/background-agents-2)
+
+Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state.
+
+**Choose it when:** You explicitly select the compact delegation workflow for comparison or authorized work.
+
 ## Related procedures
 
 [Choose an end-to-end workflow](/workflows/) before selecting an individual procedure.
