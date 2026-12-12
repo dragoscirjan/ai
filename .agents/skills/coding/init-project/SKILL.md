@@ -15,11 +15,11 @@ Initialize only the explicitly requested phase. Loading instructions grants no s
 
 ## 1. Select one phase
 
-| Requested setup | Read the applicable definition | Helper from this directory |
-|---|---|---|
-| Shared foundation | [Project foundation](references/project.md) | `scripts/init.ts` |
-| TypeScript | [TypeScript rules](references/typescript.md) | `scripts/typescript/init.ts` |
-| Godot GDScript | [GDScript rules](references/gdscript.md) | `scripts/gdscript/init.ts` |
+| Requested setup   | Read the applicable definition               | Helper from this directory   |
+| ----------------- | -------------------------------------------- | ---------------------------- |
+| Shared foundation | [Project foundation](references/project.md)  | `scripts/init.ts`            |
+| TypeScript        | [TypeScript rules](references/typescript.md) | `scripts/typescript/init.ts` |
+| Godot GDScript    | [GDScript rules](references/gdscript.md)     | `scripts/gdscript/init.ts`   |
 
 Read only applicable definitions, their linked prerequisites first, and each document once. Missing references, cycles, unsupported languages, or unsupported project shapes stop setup for a new approved plan.
 

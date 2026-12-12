@@ -19,13 +19,13 @@ Follow project and task permissions. Installation authorizes nothing. Verify eac
 
 Use the harness's default child-delegation interfaces. Prefer integrated tools, actions, or MCPs before choosing external sources. Verify support for:
 
-| Operation | Required evidence |
-| --- | --- |
-| Launch a background child | Run identity and return before completion |
-| Receive completion and inspect status | Outcome associated with that child |
-| Exchange questions, replies, and changed instructions | Target, request identity, and correlated receipt |
-| Stop a child | Confirmation that it can no longer write |
-| Preserve task state | Approved storage retained through compaction and reconnection |
+| Operation                                             | Required evidence                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------- |
+| Launch a background child                             | Run identity and return before completion                     |
+| Receive completion and inspect status                 | Outcome associated with that child                            |
+| Exchange questions, replies, and changed instructions | Target, request identity, and correlated receipt              |
+| Stop a child                                          | Confirmation that it can no longer write                      |
+| Preserve task state                                   | Approved storage retained through compaction and reconnection |
 
 Check live inspection separately. An observer is not interactive attachment.
 
@@ -37,13 +37,13 @@ Choose staffing from ready independent work, dependencies, resources, and verifi
 
 Maintain one durable task record, separate from expiring completion notices. Record the fields below once and give each worker the relevant fields as its self-contained brief.
 
-| Assignment | Record |
-| --- | --- |
-| Purpose | Task/assignment ID and revision, objective, acceptance criteria, dependencies, source references |
-| Authority | Allowed tools and operations, approval ceiling, parent contact route, stop conditions |
-| Ownership | Directory/ref, starting changes, exact readable/writable paths, current writer |
-| Execution | Run IDs, every launch attempt and outcome, model choice, effective limits |
-| Evidence | Status and observations, checkpoints, completed work, partial effects, checks and provenance, artifact references |
+| Assignment   | Record                                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Purpose      | Task/assignment ID and revision, objective, acceptance criteria, dependencies, source references                               |
+| Authority    | Allowed tools and operations, approval ceiling, parent contact route, stop conditions                                          |
+| Ownership    | Directory/ref, starting changes, exact readable/writable paths, current writer                                                 |
+| Execution    | Run IDs, every launch attempt and outcome, model choice, effective limits                                                      |
+| Evidence     | Status and observations, checkpoints, completed work, partial effects, checks and provenance, artifact references              |
 | Continuation | Pending questions and control receipts, uncertainty, blockers, remaining work, next action or wake-up event, parent assessment |
 
 Keep secrets and full transcripts out. Update the record at meaningful progress, questions, control events, checkpoints, settlement, and acceptance. Give workers a concise return contract covering status, result, changed paths/ref, checks, uncertainty, blockers, and artifacts.

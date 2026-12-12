@@ -9,6 +9,8 @@ export default [
       "scripts/harness-smoke.test.mjs",
       "scripts/docs/**/*.mjs",
       "scripts/skills/**/*.mjs",
+      "scripts/quality/**/*.mjs",
+      "commitlint.config.mjs",
       "docs/.vitepress/**/*.mjs",
       "eslint.config.mjs",
     ],

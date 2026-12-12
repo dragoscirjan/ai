@@ -1,0 +1,4 @@
+set -eu
+export MISE_AUTO_INSTALL=0
+mise run format:check
+mise run lint

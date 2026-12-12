@@ -98,6 +98,8 @@ When an instruction adaptation is performed through the `instruction-maintenance
 
 When a change modifies Markdown:
 
+- Run `mise run format:markdown:check` and `mise run lint:markdown`. The scope includes root Markdown and all tracked grouped skill packages, including retired packages, but excludes generated pages and flat external installations.
+- Use `mise run format:markdown` only for approved aesthetic fixes. Review exact instruction diffs before writing. Preserve prose, frontmatter values, code examples, and link text, destinations, and titles.
 - Review heading order and section structure.
 - Check local and external links.
 - Review code fences, commands, paths, and examples manually.

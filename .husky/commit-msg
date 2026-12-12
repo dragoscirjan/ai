@@ -1,0 +1,3 @@
+set -eu
+export MISE_AUTO_INSTALL=0
+exec mise exec -- pnpm exec commitlint --edit "$1"
