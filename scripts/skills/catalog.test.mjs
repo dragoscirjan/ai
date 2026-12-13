@@ -133,19 +133,19 @@ test("catalog covers every tracked/local skill and six shared groups", () => {
   assert.deepEqual(c.byName.get("sync-my-agents-md").prerequisites, []);
   assert.deepEqual(closure(["coding-with-rules"], c), ["coding", "coding-with-rules"]);
 });
-test("cvs-workflow is a model-invoked independent skill with four backend references", () => {
+test("vcs-workflow is a model-invoked independent skill with four backend references", () => {
   const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT);
-  const entry = c.byName.get("cvs-workflow");
+  const entry = c.byName.get("vcs-workflow");
   assert.deepEqual(entry.source, {
     type: "local",
-    path: ".agents/skills/coding/cvs-workflow",
+    path: ".agents/skills/coding/vcs-workflow",
   });
   assert.equal(entry.category, "version-control");
   assert.deepEqual(entry.prerequisites, []);
-  assert.deepEqual(closure(["cvs-workflow"], c), ["cvs-workflow"]);
+  assert.deepEqual(closure(["vcs-workflow"], c), ["vcs-workflow"]);
   const source = readFileSync(join(PACKAGE_ROOT, entry.source.path, "SKILL.md"), "utf8");
   const metadata = parse(source.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
-  assert.equal(metadata.name, "cvs-workflow");
+  assert.equal(metadata.name, "vcs-workflow");
   assert.notEqual(metadata["disable-model-invocation"], true);
   assert.deepEqual(readdirSync(join(PACKAGE_ROOT, entry.source.path, "references")).sort(), [
     "git.md",

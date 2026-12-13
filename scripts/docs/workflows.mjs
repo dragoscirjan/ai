@@ -189,7 +189,7 @@ export const workflows = [
       work("document-project", "Update affected guidance"),
       work("coding", "Account for quality gates"),
     ],
-    optional: ["cvs-workflow", "tdd", "code-review", "debloat"],
+    optional: ["vcs-workflow", "tdd", "code-review", "debloat"],
     limit:
       "Do not run initiative, research, and specification merely to fill a pipeline. Follow target policy for approval and documentation requirements.",
   },

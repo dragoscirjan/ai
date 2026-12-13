@@ -1,15 +1,15 @@
-# cvs-workflow
+# vcs-workflow
 
-Standardize Git, Git-backed Jujutsu, and Mercurial operations with Conventional Commits, issue-linked task refs, shared-history protection, and explicit PR merge consent.
+Standardize Git, Git-backed Jujutsu, and Mercurial operations with Conventional Commits, issue-linked task refs, shared-history protection, release-tag integrity, and explicit PR merge consent.
 
-The skill is independent and requires the selected VCS CLI. Its four backend references are supporting documents, not separate skills. Task planning, workspace setup, and publication authority remain with the project.
+The skill is independent and requires the selected VCS CLI. Its four backend references are supporting documents, not separate skills. Task planning, workspace setup, and publication authority remain with the project. Users and projects choose their own validation policy and enforcement; the skill configures neither hooks nor CI.
 
 ## Usage
 
 Example request to an agent with the skill installed:
 
 ```text
-Use cvs-workflow to inspect the prepared change for issue 123. Check the task ref, commit message, outgoing scope, and backend-specific risks. Do not commit, publish, or merge.
+Use vcs-workflow to inspect the prepared change for issue 123. Check the task ref, commit message, outgoing scope, and backend-specific risks. Do not commit, publish, or merge.
 ```
 
 ## Install
@@ -18,7 +18,7 @@ Run from the target project with Node.js 22.20 or newer, Git, and npm available.
 
 ```sh
 ref="<published-tag-or-commit>"
-npx -y skills@1.7.4 add "https://github.com/dragoscirjan/ai/tree/$ref/.agents/skills/coding/cvs-workflow" --skill cvs-workflow
+npx -y skills@1.7.4 add "https://github.com/dragoscirjan/ai/tree/$ref/.agents/skills/coding/vcs-workflow" --skill vcs-workflow
 ```
 
 ## Origin

@@ -18,7 +18,7 @@ groups:
       [
         coding,
         coding-with-rules,
-        cvs-workflow,
+        vcs-workflow,
         scaffold,
         code-review,
         systematic-debugging,
@@ -330,12 +330,12 @@ skills:
       - path: .agents/skills/coding/coding-with-rules/LICENSE
         target: LICENSE
         spdx: MIT
-  cvs-workflow:
+  vcs-workflow:
     kind: authored
     description: "Apply Conventional Commits, issue-linked task refs, shared-history safeguards, and PR merge consent when committing or synchronizing Git, Jujutsu, or Mercurial changes."
     source:
       type: local
-      path: .agents/skills/coding/cvs-workflow
+      path: .agents/skills/coding/vcs-workflow
     category: version-control
     selection: optional
     safety: project-vcs-write-guidance
@@ -352,12 +352,12 @@ skills:
           -y,
           skills@1.7.4,
           add,
-          https://github.com/dragoscirjan/ai/tree/main/.agents/skills/coding/cvs-workflow,
+          https://github.com/dragoscirjan/ai/tree/main/.agents/skills/coding/vcs-workflow,
           --skill,
-          cvs-workflow,
+          vcs-workflow,
         ]
     legal:
-      - path: .agents/skills/coding/cvs-workflow/LICENSE
+      - path: .agents/skills/coding/vcs-workflow/LICENSE
         target: LICENSE
         spdx: MIT
   debloat:

@@ -22,7 +22,7 @@ The [YAML catalog](https://github.com/dragoscirjan/ai/blob/main/catalog/skill-ca
 | [`code-review`](/skills/code-review) | Upstream-derived; maintained here | optional |
 | [`coding`](/skills/coding) | Authored here | detected |
 | [`coding-with-rules`](/skills/coding-with-rules) | Authored here | optional |
-| [`cvs-workflow`](/skills/cvs-workflow) | Authored here | optional |
+| [`vcs-workflow`](/skills/vcs-workflow) | Authored here | optional |
 | [`debloat`](/skills/debloat) | Authored here | optional |
 | [`grilling`](/skills/grilling) | Upstream-only; approved external setup | optional |
 | [`document-project`](/skills/document-project) | Authored here | recommended |

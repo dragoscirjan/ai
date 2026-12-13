@@ -22,7 +22,7 @@ const expected = {
   coding: [
     "coding",
     "coding-with-rules",
-    "cvs-workflow",
+    "vcs-workflow",
     "scaffold",
     "code-review",
     "systematic-debugging",

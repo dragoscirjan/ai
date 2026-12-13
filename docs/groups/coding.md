@@ -20,7 +20,7 @@ Language-aware coding: resolve the base workflow, then select rules for the lang
 
 **Choose it when:** Code or toolchain work needs the base coding workflow plus rules for its actual languages and extensions.
 
-## [`cvs-workflow`](/skills/cvs-workflow)
+## [`vcs-workflow`](/skills/vcs-workflow)
 
 Apply Conventional Commits, issue-linked task refs, shared-history safeguards, and PR merge consent when committing or synchronizing Git, Jujutsu, or Mercurial changes.
 
