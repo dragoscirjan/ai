@@ -8,7 +8,7 @@
     "output": ".docs-artifacts/archify/plan-a-project.html",
     "repository": {
       "url": "git@github.com:dragoscirjan/ai.git",
-      "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+      "revision": "a03109b755e7dc6a0e11cd900c0dbae2934f17ac",
       "link_mode": "local-only"
     },
     "legend": {
@@ -106,7 +106,7 @@
         {
           "path": ".agents/skills/productivity/plan-tasks/SKILL.md",
           "line": 1,
-          "end_line": 29,
+          "end_line": 39,
           "label": "Authoritative skill instructions"
         }
       ]
@@ -174,7 +174,7 @@
         {
           "path": ".agents/skills/productivity/plan-tasks/SKILL.md",
           "line": 1,
-          "end_line": 29,
+          "end_line": 39,
           "label": "Authoritative skill instructions"
         }
       ]
@@ -191,7 +191,7 @@
         {
           "path": ".agents/skills/productivity/plan-tasks/SKILL.md",
           "line": 1,
-          "end_line": 29,
+          "end_line": 39,
           "label": "Authoritative skill instructions"
         }
       ]
