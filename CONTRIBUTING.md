@@ -57,6 +57,8 @@ When another workflow needs hosted-repository identity, query project-scoped mem
 
 Keep each leaf skill useful on its own: state its scope, real prerequisites, and operation-specific safeguards. Operational cross-skill names and links in a portable package must refer only to self or declared `requires`. Apply this rule to `SKILL.md`, supporting documents, examples, helper references, and overview content outside factual attribution. Keep valid same-package references, self/upstream attribution, legal notices, and software/runtime documentation; ordinary discipline or product names are not skill dependencies.
 
+The six bundled output templates in `sync-my-agents-md/templates/` may name target-project skills without declaring synchronizer dependencies. This exception covers only `AGENTS.template.md`, `ARCHITECTURE.template.md`, `CLAUDE.template.md`, `CONTRIBUTING.template.md`, `DOCUMENTATION.template.md`, and `VALIDATION.template.md`. All other portability checks remain applicable; operational instructions, supporting references, and generated skill profiles receive no exception.
+
 Keep optional companions, next-skill recommendations, reverse links to dependent callers, and negated "not a dependency" name-dropping out of portable packages and individual skill profiles. Do not expand `requires` merely to retain a recommendation. Keep collection-specific setup, catalogs, sync tools, and migration history in repository-level documentation rather than portable packages.
 
 ### Skill overview READMEs

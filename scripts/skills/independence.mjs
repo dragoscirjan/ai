@@ -13,6 +13,8 @@ const collectionPath =
 const legalName =
   /^(?:LICEN[CS]E(?:[._-].*)?|COPYING(?:[._-].*)?|NOTICE(?:[._-].*)?|THIRD_PARTY_NOTICES(?:[._-].*)?)$/i;
 const instructionFile = /\/SKILL\.md$/i;
+const outputTemplate =
+  /^templates\/(?:AGENTS|ARCHITECTURE|CLAUDE|CONTRIBUTING|DOCUMENTATION|VALIDATION)\.template\.md$/;
 const importPaths =
   /(?:\bfrom\s*|\bimport\s*\(|\brequire\s*\(|\bimport\s*)\s*["'](\.{1,2}\/[^"']+)["']/g;
 function decode(value, context) {
@@ -33,6 +35,7 @@ function contextFor(entry, plan, file, profile) {
     plan,
     file,
     profile,
+    outputTemplate: !profile && entry.name === "sync-my-agents-md" && outputTemplate.test(file),
     origins,
     current: sourceOrigin(entry.source, plan),
     allowed: new Set([entry.name, ...entry.prerequisites]),
@@ -41,7 +44,7 @@ function contextFor(entry, plan, file, profile) {
 }
 function named(name, context) {
   check(
-    context.allowed.has(name),
+    context.outputTemplate || context.allowed.has(name),
     `Undeclared skill reference: ${context.entry.name} -> ${name} (${context.file})`,
   );
 }

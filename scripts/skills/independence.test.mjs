@@ -69,6 +69,92 @@ for (const body of [
     const f = fixture(t);
     verifyMarkdownIndependence(body, f.entry, f.plan, "notes.md");
   });
+test("synchronizer output templates may reference target-project skills", (t) => {
+  const f = fixture(t, "sync-my-agents-md");
+  for (const name of [
+    "AGENTS",
+    "ARCHITECTURE",
+    "CLAUDE",
+    "CONTRIBUTING",
+    "DOCUMENTATION",
+    "VALIDATION",
+  ]) {
+    const file = `templates/${name}.template.md`;
+    assert.doesNotThrow(() =>
+      verifyMarkdownIndependence(
+        "Use `grilling`. /skill:code-review\n\n[Required](../unknown-helper/SKILL.md)",
+        f.entry,
+        f.plan,
+        file,
+      ),
+    );
+    assert.doesNotThrow(() =>
+      verifyMarkdownIndependence(
+        readFileSync(join(PACKAGE_ROOT, f.entry.source.path, file), "utf8"),
+        f.entry,
+        f.plan,
+        file,
+      ),
+    );
+  }
+  assert.deepEqual(f.entry.prerequisites, []);
+});
+test("output-template exception cannot hide operational or profile dependencies", (t) => {
+  const f = fixture(t, "sync-my-agents-md");
+  for (const file of [
+    "SKILL.md",
+    "README.md",
+    "references/policy-coverage.md",
+    "AGENTS.template.md",
+    "templates/AGENTS.md",
+    "templates/OTHER.template.md",
+    "templates/nested/AGENTS.template.md",
+  ])
+    assert.throws(
+      () =>
+        verifyMarkdownIndependence(
+          "---\nname: sync-my-agents-md\ndescription: Fixture skill.\n---\n\nUse `grilling`.",
+          f.entry,
+          f.plan,
+          file,
+        ),
+      /Undeclared skill reference/,
+    );
+  assert.throws(
+    () =>
+      verifyMarkdownIndependence(
+        "Use `grilling`.",
+        f.entry,
+        f.plan,
+        "templates/AGENTS.template.md",
+        { profile: true },
+      ),
+    /Undeclared skill reference/,
+  );
+  const other = fixture(t);
+  assert.throws(
+    () =>
+      verifyMarkdownIndependence(
+        "Use `grilling`.",
+        other.entry,
+        other.plan,
+        "templates/AGENTS.template.md",
+      ),
+    /Undeclared skill reference/,
+  );
+});
+test("output templates retain collection-guidance and reference-encoding checks", (t) => {
+  const f = fixture(t, "sync-my-agents-md");
+  for (const [body, error] of [
+    ["Use sync-skills to prepare this skill.", /Collection guidance/],
+    ["[Setup](../../../../../catalog/skill-catalog.yaml)", /Collection guidance/],
+    ["[Data](./value%file.md)", /Invalid reference encoding/],
+  ])
+    assert.throws(
+      () => verifyMarkdownIndependence(body, f.entry, f.plan, "templates/AGENTS.template.md"),
+      error,
+    );
+});
 test("frontmatter compatibility cannot hide a skill invocation", (t) => {
   const f = fixture(t);
   assert.throws(
