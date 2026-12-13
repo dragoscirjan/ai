@@ -2,7 +2,7 @@
 
 <!-- DOCUMENTATION_PLATFORM: Use the same owner-selected platform for user and architecture documentation. Inspect existing choices; ask if none is settled or they conflict. Adapt copied product terminology and platform-specific wording, paths, configuration, navigation, references, and verified commands in the proposed output. Synchronization does not create or migrate a site. -->
 
-<!-- PROJECT_NAME: Verified project name. -->
+<!-- PROJECT_NAME: Use the project name established by repository metadata or existing documentation. Ask the owner if authoritative sources disagree. -->
 
 # Documenting {{PROJECT_NAME}}
 
@@ -14,7 +14,7 @@ User instructions MUST stay implementation-agnostic. Mention tools, libraries, f
 
 Identify the distribution and revision. Never present plans or gated capabilities as usable, or unreleased candidates as published packages. Unavailable prerequisites are limitations, not reasons to substitute contributor setup. Runtime refactors MUST preserve user journeys, not replace them with implementation inventories.
 
-<!-- AUDIENCE_AND_BOUNDARIES: Readers, assumed knowledge, and supported reader tasks. -->
+<!-- AUDIENCE_AND_BOUNDARIES: Identify the project's actual readers, assumed knowledge, and supported tasks from evidence or owner decisions. Adapt copied product terminology in the proposed output. Add reader rules beyond the baseline only for an evidenced gap with approval of the exact text; leave unnecessary extensions empty. -->
 
 {{AUDIENCE_AND_BOUNDARIES}}
 
@@ -22,7 +22,7 @@ Identify the distribution and revision. Never present plans or gated capabilitie
 
 Organize by user tasks, not source modules. Add pages within these sections:
 
-<!-- TODO: translate this into a set of generic instructions that can apply to all projects -->
+<!-- TOPIC_MAP: Derive the proposed page map from supported user tasks and the existing documentation structure. Replace product-specific review, model, and integration examples with applicable project topics; do not copy this example inventory as a mandatory page list. Preserve canonical locations and incoming links, ask about unresolved placement, and obtain approval before adding or restructuring pages. -->
 
 - `docs/index.md`: product overview, verified local-review example, and first-use actions.
 - `docs/get-started/`:
@@ -55,7 +55,7 @@ Engineering documentation is never a prerequisite for ordinary use. Link its ava
 
 `README.md` owns introductory links. `docs/.vitepress/config.ts` owns navigation, sidebar, and `DOCS_BASE`; register product pages there. Rebuild generated `docs/.vitepress/dist/` and `docs/.vitepress/cache/`, never edit them.
 
-<!-- SOURCES_AND_OWNERSHIP: Canonical sources, navigation, maintainers, and generated-output boundaries. -->
+<!-- SOURCES_AND_OWNERSHIP: Record verified source directories, navigation/configuration owners, maintainers, and generated-output boundaries for the shared selected documentation platform. Adapt platform-specific paths from evidence. Add ownership rules only for an evidenced gap with approval of the exact text; reference canonical explanations instead of duplicating them. -->
 
 {{SOURCES_AND_OWNERSHIP}}
 
@@ -69,13 +69,13 @@ When pages, sections, or workflows are added, moved, or removed, update this top
 
 Preserve exact identifiers, required inputs, warnings, and CLI/Docker/isolated-Actions distinctions. Use public interfaces and safe examples, never real credentials or private configuration. Link canonical policy and configuration/release guidance instead of copying it.
 
-<!-- WRITING_AND_MAINTENANCE: Target writing rules, required guidance, documentation-update triggers, and no-change assessment requirements. -->
+<!-- WRITING_AND_MAINTENANCE: Preserve the baseline writing and update requirements and applicable existing guidance. Propose additional project-specific rules only when evidence identifies a missing requirement, with approval of the exact text. Leave this slot empty rather than restating the baseline. -->
 
 {{WRITING_AND_MAINTENANCE}}
 
 ## Toolchain and commands
 
-<!-- TOOLCHAIN_AND_COMMANDS: Existing documentation system, configured commands, versions, working directories, environment inputs, and execution limits. -->
+<!-- TOOLCHAIN_AND_COMMANDS: Record the shared owner-selected documentation platform and its verified versions, configured commands, working directories, public environment inputs, and execution limits. Ask if the platform is unresolved or differs between user and architecture documentation. Distinguish configured commands from executed results; synchronization does not authorize setup, migration, or deployment. -->
 
 {{TOOLCHAIN_AND_COMMANDS}}
 
@@ -85,6 +85,6 @@ Keep the approved VitePress configuration, theme, plugins, and locked toolchain.
 
 Follow `VALIDATION.md`. Check builds, links, headings, navigation, examples, and commands. Report builds, executed examples, agent walkthroughs, and human testing separately. Rendering does not prove usability. Blocked required documentation/checks need a reported gap and explicit owner decision before completion.
 
-<!-- VERIFICATION: Applicable checks and canonical references, distinguishing rendering, executed examples, walkthroughs, and user testing. -->
+<!-- VERIFICATION: Identify applicable configured checks and their canonical instructions. Add a new verification requirement only for an evidenced gap with approval of the exact text. Distinguish build results, executed examples, agent walkthroughs, and actual user testing; report unavailable checks and never claim an unexecuted check passed. -->
 
 {{VERIFICATION}}

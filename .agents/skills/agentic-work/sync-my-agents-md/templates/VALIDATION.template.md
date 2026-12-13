@@ -2,7 +2,7 @@
 
 <!-- CHECK_COMMANDS: Replace illustrative validation-command comments in the proposed output with verified applicable commands and obtain exact-diff approval. Report unavailable required checks; never publish an empty or no-op gate. -->
 
-<!-- PROJECT_NAME: Verified project name. -->
+<!-- PROJECT_NAME: Use the project name established by repository metadata or existing documentation. Ask the owner if authoritative sources disagree. -->
 
 # Validating {{PROJECT_NAME}}
 
@@ -13,19 +13,19 @@ Read before validating, committing, pushing, or publishing. Work from the approv
 Before pushing, run:
 
 ```bash
-# command run for validation; confirm it with user
-# i.e. mise run validate
+# AUTHORING: Replace this block with the project's verified required validation command(s).
+# Ask the owner if the command or its required status is unresolved; never publish an empty gate.
 ```
 
 For every change, review the complete diff/status, preserve unrelated work, check scope, and run `git diff --check` and `git status`. Check affected docs, links, Markdown headings/references, examples, and commands against implemented behavior. Report results as required under Completion.
 
-<!-- REQUIRED_CHECKS: Change-type checks, prerequisites, working directories, environment, expected evidence, and canonical commands. -->
+<!-- REQUIRED_CHECKS: Record applicable existing checks by change type, including prerequisites, working directories, safe environment requirements, expected evidence, and verified commands. Add a new mandatory check only for an evidenced gap with approval of the exact text. Reference canonical instructions and report missing required checks rather than inventing substitutes. -->
 
 {{REQUIRED_CHECKS}}
 
 ## Limitations
 
-<!-- LIMITATIONS: Absent checks, unavailable tools, environment constraints, and unproven outcomes. -->
+<!-- LIMITATIONS: Report verified absent checks, unavailable tools, environment constraints, and outcomes the available evidence cannot prove. State each affected requirement and needed owner decision. Do not invent limitations or treat a blocked check as waived. -->
 
 {{LIMITATIONS}}
 
@@ -37,6 +37,6 @@ Unexecuted checks have not passed. Distinguish static inspection, deterministic 
 
 Blocked required checks/docs require a reported gap and explicit owner decision before claiming completion. Do not replace missing gates with no-ops.
 
-<!-- COMPLETION: Required evidence, check-status reporting, and owner decisions for blocked requirements. Unexecuted checks have not passed. -->
+<!-- COMPLETION: Add project-specific completion evidence only for an evidenced gap in the baseline or existing policy and with approval of the exact text. Leave this slot empty when coverage is sufficient. Preserve accurate check statuses and required owner decisions for blocked work; unexecuted checks have not passed. -->
 
 {{COMPLETION}}

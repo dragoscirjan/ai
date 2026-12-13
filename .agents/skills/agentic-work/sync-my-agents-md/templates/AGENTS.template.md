@@ -1,22 +1,22 @@
 <!-- AUTHORING: Apply the skill's baseline and adaptation rules to every section and placeholder, including the inline prompts below. Preserve predefined content as the baseline. Fill facts from verified evidence; add instructions only for an evidenced gap and with owner approval of the exact diff. Leave unnecessary extension slots empty. Propose necessary project-specific substitutions separately from new policy. -->
 
-<!-- PROJECT_NAME: Verified project name. -->
+<!-- PROJECT_NAME: Use the project name established by repository metadata or existing documentation. Ask the owner if authoritative sources disagree. -->
 
 # Agent instructions for {{PROJECT_NAME}}
 
-<!-- PROJECT_PURPOSE: Supported purpose, users, and scope, with planned work identified separately. -->
+<!-- PROJECT_PURPOSE: Describe the verified purpose, intended users, and supported scope. Identify planned work separately; do not present proposals as implemented capabilities. -->
 
 {{PROJECT_PURPOSE}}
 
 ## Project goals
 
-<!-- PROJECT_GOALS: Goals for the project... -->
+<!-- PROJECT_GOALS: Record goals stated in existing project policy or confirmed by the owner. Ask about unresolved goals rather than inventing them from implementation details. -->
 
 {{PROJECT_GOALS}}
 
 ## Instruction routing
 
-<!-- PHASE_RULES: Clear triggers for selected instruction documents and retained custom dependencies, the read-only route, and concise essential gates without separate documents. Route applicable inherited or approved simplicity/reuse, installed-skill selection, and orchestration policy to available canonical instructions. Distinguish mandatory gates, defaults, and optional techniques. Preserve explicit-invocation limits. -->
+<!-- PHASE_RULES: Add a route only for an evidenced requirement not already covered by the baseline or a retained canonical instruction. Name its task/phase trigger and available target; distinguish mandatory gates, defaults, and optional techniques. Route applicable inherited or approved simplicity/reuse, installed-skill selection, and orchestration policy to available canonical instructions. Preserve read-only access, valid existing routes, and explicit-invocation limits. Obtain approval of the exact addition; leave this slot empty when coverage is sufficient. -->
 
 {{PHASE_RULES}}
 
@@ -39,15 +39,15 @@ Read only the guidance needed for the current task and phase. Paths are relative
 
 ## Working policy
 
-<!-- TODO: Ask user what VCS system he is using and adapt the next line -->
+<!-- VCS: Inspect repository metadata and existing policy to identify the selected version-control system. Ask the owner when the choice is unresolved, including repositories that support multiple systems. Adapt the following rule and helper arguments to the confirmed system and available tools; report unsupported helpers instead of inventing flags. -->
 
 - Use Git. Pass `--vcs git` to workspace helpers.
 
-<!-- TODO: Ask user what VCS Platform he is using and adapt the next line -->
+<!-- HOSTING_AND_TOOLS: Identify the hosting service from existing policy and sanitized repository metadata. Adapt the following rule to available, authorized CLI or MCP tools; do not assume GitHub or gh. Ask only about unresolved hosting or tool choices. Do not expose credentials or install tooling to discover the answer. -->
 
 - Use `gh` or Github MCP for complex commands related to Github.
 
-<!-- TODO: As the user where he is storing his tasks/issues and adapt the next line -->
+<!-- TASK_TRACKING: Inspect existing project policy and non-sensitive configuration to identify where tasks and issues are tracked. Ask the owner if the tracker or required workflow is unresolved. Adapt the following task rule and related issue/pull-request wording consistently; do not assume GitHub, create a tracker, or migrate existing tasks. -->
 
 - Track work in GitHub (use `gh` or MCP). Use `plan-tasks` to divide agreed work into tasks.
 - For design or coding work without an issue, use `grilling`, obtain confirmation of shared understanding, and create the issue before starting work.
@@ -55,7 +55,7 @@ Read only the guidance needed for the current task and phase. Paths are relative
 - Finish implementation with an issue-linked pull request when publication is authorized. Do not create a duplicate PR.
 - In final repository-work reports, state the branch, absolute working directory, and whether a separate worktree was created, reused, or not used.
 
-<!-- WORKING_POLICY: Target Additional working policies discovered in or required by the project - Propose to user before adding. -->
+<!-- WORKING_POLICY: Propose only project-specific working rules needed to close an evidenced gap in the baseline or existing instructions. Show the evidence and exact added text for owner approval. Leave this slot empty when no additional rule is needed. -->
 
 {{WORKING_POLICY}}
 
@@ -68,13 +68,13 @@ Read only the guidance needed for the current task and phase. Paths are relative
 
 ## Project boundaries
 
-<!-- PROJECT_BOUNDARIES: Applicable trust, ownership, compatibility, data, and generated-output boundaries beyond the fixed safety rules. -->
+<!-- PROJECT_BOUNDARIES: Add only evidenced project-specific trust, ownership, compatibility, data, or generated-output constraints not already covered by the baseline or canonical policy. Obtain approval of the exact additions; leave this slot empty when existing boundaries are sufficient. -->
 
 {{PROJECT_BOUNDARIES}}
 
 ## Owner authority
 
-<!-- OWNER_AUTHORITY: Authority for edits, checks, commits, publication, and deployment. Procedures do not grant permission. -->
+<!-- OWNER_AUTHORITY: Preserve existing authority and approval requirements. Add clarification for edits, checks, commits, publication, or deployment only for an evidenced gap and with approval of the exact text. Leave this slot empty otherwise; procedures and successful checks grant no new permission. -->
 
 {{OWNER_AUTHORITY}}
 
