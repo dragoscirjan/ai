@@ -85,6 +85,14 @@ export const notes = {
       "Use coding for this approved change. Inspect project conventions, choose the smallest correct design, add behavior-focused checks, and report unrun gates honestly.",
     stop: "Tool installation, baseline changes, unsafe scope expansion, and owner-controlled operations still need approval. This base workflow is language-neutral; follow the target project's language-specific standards.",
   },
+  "cvs-workflow": {
+    when: "An established task needs safe Git, Jujutsu, or Mercurial commit and synchronization operations.",
+    result:
+      "Verified issue-linked task refs, Conventional Commit messages, selected changes, shared-history protection, and an explicit PR merge boundary.",
+    prompt:
+      "Use cvs-workflow to inspect the prepared change for issue 123. Check the task ref, commit message, outgoing scope, and backend-specific risks. Do not commit, publish, or merge.",
+    stop: "Consume existing task context and operation permissions rather than planning tasks or granting publication authority. Require a real issue ID for a new task ref. PR merges and auto-merge need explicit prior owner consent.",
+  },
   "coding-with-rules": {
     when: "Code or toolchain work needs the base coding workflow plus rules for its actual languages and extensions.",
     result:

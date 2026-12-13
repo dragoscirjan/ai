@@ -4,7 +4,7 @@ title: "Find a skill"
 
 # Find a skill
 
-The catalog contains **28 skills**: 23 local entries and 5 remote-source entries. Search by an exact skill name or start with your task.
+The catalog contains **29 skills**: 24 local entries and 5 remote-source entries. Search by an exact skill name or start with your task.
 
 ![The collection's six groups include local and external skills; grouping is not a runtime dependency.](/diagrams/skill-groups.svg)
 
@@ -29,6 +29,7 @@ Scaffold, implement, test, diagnose, simplify, and review code.
 
 - [`coding`](/skills/coding) — Design, implement, refactor, review, or test code under project conventions, risk-based security, and behavior-focused checks.
 - [`coding-with-rules`](/skills/coding-with-rules) — Language-aware coding: resolve the base workflow, then select rules for the languages and file extensions being changed.
+- [`cvs-workflow`](/skills/cvs-workflow) — Apply Conventional Commits, issue-linked task refs, shared-history safeguards, and PR merge consent when committing or synchronizing Git, Jujutsu, or Mercurial changes.
 - [`scaffold`](/skills/scaffold) — Create source skeletons for an approved feature, validate their structure, and stop before implementing behavior.
 - [`code-review`](/skills/code-review) — Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X".
 - [`systematic-debugging`](/skills/systematic-debugging) — Diagnose bugs, failing tests, regressions, flaky behavior, and unexpected results through evidence, root-cause tracing, and single-hypothesis experiments before proposing fixes. Use for debugging in any language, including failures across component or environment boundaries.

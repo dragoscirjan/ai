@@ -18,7 +18,7 @@ import {
 test("maintained packages contain their own complete legal files for standalone acquisition", () => {
   const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT),
     own = c.skills.filter((entry) => entry.source.type === "local");
-  assert.equal(own.length, 23);
+  assert.equal(own.length, 24);
   for (const entry of own) {
     assert.ok(
       readFileSync(join(PACKAGE_ROOT, entry.source.path, "README.md"), "utf8").includes("## Usage"),
@@ -126,12 +126,33 @@ for (const [label, name, path] of [
 
 test("catalog covers every tracked/local skill and six shared groups", () => {
   const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT);
-  assert.equal(c.skills.length, 28);
+  assert.equal(c.skills.length, 29);
   assert.equal(Object.keys(c.groups).length, 6);
   assert.equal(c.byName.has("sync-my-skills"), false);
   assert.equal(c.byName.get("sync-my-agents-md").scope, "both");
   assert.deepEqual(c.byName.get("sync-my-agents-md").prerequisites, []);
   assert.deepEqual(closure(["coding-with-rules"], c), ["coding", "coding-with-rules"]);
+});
+test("cvs-workflow is a model-invoked independent skill with four backend references", () => {
+  const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT);
+  const entry = c.byName.get("cvs-workflow");
+  assert.deepEqual(entry.source, {
+    type: "local",
+    path: ".agents/skills/coding/cvs-workflow",
+  });
+  assert.equal(entry.category, "version-control");
+  assert.deepEqual(entry.prerequisites, []);
+  assert.deepEqual(closure(["cvs-workflow"], c), ["cvs-workflow"]);
+  const source = readFileSync(join(PACKAGE_ROOT, entry.source.path, "SKILL.md"), "utf8");
+  const metadata = parse(source.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
+  assert.equal(metadata.name, "cvs-workflow");
+  assert.notEqual(metadata["disable-model-invocation"], true);
+  assert.deepEqual(readdirSync(join(PACKAGE_ROOT, entry.source.path, "references")).sort(), [
+    "git.md",
+    "jj+git.md",
+    "jj.md",
+    "mercurial.md",
+  ]);
 });
 for (const [label, text] of [
   ["duplicates", "key: 1\nkey: 2"],
