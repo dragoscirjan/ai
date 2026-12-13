@@ -18,15 +18,15 @@ Require delegation authority from the user or applicable project instructions. I
 
 Use the harness's default child-delegation interfaces for orchestration. Prefer integrated tools, actions, or MCPs for each operation below before choosing external sources.
 
-| Operation | Required evidence |
-| --- | --- |
-| Launch a background child | Child/run identity and return before completion |
-| Receive completion and inspect status | Outcome associated with that child |
-| Receive a worker question | Request identity and parent delivery |
-| Answer a worker question | Reply correlated with the pending request |
-| Send changed instructions | Targeted child and delivery receipt |
+| Operation                             | Required evidence                                      |
+| ------------------------------------- | ------------------------------------------------------ |
+| Launch a background child             | Child/run identity and return before completion        |
+| Receive completion and inspect status | Outcome associated with that child                     |
+| Receive a worker question             | Request identity and parent delivery                   |
+| Answer a worker question              | Reply correlated with the pending request              |
+| Send changed instructions             | Targeted child and delivery receipt                    |
 | Request a stop and confirm settlement | Stop result and confirmation that write activity ended |
-| Preserve task state | Approved persistent artifact storage |
+| Preserve task state                   | Approved persistent artifact storage                   |
 
 Verify the selected interfaces meet these requirements and effective execution limits before dispatch. Check live inspection separately.
 

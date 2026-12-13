@@ -17,6 +17,20 @@ Read this document before planning or performing a repository architecture, desi
 
 Do not merge or release without explicit owner instruction. Approval, completed checks, or a mergeable pull request is not permission to merge or release.
 
+## Local checks and hooks
+
+Use `mise run deps:sync` for explicit setup. It installs the pinned runtimes and frozen project dependencies. Dependency installation does not activate Git hooks.
+
+- Run `mise run format:markdown:check` or `mise run lint:markdown` to check Markdown presentation.
+- Run `mise run format:markdown` to normalize inline links, aligned pipe tables, lists, and spacing. It covers every tracked Markdown file in grouped `.agents/skills/<category>/<skill>/` packages, including retired packages, and root Markdown files such as `AGENTS.md`, `CONTRIBUTING.md`, and `VALIDATION.md`. It excludes generated documentation and flat external skill installations.
+- The formatter checks parsed content before writing. It preserves prose, frontmatter values, code examples, and link text, destinations, and titles. Unused or duplicate link definitions require review instead of silent deletion. Review exact instruction diffs and obtain the required approval before applying instruction changes.
+- Run `mise run format` for Markdown and supported code/configuration formatting. Run `mise run lint:fix` for Markdown fixes followed by aesthetic lint checks. These commands do not rewrite prose or change policy.
+- Run `mise run validate` for checks, tests, and a production documentation build without source-fixing or page-generation commands. Use `mise run docs` separately when tracked documentation needs regeneration.
+
+Git hooks are optional local setup. After inspecting `.husky/`, run `mise run hooks:install` to activate them for this checkout. The pre-commit hook checks formatting and lint; commit-msg checks Conventional Commits; pre-push runs validation. Hooks set `MISE_AUTO_INSTALL=0`, so missing runtimes fail rather than download. They never install dependencies or run fix commands. No `prepare` lifecycle script activates hooks during dependency installation.
+
+For an explicit commit range, use `mise run commitlint -- --from origin/main --to HEAD`. Hook failures must be resolved through the applicable project approval process rather than by editing unrelated policy.
+
 ## Documentation during development
 
 For new features, behavior-changing fixes, configuration, and public interfaces, create or improve the affected reader instructions, examples, reference, and navigation. Write task-based instructions for developers who are new to the project. Assume standard development skills, but explain project-specific setup, terminology, commands, and expected results. Refactor unclear affected pages instead of appending repetitive sections. Keep unrelated cleanup separately approved.

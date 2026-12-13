@@ -1,3 +1,9 @@
+# Root and grouped skill Markdown use the content-preserving Markdown formatter.
+/*.md
+.agents/skills/**/*.md
+# Generated dependency/tool locks are machine-owned.
+pnpm-lock.yaml
+mise.lock
 docs/.vitepress/cache/
 docs/.vitepress/dist/
 docs/public/diagrams/

@@ -12,7 +12,7 @@ Generate or update AGENTS.md and selected instruction documents from project evi
 
 You explicitly want to review AGENTS.md and its referenced instruction documents.
 
-**Expected result:** Necessary instruction diffs, applied only after approval and checked against the existing project policy.
+**Expected result:** Necessary instruction diffs with explicit policy coverage, applied only after approval and checked against the existing project policy.
 
 ## Install this skill
 
@@ -33,7 +33,7 @@ See [installation choices](/guide/install) for prerequisites and direct install 
 Load the installed skill in your harness, then adapt this request to your project. This is a prompt, not a shell command.
 
 ```text
-Use sync-my-agents-md to review AGENTS.md and its referenced instruction documents. Inspect project evidence, clarify unresolved decisions, and show exact diffs before editing. Do not install skills or impose a template bundle.
+Use sync-my-agents-md to review AGENTS.md and its referenced instruction documents. Inspect project evidence, account for simplicity/reuse, installed-skill selection, and orchestration policy, clarify unresolved decisions, and show exact diffs before editing. Do not install skills or impose a template bundle.
 ```
 
 ## Requirements and boundaries

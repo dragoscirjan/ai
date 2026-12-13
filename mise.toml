@@ -34,18 +34,62 @@ run = "pnpm run docs:diagrams:setup"
 description = "Regenerate and verify the Archify diagrams"
 run = "pnpm run docs:diagrams"
 
+[tasks."format"]
+description = "Fix source Markdown and supported code/configuration formatting"
+run = "pnpm run format"
+
 [tasks."format:check"]
-description = "Check formatting of the new documentation and tooling"
+description = "Check source Markdown and supported code/configuration formatting"
 run = "pnpm run format:check"
 
-[tasks."lint:check"]
-description = "Lint documentation JavaScript"
+[tasks."format:markdown"]
+description = "Normalize inline links, aligned tables, and Markdown source presentation"
+run = "pnpm run format:markdown"
+
+[tasks."format:markdown:check"]
+description = "Check all tracked root and grouped skill Markdown, including retired packages"
+run = "pnpm run format:markdown:check"
+
+[tasks."lint"]
+description = "Check JavaScript, Markdown style, and existing instruction/dependency contracts"
 run = "pnpm run lint"
 
-[tasks.test]
-description = "Run the existing manager and workspace safety suites"
+[tasks."lint:check"]
+description = "Check JavaScript, Markdown style, and existing instruction/dependency contracts"
+run = "pnpm run lint"
+
+[tasks."lint:js"]
+description = "Lint project JavaScript with zero warnings"
+run = "pnpm run lint:js"
+
+[tasks."lint:markdown"]
+description = "Check aesthetic Markdown rules without rewriting content"
+run = "pnpm run lint:markdown"
+
+[tasks."lint:instructions"]
+description = "Check existing skill metadata, dependency, independence, and Markdown-link contracts"
+run = "pnpm run lint:instructions"
+
+[tasks."lint:fix"]
+description = "Fix Markdown presentation and check its aesthetic lint rules"
+run = "pnpm run lint:fix"
+
+[tasks."commitlint"]
+description = "Check Conventional Commits from stdin or explicit CLI arguments"
+run = "pnpm run commitlint"
+
+[tasks."hooks:install"]
+description = "Opt in to local Git hooks without installing dependencies"
+run = "pnpm run hooks:install"
+
+[tasks."test"]
+description = "Run skill, tooling, and workspace safety suites"
 run = "pnpm test"
 
-[tasks.validate]
-description = "Validate documentation, source formatting, tests, and production build"
-run = ["mise run format:check", "mise run lint:check", "mise run docs:check", "mise run test", "mise run docs"]
+[tasks."docs:build"]
+description = "Build existing documentation without regenerating tracked source pages"
+run = "pnpm run docs:build"
+
+[tasks."validate"]
+description = "Check formatting, lint, documentation, tests, and the production build without source fixes"
+run = "pnpm run validate"

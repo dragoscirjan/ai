@@ -114,7 +114,7 @@ test("background safeguards and profiles use only the canonical active package",
       .optional.includes("background-agents-2"),
   );
   const routing = readFileSync(join(root, "AGENTS.md"), "utf8");
-  assert.match(routing, /\.agents\/skills\/utility\/background-agents\/SKILL\.md/);
+  assert.match(routing, /Read and follow `background-agents` skill instructions\./);
   assert.doesNotMatch(routing, /background-agents-2/);
 });
 
@@ -224,6 +224,10 @@ test("each skill page has exactly one command selecting only its own catalog ski
 test("instruction review is explicit, evidence-based, and separate from installation", () => {
   const page = generatedPages().get("skills/sync-my-agents-md.md");
   assert.match(page, /Inspect project evidence/);
+  assert.match(page, /explicit policy coverage/);
+  for (const policy of ["simplicity/reuse", "installed-skill selection", "orchestration"]) {
+    assert.ok(page.includes(policy), policy);
+  }
   assert.match(page, /show exact diffs before editing/);
   assert.match(page, /Do not install skills or impose a template bundle/);
   assert.match(page, /Missing required skills stop the affected phase/);

@@ -1,6 +1,6 @@
 # sync-my-agents-md
 
-Generate instructions for a new project or update an existing instruction set from maintained templates. Only AGENTS.md is mandatory. Review exact proposed changes before approving edits.
+Generate instructions for a new project or update an existing instruction set from maintained templates. Only AGENTS.md is mandatory. Account for existing and approved simplicity/reuse, installed-skill selection, and orchestration policy. Review exact proposed changes before approving edits.
 
 Locally authored in dragoscirjan/ai. No required skills or template engine.
 

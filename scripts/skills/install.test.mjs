@@ -246,7 +246,11 @@ test("a custom Claude directory equal to the canonical root needs no self-projec
   const f = fixture(t),
     env = { CLAUDE_CONFIG_DIR: join(f.home, ".agents") };
   const plan = buildPlan(
-    options(f.target, { skills: ["sync-my-agents-md"], scope: "personal", agents: ["claude-code"] }),
+    options(f.target, {
+      skills: ["sync-my-agents-md"],
+      scope: "personal",
+      agents: ["claude-code"],
+    }),
     catalog,
     { home: f.home, env },
   );
@@ -399,7 +403,9 @@ test("personal scope explicitly adds global installation without changing defaul
       f.context,
     );
   assert.ok(plan.entries[0].argv.includes("--global"));
-  assert.deepEqual(plan.entries[0].destinations, [join(f.home, ".agents/skills/sync-my-agents-md")]);
+  assert.deepEqual(plan.entries[0].destinations, [
+    join(f.home, ".agents/skills/sync-my-agents-md"),
+  ]);
   assert.throws(
     () =>
       buildPlan(options(f.target, { skills: ["coding"], scope: "personal" }), catalog, f.context),

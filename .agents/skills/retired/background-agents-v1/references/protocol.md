@@ -6,15 +6,15 @@ Read before recording an assignment or launching a worker. Use existing approved
 
 Maintain these fields, using runtime identifiers and artifact references rather than copying logs:
 
-| Record | Required content |
-| --- | --- |
-| Assignment | Task/assignment ID and revision, objective, acceptance criteria, dependencies, source references |
-| Authority | Allowed operations, tools, approvals, stop conditions, forbidden actions, parent contact route |
-| Execution | Run IDs, launch attempts/outcomes, effective runtime/resource limits, model and any alternative justification |
-| Ownership | Working directory/ref, starting changes, exact writable paths or read-only boundary, current writer |
-| Evidence | Lifecycle status and supporting observations, checkpoints, completed work, partial effects, verification/artifact references |
-| Communication | Pending questions, request/correlation IDs, replies, control receipts, unresolved delivery or compliance |
-| Continuation | Uncertainty, blockers, remaining work, next action or wake-up event, parent acceptance |
+| Record        | Required content                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Assignment    | Task/assignment ID and revision, objective, acceptance criteria, dependencies, source references                             |
+| Authority     | Allowed operations, tools, approvals, stop conditions, forbidden actions, parent contact route                               |
+| Execution     | Run IDs, launch attempts/outcomes, effective runtime/resource limits, model and any alternative justification                |
+| Ownership     | Working directory/ref, starting changes, exact writable paths or read-only boundary, current writer                          |
+| Evidence      | Lifecycle status and supporting observations, checkpoints, completed work, partial effects, verification/artifact references |
+| Communication | Pending questions, request/correlation IDs, replies, control receipts, unresolved delivery or compliance                     |
+| Continuation  | Uncertainty, blockers, remaining work, next action or wake-up event, parent acceptance                                       |
 
 Give the worker the relevant fields as a self-contained brief. Require a concise return containing status, result, changed files/ref, verification, uncertainty, blockers, and artifact paths. Workers escalate decisions to the parent rather than guessing or asking the owner directly.
 

@@ -14,11 +14,11 @@ const reviewed = {
   ".agents/skills/productivity/wait-what/GLOSSARY.md":
     "2e90a6e51d556f6f2053951fc5032919f0005456384114e780f94c26f998c384",
   ".agents/skills/coding/code-review/SKILL.md":
-    "1ba39478807f2a0bb73e93cfe7728b3dba2f36ea8aba9e57931ec20d970b853e",
+    "c69b5b7e03e49a4efaa18213ee0460cbaa03e9757a3c2d7a1c120d3466eeef38",
   ".agents/skills/coding/tdd/SKILL.md":
     "fe3d44d8cc29830dc7d6aa4fd9896f3e5e4ff00756fdd4c7de087e260e015d7b",
   ".agents/skills/coding/tdd/mocking.md":
-    "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+    "1e3d2cd686bc1945fadf8391d1bc83c0c4227ffae8db9282ef99e353c317f055",
   ".agents/skills/coding/tdd/tests.md":
     "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
 };

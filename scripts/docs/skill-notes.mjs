@@ -3,9 +3,9 @@ export const notes = {
   "sync-my-agents-md": {
     when: "You explicitly want to review AGENTS.md and its referenced instruction documents.",
     result:
-      "Necessary instruction diffs, applied only after approval and checked against the existing project policy.",
+      "Necessary instruction diffs with explicit policy coverage, applied only after approval and checked against the existing project policy.",
     prompt:
-      "Use sync-my-agents-md to review AGENTS.md and its referenced instruction documents. Inspect project evidence, clarify unresolved decisions, and show exact diffs before editing. Do not install skills or impose a template bundle.",
+      "Use sync-my-agents-md to review AGENTS.md and its referenced instruction documents. Inspect project evidence, account for simplicity/reuse, installed-skill selection, and orchestration policy, clarify unresolved decisions, and show exact diffs before editing. Do not install skills or impose a template bundle.",
     stop: "Instruction dependencies mean documents, not skill installation prerequisites. Missing required skills stop the affected phase. Do not install skills, tools, or dependencies, register commands, or publish changes.",
   },
   "init-project": {
