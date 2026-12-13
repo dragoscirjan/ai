@@ -1,3 +1,7 @@
 set -eu
 export MISE_AUTO_INSTALL=0
+git_local_env=$(git rev-parse --local-env-vars)
+for git_var in $git_local_env; do
+  unset "$git_var"
+done
 exec mise run validate

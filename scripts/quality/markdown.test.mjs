@@ -118,6 +118,24 @@ test("Markdown checks are read-only and fixes are idempotent on tracked source f
   );
 });
 
+test("Markdown formatting preserves a UTF-8 BOM and remains idempotent", async () => {
+  const source = "\uFEFF# Heading\n\n|a|long|\n|-|-|\n|b|c|\n";
+  const formatted = await formatMarkdown(source);
+  assert.ok(formatted.startsWith("\uFEFF# Heading\n"));
+  assert.notEqual(formatted, source);
+  assert.equal(await formatMarkdown(formatted), formatted);
+});
+
+test("Markdown fixes a BOM-prefixed file without a false concurrent-change error", async (t) => {
+  const source = "\uFEFF# Heading\n\n|a|long|\n|-|-|\n|b|c|\n";
+  const root = await repository(t, { "AGENTS.md": source });
+  const result = await formatSources({ root, fix: true });
+  assert.equal(result.changes.length, 1);
+  const bytes = await readFile(join(root, "AGENTS.md"));
+  assert.deepEqual(bytes.subarray(0, 3), Buffer.from([0xef, 0xbb, 0xbf]));
+  assert.equal((await formatSources({ root })).changes.length, 0);
+});
+
 test("Markdown fix preflights every file before writing any file", async (t) => {
   const source = "# Heading\n\n|a|long|\n|-|-|\n|b|c|\n";
   const root = await repository(t, {

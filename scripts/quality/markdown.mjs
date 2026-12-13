@@ -83,7 +83,7 @@ export async function formatMarkdown(source, filename = join(ROOT, "example.md")
   if (!isDeepStrictEqual(contentTree(source), contentTree(formatted))) {
     throw new Error("Formatting would change Markdown content, frontmatter, or code examples");
   }
-  return formatted;
+  return source.startsWith("\uFEFF") ? `\uFEFF${formatted}` : formatted;
 }
 
 export async function markdownSources(root = ROOT) {
@@ -97,7 +97,9 @@ export async function markdownSources(root = ROOT) {
     files.push({
       path,
       filename,
-      source: new TextDecoder("utf-8", { fatal: true }).decode(await readFile(filename)),
+      source: new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+        await readFile(filename),
+      ),
     });
   }
   return files;
