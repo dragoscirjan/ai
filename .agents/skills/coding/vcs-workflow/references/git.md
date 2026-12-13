@@ -48,7 +48,7 @@ Confirm `BASE` identifies the intended, sufficiently current integration revisio
 For authorized task-branch publication, use this refspec:
 
 ```sh
-git push "$REMOTE" "HEAD:refs/heads/$TASK_REF"
+git push --no-follow-tags "$REMOTE" "HEAD:refs/heads/$TASK_REF"
 ```
 
 Inspect all commits and files reachable through the update, not just its tip. Investigate non-fast-forward rejection instead of forcing.
@@ -60,7 +60,7 @@ Amend or rebase only identified task-owned history within scope. Rewrites change
 Before approved published-history replacement, record its exact expected remote object ID. Restrict lease and refspec to the approved branch:
 
 ```sh
-git push --force-with-lease="refs/heads/$TASK_REF:$EXPECTED_REMOTE_OID" \
+git push --no-follow-tags --force-with-lease="refs/heads/$TASK_REF:$EXPECTED_REMOTE_OID" \
   "$REMOTE" "HEAD:refs/heads/$TASK_REF"
 ```
 
