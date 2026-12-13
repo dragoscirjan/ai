@@ -8,7 +8,7 @@
     "output": ".docs-artifacts/archify/skill-groups.html",
     "repository": {
       "url": "git@github.com:dragoscirjan/ai.git",
-      "revision": "8b7884ff6b1437d7fa24dccbb08a4d66297a1527",
+      "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
       "link_mode": "local-only"
     },
     "legend": {
@@ -71,7 +71,7 @@
       "id": "coding",
       "type": "backend",
       "label": "Coding",
-      "sublabel": "7 catalogued skills",
+      "sublabel": "8 catalogued skills",
       "icon": "none",
       "pos": [
         40,
