@@ -6,8 +6,8 @@
   },
   "artifacts": {
     "required-dependencies": {
-      "candidateSha256": "40c859b79d5245ac067e6112253d759b8a59bc66b576d1c65642764d70fd4dba",
-      "htmlSha256": "3ffddfa409bd5ed8b2efed49cd9a8bbdb670a04cc16d0319fa258be9d0aa33d3",
+      "candidateSha256": "1673fa41d03dc7cdb502b768dbee25837b65456a8a07fa12ddd93f5d0d5321d7",
+      "htmlSha256": "1d6d0e909413afcddd6d0570965152cf3d59ff46bcadb9eb63c85235d7443639",
       "svgSha256": "6dbd75379e1c6c492ef837844a897931c90678523bf36238a10b5935b5110172",
       "gates": {
         "validate": "pass",
@@ -18,15 +18,15 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"
     },
     "skill-groups": {
-      "candidateSha256": "7282f050f67768f03fb5fb7466d1971296e1c98daa288d46fadfdbf056444fe4",
-      "htmlSha256": "48bff1c5dea61c00689d32941fd8d16a3fcce032b4b47bd2a34482ffe434ff72",
-      "svgSha256": "b0ffa4ca8d8175d7680bea8b8e9955862c58e0d9b833178c2f502e1ae5bccf6c",
+      "candidateSha256": "670e8f2fa629ffc69801ca7831cdc7fa87c03e8f5b73d82d4b45e6712255d77a",
+      "htmlSha256": "338ba089ed1fbcc814cde9eb20d48f336e566bc9aad3ccc9dde94d8cf46a208a",
+      "svgSha256": "b63f07d31a317e244f8e1891bd4250d04099423f32dd67038014bfa713bcc7ee",
       "gates": {
         "validate": "pass",
         "deliver": "pass",
@@ -36,7 +36,7 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "8b7884ff6b1437d7fa24dccbb08a4d66297a1527",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"
@@ -96,8 +96,8 @@
       "visualReview": "not-requested"
     },
     "research-a-decision": {
-      "candidateSha256": "f6273aa881815363e5893e9420cb96e97dfa3a2d387db7c83a9e327bec85d754",
-      "htmlSha256": "e1f6c036fe69ef74c41571d085829bc74daa3948ca3b9a91c3c039ebc7d720a5",
+      "candidateSha256": "fb90be64986ba445da855b5d2b5d1815d0610ae71a01efe17a254680e674aa88",
+      "htmlSha256": "9416361938997afbf7f7928bcd1d8b1d0dfeb22169a317204c65275a35fb6257",
       "svgSha256": "ff81c5328a6c0f4160c276c1e026b6ace4bb7c15d5133a5b632614e71687f787",
       "gates": {
         "validate": "pass",
@@ -108,14 +108,14 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"
     },
     "shape-an-initiative": {
-      "candidateSha256": "24f72cde80f81f221b2699ddb786691fb1a4c85b0f5f6c776e97d8bde576b2aa",
-      "htmlSha256": "5472acf2e9f31ebe0d9dc2d82141a33d203cbfc0546e68148880d017b088fc05",
+      "candidateSha256": "12f06abf8c3fdcc761085691225b6221257cfdf0f595a8170bb481f3b5383101",
+      "htmlSha256": "792fd9126d4dd7c70edf7e7080ac03cec1e8acdc5950ced7ab510e6185cc3dad",
       "svgSha256": "a216973e17e3b4b53676f2dd29f847d026a5b790bd918de3041ebf7d7ba5305e",
       "gates": {
         "validate": "pass",
@@ -126,14 +126,14 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"
     },
     "specify-observable-behavior": {
-      "candidateSha256": "c1affbc3a5388e5558533eae26db117bc295a8724b3d43e9a9062231e9eb8894",
-      "htmlSha256": "f69ad7518e1bb467b5227d6f1b9cd703a2b4d11f646513497c9aac0125bfd9a8",
+      "candidateSha256": "4422a4d3be8610d190c934c655b6f71125a83fb3a000ebe79639cde7964f7252",
+      "htmlSha256": "b8a1302cda7b209fa471e140fc1b4b6a529b027cfc7bfc2f17759425c19d74c4",
       "svgSha256": "a668bea94fe710896d4e6e1a9b09e4d734ce807b2b87f3f1a11f63eae441d6fc",
       "gates": {
         "validate": "pass",
@@ -144,7 +144,7 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"
@@ -168,8 +168,8 @@
       "visualReview": "not-requested"
     },
     "challenge-a-design": {
-      "candidateSha256": "c5d45b62e30f9b862eb70a044df69b883ccecf1b147e04b58988cc38c411e80b",
-      "htmlSha256": "c34918987a4e723f733da47e7b17a6c5af7dca7c92d4bc7dc60e2f2a5297019c",
+      "candidateSha256": "5fddbc9c079fe7dc2a7b3dd1cb73cc174e2b94951f6cd8e4b7632bdee3fab415",
+      "htmlSha256": "0ef0f4c79b3e8603704f5141eee0a0c8b83a544e9c33077606657a53d0aca144",
       "svgSha256": "ce31577c4c6206be5f5c2843a5d63dc86529027a8c5a6ee5b0cddd8d5ed5b241",
       "gates": {
         "validate": "pass",
@@ -180,7 +180,7 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"
@@ -294,8 +294,8 @@
       "visualReview": "not-requested"
     },
     "maintain-task-based-docs": {
-      "candidateSha256": "5a5079e8d1986a3aab80c74e613616cf3afd8f6e762a7d8d3b69650390c5ba30",
-      "htmlSha256": "1317f341f2ec936d86374c258c6a5f18003aa03c517381111f9c97ca1d247a5d",
+      "candidateSha256": "3cd3a3f58c42fb6be598dda678f4c726d67447ead28892128b96dadd7e2bb365",
+      "htmlSha256": "c9e0ad4bc9344619f288e932427b7821fc30d2644c18331a248f1aad4f0ac9e3",
       "svgSha256": "4d005cfa232ae27943a5382f6a539b4b5f171bc3ab11aff2251609b070836998",
       "gates": {
         "validate": "pass",
@@ -306,14 +306,14 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"
     },
     "write-agent-facing-guidance": {
-      "candidateSha256": "e928075f35442804a1c47d2d899d4b85992a335a3d2d88133a0cb5cc09058a46",
-      "htmlSha256": "645c51b54f544051e31679a65d3888550a6547057b8659c86d219dd2a19a8951",
+      "candidateSha256": "195a1aae36d7575715c341fc4141ab4717cf130ab94eeb4b85c579605381f0f6",
+      "htmlSha256": "13906a3633b327f712a51834ec37bfd4b63367222c9d540e7bb27ad3ca64a822",
       "svgSha256": "23b48749caaff61f330a3bbe85a747c4c331468062bef9cbee4a7bd32c9cf896",
       "gates": {
         "validate": "pass",
@@ -324,14 +324,14 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"
     },
     "shorten-without-loss": {
-      "candidateSha256": "ca37ea1348b84eba0f8d10d1d7fb0263b7deb1ff6618a25fc94af3f45dbe3b79",
-      "htmlSha256": "f9058270f94b96f9f616c78a3930e0280d1c95ee48cf63b8b1d2bddce2f173b4",
+      "candidateSha256": "d1d8460c8f347f76509d26a7510053bba7c1e0a7576247382307082cb197d8a2",
+      "htmlSha256": "f2ec36e5e0c72569346e673ecf2aa7f017ede9db5abb86b13e1491cc4fd7556e",
       "svgSha256": "abe95f4e7eb1932b26d204906d99a08f68f349567c3dc6df8483032e2aad7ae2",
       "gates": {
         "validate": "pass",
@@ -342,14 +342,14 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"
     },
     "explain-with-archify": {
-      "candidateSha256": "ed443ea6307fcb2ecb37cb983d6e8670af80edd17396d374712d1e8a99d6cfaf",
-      "htmlSha256": "f049c9995a86beb4c2a1d90b7ca9c0cb5753189357e78d59bc9f5ee9e4775b94",
+      "candidateSha256": "fcf41c3e4fd4118a2dc6075e827843ae51d230686414a6089a80712d9bee8c0c",
+      "htmlSha256": "778ded31e11bf10f524967dd4c3a0ebb660b127e6d825c1db70274434c24f43f",
       "svgSha256": "8aac29f6818a279556f9937593987d1e5741d4b0592e3f7474e1ecb6ebfc2762",
       "gates": {
         "validate": "pass",
@@ -360,7 +360,7 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"
@@ -438,8 +438,8 @@
       "visualReview": "not-requested"
     },
     "repair-instruction-routes": {
-      "candidateSha256": "63e257ee20a9ad3af61499a4a9d93bc183121baab4e17a320804488233c6317d",
-      "htmlSha256": "2a50755d599ebecd8e5b43d571579604b4bc046be5f85336a6658799d0c429a4",
+      "candidateSha256": "6f8cd108ccb74d816a14c7383db4c8699d715cc37535d7c11619bc571d857f0c",
+      "htmlSha256": "acf1a07ba3fbde2b7581a9c5403245df77a8e76de469f8cf2b74d40b260c6f48",
       "svgSha256": "af38c06128c04495f7e7f42339d44727a6ac0240c5ae4507cb38ecf8bc90465a",
       "gates": {
         "validate": "pass",
@@ -450,7 +450,7 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "a600462a55504957019400d0b8c8f39fca58373c",
+        "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"

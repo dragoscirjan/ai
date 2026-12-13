@@ -14,7 +14,17 @@ groups:
   coding:
     title: Coding
     summary: "Scaffold, implement, test, diagnose, simplify, and review code."
-    skills: [coding, coding-with-rules, scaffold, code-review, systematic-debugging, tdd, debloat]
+    skills:
+      [
+        coding,
+        coding-with-rules,
+        vcs-workflow,
+        scaffold,
+        code-review,
+        systematic-debugging,
+        tdd,
+        debloat,
+      ]
   documentation:
     title: Documentation
     summary: "Write technical documentation and explanations, or create editable and interactive diagrams."
@@ -318,6 +328,36 @@ skills:
         ]
     legal:
       - path: .agents/skills/coding/coding-with-rules/LICENSE
+        target: LICENSE
+        spdx: MIT
+  vcs-workflow:
+    kind: authored
+    description: "Apply Conventional Commits, issue-linked task refs, shared-history safeguards, and PR merge consent when committing or synchronizing Git, Jujutsu, or Mercurial changes."
+    source:
+      type: local
+      path: .agents/skills/coding/vcs-workflow
+    category: version-control
+    selection: optional
+    safety: project-vcs-write-guidance
+    harnesses: [pi, opencode, claude-code]
+    prerequisites: []
+    runtime:
+      - "The selected Git, Git-backed Jujutsu, or Mercurial CLI. Missing tools require separately approved setup."
+    signals:
+      askWithoutSignals: true
+    install:
+      argv:
+        [
+          npx,
+          -y,
+          skills@1.7.4,
+          add,
+          https://github.com/dragoscirjan/ai/tree/main/.agents/skills/coding/vcs-workflow,
+          --skill,
+          vcs-workflow,
+        ]
+    legal:
+      - path: .agents/skills/coding/vcs-workflow/LICENSE
         target: LICENSE
         spdx: MIT
   debloat:

@@ -20,6 +20,12 @@ Language-aware coding: resolve the base workflow, then select rules for the lang
 
 **Choose it when:** Code or toolchain work needs the base coding workflow plus rules for its actual languages and extensions.
 
+## [`vcs-workflow`](/skills/vcs-workflow)
+
+Apply Conventional Commits, issue-linked task refs, shared-history safeguards, and PR merge consent when committing or synchronizing Git, Jujutsu, or Mercurial changes.
+
+**Choose it when:** An established task needs safe Git, Jujutsu, or Mercurial commit and synchronization operations.
+
 ## [`scaffold`](/skills/scaffold)
 
 Create source skeletons for an approved feature, validate their structure, and stop before implementing behavior.

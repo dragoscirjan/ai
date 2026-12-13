@@ -27,7 +27,7 @@ for (const [path, sha] of Object.entries(reviewed))
     assert.equal(digest(readFileSync(join(PACKAGE_ROOT, path))), sha);
   });
 test("every current catalogue entry has a concrete installable source, with no runtime semantic adaptation", () => {
-  assert.equal(catalog.skills.filter((entry) => entry.source.type === "local").length, 23);
+  assert.equal(catalog.skills.filter((entry) => entry.source.type === "local").length, 24);
   assert.equal(catalog.skills.filter((entry) => entry.source.type !== "local").length, 5);
   assert.deepEqual(
     catalog.skills.filter((entry) => entry.kind === "adapted" && entry.source.type !== "local"),

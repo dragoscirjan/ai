@@ -36,6 +36,7 @@ Do not run initiative, research, and specification merely to fill a pipeline. Fo
 
 ## Optional branches
 
+- Choose [`vcs-workflow`](/skills/vcs-workflow) when an established task needs safe Git, Jujutsu, or Mercurial commit and synchronization operations.
 - Choose [`tdd`](/skills/tdd) when you explicitly want test-first feature or bug work, or integration-test slices through public behavior.
 - Choose [`code-review`](/skills/code-review) when you want changes since a fixed commit, branch, tag, or merge-base checked against both standards and the originating specification.
 - Choose [`debloat`](/skills/debloat) when a design risks unnecessary machinery or existing code and configuration have complexity that no longer earns its cost.
