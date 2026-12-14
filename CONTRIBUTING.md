@@ -1,4 +1,4 @@
-# Contributing to ai
+# Contributing to AI Skills
 
 Contributions through focused issues and pull requests are welcome. This guide applies to human contributors and coding agents.
 
@@ -6,66 +6,15 @@ Read this document before planning or performing a repository architecture, desi
 
 ## Contribution workflow
 
-1. Clarify ambiguous requirements and confirm shared understanding.
-2. Create or link a GitHub issue before architecture, design, implementation, or policy changes. Typo and broken-link fixes do not require an issue.
-3. Keep each change focused on one issue or task.
-4. Follow the task-branch and working-location policy in `AGENTS.md` before changing repository files.
-5. Assess documentation impact during implementation with `document-project`, `asd-ste100-technical`, and `unslop`. Update affected documentation in the same change before marking the work complete. Explain when no documentation change is needed.
-6. Read and follow [`VALIDATION.md`](VALIDATION.md) before validating or publishing the change.
-7. Commit with [Conventional Commits](https://www.conventionalcommits.org/).
-8. Open a pull request linked to the issue when an issue is required.
-
-Do not merge or release without explicit owner instruction. Approval, completed checks, or a mergeable pull request is not permission to merge or release.
-
-## Local checks and hooks
-
-Use `mise run deps:sync` for explicit setup. It installs the pinned runtimes and frozen project dependencies. Dependency installation does not activate Git hooks.
-
-- Run `mise run format:markdown:check` or `mise run lint:markdown` to check Markdown presentation.
-- Run `mise run format:markdown` to normalize inline links, aligned pipe tables, lists, and spacing. It covers every tracked Markdown file in grouped `.agents/skills/<category>/<skill>/` packages, including retired packages, and root Markdown files such as `AGENTS.md`, `CONTRIBUTING.md`, and `VALIDATION.md`. It excludes generated documentation and flat external skill installations.
-- The formatter checks parsed content before writing. It preserves prose, frontmatter values, code examples, and link text, destinations, and titles. Unused or duplicate link definitions require review instead of silent deletion. Review exact instruction diffs and obtain the required approval before applying instruction changes.
-- Run `mise run format` for Markdown and supported code/configuration formatting. Run `mise run lint:fix` for Markdown fixes followed by aesthetic lint checks. These commands do not rewrite prose or change policy.
-- Run `mise run validate` for checks, tests, and a production documentation build without source-fixing or page-generation commands. Use `mise run docs` separately when tracked documentation needs regeneration.
-
-Git hooks are optional local setup. After inspecting `.husky/`, run `mise run hooks:install` to activate them for this checkout. The pre-commit hook checks formatting and lint; commit-msg checks Conventional Commits; pre-push runs validation. Hooks set `MISE_AUTO_INSTALL=0`, so missing runtimes fail rather than download. They never install dependencies or run fix commands. No `prepare` lifecycle script activates hooks during dependency installation.
-
-For an explicit commit range, use `mise run commitlint -- --from origin/main --to HEAD`. Hook failures must be resolved through the applicable project approval process rather than by editing unrelated policy.
-
-## Documentation during development
-
-For new features, behavior-changing fixes, configuration, and public interfaces, create or improve the affected reader instructions, examples, reference, and navigation. Write task-based instructions for developers who are new to the project. Assume standard development skills, but explain project-specific setup, terminology, commands, and expected results. Refactor unclear affected pages instead of appending repetitive sections. Keep unrelated cleanup separately approved.
-
-Propose and obtain approval for a new documentation baseline or migration to VitePress before creating or replacing a site. Preserve correct existing content and address existing links. Documentation work does not authorize deployment.
-
-Required documentation is part of completing the change. If documentation or required checks are blocked, report the gap and obtain an explicit owner decision rather than silently declaring the work complete.
-
-## Repository identity for automated contributors
-
-When another workflow needs hosted-repository identity, query project-scoped memory or context first. On a miss, read the Git origin once, sanitize the result, and store only an unambiguous `host/owner/repository` identity with its provenance. Never store credentials, token-bearing URLs, embedded user information, or personal filesystem paths.
-
-## Architecture rules
-
-- Follow the [Agent Skills specification](https://agentskills.io/specification) for core skill fields. The `requires` convention below is an explicit project extension, not a standard or native harness feature. Preserve documented harness-specific fields where applicable.
-- Match each skill directory name to the `name` in its `SKILL.md` frontmatter.
-- Keep reusable assets independent of absolute machine paths and individual harnesses unless the coupling is explicit.
-- Keep detailed reusable workflows in skills. Keep only startup routing, project configuration, security boundaries, and owner authority in `AGENTS.md`.
-- Preserve security boundaries and required workflow gates when simplifying imported instructions.
-- Prefer direct, testable instructions over commentary about intent.
-- Do not duplicate workspace commands outside the workspace skills.
-
-## Independent skills and explicit composition
-
-Keep each leaf skill useful on its own: state its scope, real prerequisites, and operation-specific safeguards. Operational cross-skill names and links in a portable package must refer only to self or declared `requires`. Apply this rule to `SKILL.md`, supporting documents, examples, helper references, and overview content outside factual attribution. Keep valid same-package references, self/upstream attribution, legal notices, and software/runtime documentation; ordinary discipline or product names are not skill dependencies.
-
-The six bundled output templates in `sync-my-agents-md/templates/` may name target-project skills without declaring synchronizer dependencies. This exception covers only `AGENTS.template.md`, `ARCHITECTURE.template.md`, `CLAUDE.template.md`, `CONTRIBUTING.template.md`, `DOCUMENTATION.template.md`, and `VALIDATION.template.md`. All other portability checks remain applicable; operational instructions, supporting references, and generated skill profiles receive no exception.
-
-Keep optional companions, next-skill recommendations, reverse links to dependent callers, and negated "not a dependency" name-dropping out of portable packages and individual skill profiles. Do not expand `requires` merely to retain a recommendation. Keep collection-specific setup, catalogs, sync tools, and migration history in repository-level documentation rather than portable packages.
-
-### Skill overview READMEs
-
-A skill overview README is the README at the root of a skill package. Include the skill's intent, its real instruction or runtime dependencies, and verified origin or inspiration. A short Usage section and an optional Install section are also allowed. Usage gives a concrete request or example for this skill without duplicating its full operating procedure. Installation must work independently of the repository sync CLI, use the existing pinned acquisition tool, identify the source revision, and select only this skill or its real declared dependencies. State when dependencies require separate installation. State origin and inspiration as factual attribution, not advice to load, install, invoke, or combine another skill. Attribution does not create a dependency or authorize fetching its source.
-
-Keep complete operating workflows in `SKILL.md` and task-specific supporting documents. Do not include harness-specific configuration or paths, license text or links, collection setup, sync-script instructions, or companion/caller recommendations. Keep required legal files intact and separate, including inside independently installable skill folders. Keep repository-level installation and maintenance guidance in repository documentation. Nested technical READMEs and repository-level READMEs are outside this overview rule.
+1. Clarify ambiguous requirements and confirm shared understanding. Make use of `research` skill whenever you consider necessary or user requires it.
+2. Establish the task branch and location under `AGENTS.md`; verify ownership before continuing existing work.
+3. For skills or prompts writing and editing, follow `writing-for-agents`, `asd-ste100-technical` and `unslop` skill rules.
+4. For code design, edits, tests, or review, follow `coding-with-rules` and affected-language rules. Use `tdd` for implementation and `debloat` to prevent unnecessary complexity.
+5. Implement a focused change. Assess user-documentation impact under `DOCUMENTATION.md` and engineering-documentation impact under `ARCHITECTURE.md`. Update affected material together or explain concretely why no update is needed.
+6. Self-review implementation changes with `code-review` before delivery. Perform review for the skill and prompt definitions as well.
+7. Add README.md and LICENSE (MIT) files for each written skill. 
+  - If the skill is adopted from a different source, the README.md should only mention the source and the direction the skill was modified into. No license file.
+7. Follow `VALIDATION.md`, report its evidence, and complete the delivery requirements below. One phase does not authorize the next.
 
 ### Instruction dependencies
 
@@ -83,7 +32,7 @@ Keep catalog `prerequisites` (installation closure), `capabilities` (harness fea
 
 Top-level `requires` is not part of the Agent Skills standard and fails its strict reference validator. It acquires model-driven semantics through project routing, not a custom harness loader. External Skills CLI commands do not automatically install these requirements. Outside a managed project, install the declared skills and supply this routing convention explicitly. Report tested harness behavior separately from source inspection or unverified compatibility.
 
-## Skills, instructions, and source ownership
+### Skills, instructions, and source ownership
 
 `catalog/skill-catalog.yaml` is the single authored inventory for locally authored skills, unchanged upstream sources, and maintained adaptations. Record source/version information, installation argument arrays, legal files, filtering, prerequisites, and adaptation intent there. Small patches may help, but semantic LLM adaptation is allowed when inputs change and requires a reviewed result. Do not force substantial maintained variants into brittle replacement recipes.
 
@@ -91,35 +40,25 @@ Every `npx` invocation must include `-y` immediately after `npx`. Catalog comman
 
 The Node.js `sync-skills` CLI installs or updates selected skills from the shared catalog. Categories, prerequisites, source commands, filtering, and legal files come from that catalog. Show the exact commands and destinations before execution, require explicit confirmation, preserve skipped/custom content and legacy locks, and stop on unsupported requirements, conflicts, or failed commands. Reuse the pinned Skills CLI; do not create another package manager, custom ownership lock, or instruction installer.
 
-`sync-my-agents-md` is a user-invoked skill for `AGENTS.md` and the instruction documents it references. Inspect project evidence and existing instructions, clarify unresolved material decisions, present exact necessary diffs, and obtain approval before editing. Dependencies in this workflow mean instruction documents, not skill installation prerequisites. Do not install skills, impose a fixed document bundle, or copy templates without approval. Missing required skills remain a setup stop, not permission to install them.
+## Setup and development
 
-The combined `sync-my-skills` manager, its personal command registration, plan IDs, staging protocol, and manager-owned locks are retired. Existing target workspace rules, security boundaries, approval requirements, validation, and owner authority still apply. Do not migrate or delete existing installations or legacy lock data automatically. Acquiring sources never authorizes running installed code, initializers, tool setup, trust changes, commits, or publication.
+Keep user documentation in `docs/` and engineering documentation in `arch/`.
 
-## Human-approved instruction adaptation
+## Implementation and tests
 
-When repository instructions no longer fit an observed workflow, follow the `instruction-maintenance` skill. An agent may inspect the instruction graph and present an exact proposal without prior approval. It must not mutate instructions until a human explicitly approves that proposal.
+- Prefer adequate existing project code, platform features, and maintained modules over writing replacements. Use custom code when reuse cannot meet the requirements or would add more integration and maintenance work. Keep the solution complete and the reuse/build rationale proportional to risk.
+- Before adopting third-party code, use the project-root `PERMITED_LICENSES.md`. If absent, use an available installed fallback list. Preserve project restrictions and checks; resolve missing or unreadable lists, conflicts, and unclear terms with the owner before adoption. Confirm selected grants, including dual-license choices, cover the component/version, relevant embedded/transitive code, and intended use, modification, and distribution without requiring proprietary source disclosure or negotiated permission. Honor required notices, attribution, change records, and downstream, patent, and trademark conditions. Use only approved exceptions and authorized checks; list membership or passing checks do not prove product compliance. License eligibility grants neither installation approval nor permission to change project policy or enforcement.
 
-Approval is limited to the stated files and rule changes. Changed evidence, scope, dependencies, handoffs, or protected rules require a revised proposal and new approval. After approval, follow the normal issue, task-branch, working-location, validation, commit, and pull-request gates.
+## Configuration
 
-This adaptation workflow covers instruction routes, deferred policy documents, dependency or handoff statements, and skill routing metadata. It does not authorize changes to detailed skill behavior.
+Allow omitted defaultable groups/fields. Preserve required model settings, unknown-setting rejection, selected credentials, explicit capability failures, and publication separation. Keep private configuration outside reviewed repositories and credentials out of CLI arguments. Never inspect credential files for documentation.
 
-## Environment contract
+Identify the documented revision. Replace obsolete guidance when replacement behavior is delivered; do not advertise proposed files or flags as available.
 
-The skill-sync CLI reads `CLAUDE_CONFIG_DIR` and `XDG_CONFIG_HOME` for personal installation paths. The documentation build reads `DOCS_BASE` for its site base path.
+## Commits, reviews, and publication
 
-- Document any future environment input beside the asset that consumes it.
-- Reject partial or unknown configuration when a future tool defines a complete, closed input contract.
-- Do not introduce credentials merely to inspect, validate, or demonstrate an asset.
+Follow branch/location rules, Conventional Commits, and validation gates. Open an issue-linked PR with relevant documentation, changed-behavior tests, separate user/engineering-documentation assessments, check results, unsupported behavior, and gaps.
 
-## Pull requests
+Release automation remains parked; restoring it requires separate approval. Keep full-version Action tags immutable, release source identical to reviewed source, and npm/Docker/Action versioning distinct.
 
-A pull request should:
-
-- contain one focused change
-- explain what changed and why
-- link the relevant issue when required
-- report the checks that ran
-- state any validation that could not run
-- avoid claiming unsupported or unverified behavior
-
-The repository owner decides when to merge or release.
+Publication, version changes, releases, merges, and deployment require their separate owner authorization. Follow `AGENTS.md` for authority.

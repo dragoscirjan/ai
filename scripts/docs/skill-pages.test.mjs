@@ -115,7 +115,10 @@ test("background safeguards and profiles use only the canonical active package",
       .optional.includes("background-agents-2"),
   );
   const routing = readFileSync(join(root, "AGENTS.md"), "utf8");
-  assert.match(routing, /Read and follow `background-agents` skill instructions\./);
+  assert.match(
+    routing,
+    /Read and follow `\.agents\/skills\/utility\/background-agents\/SKILL\.md`\./,
+  );
   assert.doesNotMatch(routing, /background-agents-2/);
 });
 

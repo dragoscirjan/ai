@@ -286,7 +286,11 @@ test("background delegation guidance preserves authorization and invocation limi
   );
   assert.match(
     entry,
-    /Use `background-agents` when useful and permitted by its invocation rules\./,
+    /Read and follow `\.agents\/skills\/utility\/background-agents\/SKILL\.md`\./,
+  );
+  assert.match(
+    entry,
+    /Respect its explicit-selection and runtime requirements; this route does not authorize delegation\./,
   );
   assert.match(
     template,
