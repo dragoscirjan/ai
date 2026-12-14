@@ -38,7 +38,13 @@ const expected = {
     "archify",
   ],
   "agentic-work": ["writing-for-agents", "sync-my-agents-md"],
-  utility: ["init-project", "isolated-workspace", "cleanup-workspaces", "background-agents"],
+  utility: [
+    "init-project",
+    "isolated-workspace",
+    "cleanup-workspaces",
+    "background-agents",
+    "background-agents-router",
+  ],
   unpolished: ["instruction-maintenance"],
 };
 
@@ -55,7 +61,38 @@ test("documentation uses the owner's six groups, external memberships and utilit
   assert.deepEqual(new Set(documented), new Set(catalog().skills.map((entry) => entry.name)));
 });
 
-test("background package is complete, explicit-only and below the instruction word budget", () => {
+test("model-visible background router adds tier selection to the core", () => {
+  const entry = catalog().byName.get("background-agents-router");
+  assert.deepEqual(entry.prerequisites, ["background-agents"]);
+  const instructions = localInstructions(entry.name);
+  assert.match(instructions, /^requires: \["background-agents"\]$/m);
+  assert.match(instructions, /^disable-model-invocation: false$/m);
+  const bundled = readFileSync(join(root, entry.source.path, "MODEL_DELEGATION.md"), "utf8");
+  const project = readFileSync(join(root, "MODEL_DELEGATION.md"), "utf8");
+  const routes = (map) =>
+    map
+      .split("\n")
+      .filter((line) => line.startsWith("|"))
+      .slice(2)
+      .map((line) => {
+        const [, tier, assignment, target] = line.split("|").map((cell) => cell.trim());
+        assert.ok(assignment && target);
+        return [tier, target];
+      });
+  const defaults = routes(bundled);
+  assert.deepEqual(defaults, [
+    ["economy", "economy"],
+    ["standard", "standard"],
+    ["advanced", "advanced"],
+    ["expert", "parent"],
+  ]);
+  assert.deepEqual(
+    routes(project).map(([tier]) => tier),
+    defaults.map(([tier]) => tier),
+  );
+});
+
+test("background package is complete, model-visible and below the instruction word budget", () => {
   const c = catalog();
   const entry = c.byName.get("background-agents");
   assert.ok(entry);
@@ -67,7 +104,7 @@ test("background package is complete, explicit-only and below the instruction wo
   assert.deepEqual(readdirSync(directory).sort(), ["LICENSE", "README.md", "SKILL.md"]);
   const text = localInstructions(entry.name);
   assert.match(text, /^name: background-agents$/m);
-  assert.match(text, /^disable-model-invocation: true$/m);
+  assert.match(text, /^disable-model-invocation: false$/m);
   assert.doesNotMatch(
     text,
     /^requires:|references\/|pi-subagents|contact_supervisor|subagent_supervisor|Claude Code|OpenCode/m,

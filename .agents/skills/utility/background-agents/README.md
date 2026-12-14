@@ -2,7 +2,7 @@
 
 Compact, parent-owned background delegation with durable task state, exclusive writers, and fresh-context handoffs.
 
-Requires asynchronous child execution, completion delivery, correlated parent-worker controls, confirmed stopping, durable task storage, and parent-controlled recovery. There are no instruction-skill dependencies. Invoke it explicitly; installation grants no execution authority.
+Requires asynchronous child execution, completion delivery, correlated parent-worker controls, confirmed stopping, durable task storage, and parent-controlled recovery. There are no instruction-skill dependencies. The model may select this skill. Selection does not authorize delegation.
 
 ## Usage
 

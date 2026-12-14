@@ -1,7 +1,7 @@
 ---
 name: background-agents
 description: "Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state."
-disable-model-invocation: true
+disable-model-invocation: false
 compatibility: Requires asynchronous child execution, completion delivery, correlated parent-worker controls, confirmed stopping, durable task storage, and parent-controlled recovery.
 metadata:
   author: dragoscirjan
@@ -11,7 +11,7 @@ metadata:
 
 # Background agents
 
-When explicitly selected and delegation is authorized, give substantial execution to focused, fresh-context, general-purpose workers. Keep related work together; parallelism is optional. The parent keeps the user conversation, coordination, decisions, integration, and final acceptance.
+When background delegation is useful and authorized, give substantial execution to focused, fresh-context, general-purpose workers. Keep related work together; parallelism is optional. The parent keeps the user conversation, coordination, decisions, integration, and final acceptance.
 
 ## 1. Establish authority and controls
 
