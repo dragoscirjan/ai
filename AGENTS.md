@@ -2,7 +2,9 @@
 
 ## Project
 
-This repository is a curated collection of reusable AI-agent skills, prompts, commands, configuration assets, and references for Pi, OpenCode, and Claude Code.
+This repository is the source collection of reusable AI-agent skills, prompts, commands, configuration assets, and references for Pi, OpenCode, and Claude Code. It also contains the catalog-driven `sync-skills` CLI and the VitePress documentation site.
+
+Resolve maintained skill names to their source paths in `catalog/skill-catalog.yaml`. Source packages are usually grouped under `.agents/skills/<category>/<name>/`, not the flat layout used by synchronized installations. Packages under `.agents/skills/retired/` are historical, not active instruction targets; do not resolve a duplicate skill name to an archived package.
 
 ## Instruction routing
 
@@ -14,9 +16,10 @@ Load only the instructions required for the current phase. When several rows mat
 | Before planning or performing a repository architecture, design, implementation, documentation, configuration, policy, or publication change              | Read and follow `CONTRIBUTING.md`.                                                                                                                                                                         |
 | Before changing repository files                                                                                                                          | Follow the task-branch and working-location policy below.                                                                                                                                                  |
 | Before designing, changing, testing, or reviewing source code                                                                                             | Read `coding-with-rules` and follow its language and extension reference selection. Resolve its declared requirements first.                                                                               |
+| Before creating or revising skills, `AGENTS.md`, `CLAUDE.md`, or other agent-facing instruction documents                                                 | Read and follow `writing-for-agents`.                                                                                                                                                                      |
 | During implementation, and before creating or revising project documentation                                                                              | Read and follow `document-project`, `asd-ste100-technical`, and `unslop`. Assess documentation impact and update affected documentation in the same change.                                                |
 | Before creating or revising a skill overview README                                                                                                       | Follow the README rule in `CONTRIBUTING.md`. Short Usage and optional standalone Install sections are allowed; installation must not depend on the repository sync CLI.                                    |
-| When background delegation is authorized, before substantial execution or any child launch                                                                | Read and follow `background-agents` skill instructions. Use `background-agents` when useful and permitted by its invocation rules.                                                                         |
+| When background delegation is authorized, before substantial execution or any child launch                                                                | Read and follow `.agents/skills/utility/background-agents/SKILL.md`. Respect its explicit-selection and runtime requirements; this route does not authorize delegation.                                    |
 | Before validating, committing, pushing, or publishing                                                                                                     | Read and follow `VALIDATION.md`.                                                                                                                                                                           |
 | Before auditing or removing old workspaces                                                                                                                | Read and follow `.agents/skills/utility/cleanup-workspaces/SKILL.md`.                                                                                                                                      |
 | When instructions, their relationships, or skill routing metadata appear missing, stale, conflicting, duplicated, or unsuitable for the observed workflow | Read and follow `.agents/skills/unpolished/instruction-maintenance/SKILL.md`. It permits a read-only audit and exact proposal; do not mutate instructions before explicit human approval of that proposal. |
@@ -29,7 +32,7 @@ Skill installation is a separate, explicitly requested CLI operation. Do not add
 
 ## Skill discovery
 
-Before proposing a skill solution in this project, including revisions to current drafts, search all four sources:
+Before proposing a skill solution in this project, including revisions to current drafts, search all five sources:
 
 - [https://github.com/mattpocock/skills/tree/main/skills](https://github.com/mattpocock/skills/tree/main/skills)
 - [https://github.com/obra/superpowers/tree/main/skills](https://github.com/obra/superpowers/tree/main/skills)

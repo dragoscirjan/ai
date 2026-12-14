@@ -35,7 +35,9 @@ For an explicit commit range, use `mise run commitlint -- --from origin/main --t
 
 For new features, behavior-changing fixes, configuration, and public interfaces, create or improve the affected reader instructions, examples, reference, and navigation. Write task-based instructions for developers who are new to the project. Assume standard development skills, but explain project-specific setup, terminology, commands, and expected results. Refactor unclear affected pages instead of appending repetitive sections. Keep unrelated cleanup separately approved.
 
-Propose and obtain approval for a new documentation baseline or migration to VitePress before creating or replacing a site. Preserve correct existing content and address existing links. Documentation work does not authorize deployment.
+`docs/` is the existing VitePress site for user guides, reference, and maintainer documentation. `docs/.vitepress/config.mjs` owns navigation and `DOCS_BASE`. Keep user and engineering documentation on this shared platform.
+
+Propose and obtain approval before creating or replacing a documentation site or changing its platform. Preserve correct existing content and address existing links. Documentation work does not authorize deployment.
 
 Required documentation is part of completing the change. If documentation or required checks are blocked, report the gap and obtain an explicit owner decision rather than silently declaring the work complete.
 
@@ -56,6 +58,8 @@ When another workflow needs hosted-repository identity, query project-scoped mem
 ## Independent skills and explicit composition
 
 Keep each leaf skill useful on its own: state its scope, real prerequisites, and operation-specific safeguards. Operational cross-skill names and links in a portable package must refer only to self or declared `requires`. Apply this rule to `SKILL.md`, supporting documents, examples, helper references, and overview content outside factual attribution. Keep valid same-package references, self/upstream attribution, legal notices, and software/runtime documentation; ordinary discipline or product names are not skill dependencies.
+
+The six bundled output templates in `sync-my-agents-md/templates/` may name target-project skills without declaring synchronizer dependencies. This exception covers only `AGENTS.template.md`, `ARCHITECTURE.template.md`, `CLAUDE.template.md`, `CONTRIBUTING.template.md`, `DOCUMENTATION.template.md`, and `VALIDATION.template.md`. All other portability checks remain applicable; operational instructions, supporting references, and generated skill profiles receive no exception.
 
 Keep optional companions, next-skill recommendations, reverse links to dependent callers, and negated "not a dependency" name-dropping out of portable packages and individual skill profiles. Do not expand `requires` merely to retain a recommendation. Keep collection-specific setup, catalogs, sync tools, and migration history in repository-level documentation rather than portable packages.
 
