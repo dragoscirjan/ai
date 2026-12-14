@@ -8,9 +8,9 @@ A line between two skill names can mean different things. Treating every useful 
 
 ## Required instruction dependencies
 
-`A → B` in this map means: resolve the installed instructions for **B before applying A**. It does not mean execute B after A. The catalog currently records **6 edges**, checked against the local `requires` frontmatter.
+`A → B` in this map means: resolve the installed instructions for **B before applying A**. It does not mean execute B after A. The catalog currently records **7 edges**, checked against the local `requires` frontmatter.
 
-![Six declared instruction dependencies, directed from each requesting skill to its required instructions.](/diagrams/required-dependencies.svg)
+![Declared instruction dependencies, directed from each requesting skill to its required instructions.](/diagrams/required-dependencies.svg)
 
 [Open interactive diagram](/diagrams/required-dependencies.html){class="vp-raw"} · [Download SVG](/diagrams/required-dependencies.svg) · [Editable candidate](/diagram-sources/required-dependencies.json)
 
@@ -22,6 +22,7 @@ A line between two skill names can mean different things. Treating every useful 
 | [`initiative`](/skills/initiative) | [`grilling`](/skills/grilling) |
 | [`research`](/skills/research) | [`grilling`](/skills/grilling) |
 | [`specify`](/skills/specify) | [`grilling`](/skills/grilling) |
+| [`background-agents-router`](/skills/background-agents-router) | [`background-agents`](/skills/background-agents) |
 
 The `requires` declaration is a project extension, not a standard Agent Skills field or a native loader guarantee. Resolve recursively in array order, stop on missing requirements or cycles, and obtain approved setup. Direct Skills CLI installation does not automatically install this closure. If a selected skill or required instructions are missing, stop the task and ask the user to install them. Resume only after installation is confirmed and availability is verified.
 

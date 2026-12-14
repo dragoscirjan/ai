@@ -145,7 +145,7 @@ test("all checked-in learning pages, seven requirements, diagram sources, hashes
   assert.equal(result.skills, 30);
   assert.equal(result.instructionEdges, 7);
   assert.equal(result.diagrams, 32);
-  assert.equal(result.pages, 79);
+  assert.equal(result.pages, 80);
 });
 test("raw legal-download links are checked alongside Markdown links", () => {
   assert.ok(checkMarkdownLinks([join(root, "docs/reference/notices.md")]).local >= 8);

@@ -30,7 +30,13 @@ Audit integrated Git/Jujutsu workspaces, stale registrations, or authorized temp
 
 Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state.
 
-**Choose it when:** You explicitly select the compact delegation workflow for authorized work.
+**Choose it when:** Authorized work can run in the background without blocking the parent.
+
+## [`background-agents-router`](/skills/background-agents-router)
+
+Route authorized background work to models by task tier.
+
+**Choose it when:** You want the parent to choose each worker’s model from a tier map.
 
 ## Related procedures
 
