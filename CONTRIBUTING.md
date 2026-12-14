@@ -35,7 +35,9 @@ For an explicit commit range, use `mise run commitlint -- --from origin/main --t
 
 For new features, behavior-changing fixes, configuration, and public interfaces, create or improve the affected reader instructions, examples, reference, and navigation. Write task-based instructions for developers who are new to the project. Assume standard development skills, but explain project-specific setup, terminology, commands, and expected results. Refactor unclear affected pages instead of appending repetitive sections. Keep unrelated cleanup separately approved.
 
-Propose and obtain approval for a new documentation baseline or migration to VitePress before creating or replacing a site. Preserve correct existing content and address existing links. Documentation work does not authorize deployment.
+`docs/` is the existing VitePress site for user guides, reference, and maintainer documentation. `docs/.vitepress/config.mjs` owns navigation and `DOCS_BASE`. Keep user and engineering documentation on this shared platform.
+
+Propose and obtain approval before creating or replacing a documentation site or changing its platform. Preserve correct existing content and address existing links. Documentation work does not authorize deployment.
 
 Required documentation is part of completing the change. If documentation or required checks are blocked, report the gap and obtain an explicit owner decision rather than silently declaring the work complete.
 
