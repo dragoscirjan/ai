@@ -1,16 +1,20 @@
-# Validation
+# Validating AI Skills
 
 Read this document before validating, committing, pushing, or publishing a repository change. Run the checks that match the changed files and behavior.
 
 This repository does not define one automated test suite for every asset. Record each check that ran. If a required check cannot run, state why.
 
-## Every change
+## Required checks
 
-- Run `git diff --check`.
-- Review `git status` and the complete diff.
-- Confirm that only files required by the issue or task changed.
-- Check that examples describe behavior that exists.
-- Do not claim that an unexecuted check passed.
+Read before validating, committing, pushing, or publishing. Work from the approved repository root. Follow `CONTRIBUTING.md` for locked tools/dependencies, test isolation, opt-in, and approval rules.
+
+Before pushing, run:
+
+```bash
+mise run validate
+```
+
+For every change, review the complete diff/status, preserve unrelated work, check scope, and run `git diff --check` and `git status`. Check affected docs, links, Markdown headings/references, examples, and commands against implemented behavior. Report results as required under Completion.
 
 ## Skill changes
 

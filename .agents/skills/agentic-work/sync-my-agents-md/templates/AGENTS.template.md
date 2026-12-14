@@ -16,12 +16,6 @@
 
 ## Instruction routing
 
-<!-- PHASE_RULES: Add a route only for an evidenced requirement not already covered by the baseline or a retained canonical instruction. Name its task/phase trigger and available target; distinguish mandatory gates, defaults, and optional techniques. Route applicable inherited or approved simplicity/reuse, installed-skill selection, and orchestration policy to available canonical instructions. Preserve read-only access, valid existing routes, and explicit-invocation limits. Obtain approval of the exact addition; leave this slot empty when coverage is sufficient. -->
-
-{{PHASE_RULES}}
-
-## Instruction routing
-
 Read only the guidance needed for the current task and phase. Paths are relative to the repository root. Skills are in `.agents/skills/<name>/SKILL.md`; load a selected skill and its `requires` closure, not every skill.
 
 - **Delegation** Use an available background-delegation skill when useful, authorized, and permitted by its invocation rules. If required instructions or prerequisites are unavailable, stop the affected phase and report the gap. Obtain approval for a resolution rather than inventing a substitute.
@@ -36,6 +30,10 @@ Read only the guidance needed for the current task and phase. Paths are relative
 - **Merged PRs or workspace audits/removal:** Use `cleanup-workspaces` when applicable. Removal requires owner approval of the exact cleanup plan.
 - **Instruction problems or changes:** Use `instruction-maintenance`. Instruction maintenance and synchronization start read-only and require exact-diff approval.
 - **Missing prerequisites:** Stop the affected phase, report the gap, and obtain approval. Do not invent substitutes or install dependencies without approval.
+
+<!-- PHASE_RULES: Add a route only for an evidenced requirement not already covered by the baseline or a retained canonical instruction. Name its task/phase trigger and available target; distinguish mandatory gates, defaults, and optional techniques. Route applicable inherited or approved simplicity/reuse, installed-skill selection, and orchestration policy to available canonical instructions. Preserve read-only access, valid existing routes, and explicit-invocation limits. Obtain approval of the exact addition; leave this slot empty when coverage is sufficient. -->
+
+{{PHASE_RULES}}
 
 ## Working policy
 
