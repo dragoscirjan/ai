@@ -60,6 +60,7 @@ interface CreatePlan {
   base: BaseRevision;
   action: "attach" | "create" | "repair-bookmark" | "reuse";
   branchExists?: boolean;
+  targetCommit?: string;
   status: string;
   commands: PlannedCommand[];
 }
@@ -233,6 +234,19 @@ function jjDescription(repository: string, revision: string): string {
 function jjPlan(options: CreateOptions): CreatePlan {
   const vcs = options.vcs === "jj+git" ? "jj+git" : "jj";
   const repository = detectRepository(vcs);
+  if (vcs === "jj+git") {
+    const checked = command(repository.primaryRoot, "git", [
+      "check-ref-format",
+      "--branch",
+      options.branch,
+    ], { allowFailure: true });
+    if (checked.status !== 0) {
+      throw new WorkspaceError(
+        `Invalid Git branch name for colocated jj+git: ${options.branch}`,
+        EXIT.USAGE,
+      );
+    }
+  }
   const layout = deriveLayout(repository.primaryRoot, options.branch);
   const base = jjBase(repository.primaryRoot, options.base);
   const workspaces = listJjWorkspaces(repository.primaryRoot);
@@ -472,6 +486,7 @@ function hgPlan(options: CreateOptions): CreatePlan {
       base,
       action: "attach",
       branchExists: true,
+      targetCommit: existingBookmark.node,
       status: "not-created",
       commands: [
         shareCommand,
@@ -525,6 +540,7 @@ function createPlanId(
     base: plan.base,
     action: plan.action,
     branchExists: plan.branchExists,
+    targetCommit: plan.targetCommit,
     status: plan.status,
     commands: plan.commands,
     workspaceRootAction,
@@ -537,7 +553,8 @@ function applyPlan(plan: CreatePlan, options: CreateOptions): void {
   if (
     current.action !== plan.action ||
     current.layout.workspacePath !== plan.layout.workspacePath ||
-    current.base.commit !== plan.base.commit
+    current.base.commit !== plan.base.commit ||
+    current.targetCommit !== plan.targetCommit
   ) {
     throw new WorkspaceError("Workspace state changed after planning; run the plan again", EXIT.CONFLICT);
   }
@@ -551,6 +568,20 @@ function verify(options: CreateOptions): Record<string, unknown> {
   const verified = buildPlan(options);
   if (verified.action !== "reuse") {
     throw new WorkspaceError("Workspace creation did not reach a reusable state", EXIT.COMMAND);
+  }
+  if (verified.vcs === "jj+git") {
+    const expectedTarget = jjBookmarkTarget(verified.repository.primaryRoot, options.branch);
+    const exported = command(verified.repository.primaryRoot, "git", [
+      "rev-parse",
+      "--verify",
+      `refs/heads/${options.branch}^{commit}`,
+    ], { allowFailure: true });
+    if (exported.status !== 0 || exported.stdout.trim() !== expectedTarget) {
+      throw new WorkspaceError(
+        `Colocated Git did not receive the exported bookmark ref: ${options.branch}`,
+        EXIT.COMMAND,
+      );
+    }
   }
   const path = realpathSync(verified.layout.workspacePath);
   return {

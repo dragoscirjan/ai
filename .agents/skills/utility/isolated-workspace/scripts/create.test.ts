@@ -535,6 +535,11 @@ describe("isolated-workspace create script", () => {
       const staged = invoke(repository, ["--vcs", "jj+git", "--branch", "change/staged"]);
       expect(staged.status).toBe(3);
       expect(staged.stderr).toContain("staged or unmerged");
+
+      mustRun("git", ["rm", "-qf", "staged.txt"], repository);
+      const invalidGitRef = invoke(repository, ["--vcs", "jj+git", "--branch", "change/bad.lock"]);
+      expect(invalidGitRef.status).toBe(2);
+      expect(invalidGitRef.stderr).toContain("Invalid Git branch name");
     });
   });
 

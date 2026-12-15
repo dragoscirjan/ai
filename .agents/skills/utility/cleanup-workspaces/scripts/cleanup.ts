@@ -691,6 +691,13 @@ function auditJj(options: CleanupOptions): CleanupPlan {
         args: ["bookmark", "forget", bookmark],
         cwd: commandDirectory,
       });
+      if (vcs === "jj+git" && commandDirectory !== repository.primaryRoot) {
+        commands.push({
+          command: "jj",
+          args: ["git", "export"],
+          cwd: repository.primaryRoot,
+        });
+      }
     }
     commands.push({
       command: "filesystem",
@@ -823,18 +830,26 @@ function auditHg(options: CleanupOptions): CleanupPlan {
   }
 
   const activeCounts = new Map<string, number>();
+  const unreadableSiblingShares: string[] = [];
   if (existsSync(workspaceRoot) && !lstatSync(workspaceRoot).isSymbolicLink()) {
     for (const entryName of readdirSync(workspaceRoot)) {
       const sibling = resolve(workspaceRoot, entryName);
+      let shared;
       try {
         const st = lstatSync(sibling);
         if (st.isSymbolicLink() || !st.isDirectory()) continue;
-        const shared = hgSharedInfo(sibling);
-        if (!shared || shared.primaryRoot !== repository.primaryRoot || !shared.sharesBookmarks) continue;
+        shared = hgSharedInfo(sibling);
+      } catch {
+        continue;
+      }
+      if (!shared || shared.primaryRoot !== repository.primaryRoot || !shared.sharesBookmarks) {
+        continue;
+      }
+      try {
         const active = listHgBookmarks(sibling).find((b) => b.active);
         if (active) activeCounts.set(active.name, (activeCounts.get(active.name) ?? 0) + 1);
       } catch {
-        continue;
+        unreadableSiblingShares.push(entryName);
       }
     }
   }
@@ -842,6 +857,12 @@ function auditHg(options: CleanupOptions): CleanupPlan {
   const eligible: CleanupItem[] = [];
   const stale: CleanupItem[] = [];
   const skipped: CleanupItem[] = [];
+  const limits: string[] = [];
+  if (unreadableSiblingShares.length > 0) {
+    limits.push(
+      `Could not read bookmarks in sibling Mercurial share(s): ${unreadableSiblingShares.join(", ")}; bookmark deletion is blocked.`,
+    );
+  }
 
   for (const rawPath of candidatePaths) {
     const name = basename(rawPath);
@@ -911,6 +932,17 @@ function auditHg(options: CleanupOptions): CleanupPlan {
       skipped.push({ name, path, bookmark: active.name, reason: "lane-ref-mismatch" });
       continue;
     }
+    if (base.expression === active.name) {
+      skipped.push({ name, path, bookmark: active.name, reason: "cleanup-base-bookmark" });
+      limits.push(
+        `Preserved ${active.name} because it is the cleanup --base; plan against its resolved commit ID to remove that workspace.`,
+      );
+      continue;
+    }
+    if (unreadableSiblingShares.length > 0) {
+      skipped.push({ name, path, bookmark: active.name, reason: "unreadable-sibling-share" });
+      continue;
+    }
     if (primaryActive === active.name) {
       skipped.push({ name, path, bookmark: active.name, reason: "bookmark-active-in-primary" });
       continue;
@@ -978,7 +1010,7 @@ function auditHg(options: CleanupOptions): CleanupPlan {
     eligible,
     stale,
     skipped,
-    limits: [],
+    limits,
     operations: eligible.flatMap((item) => item.commands ?? []),
   };
 }
@@ -1027,7 +1059,8 @@ function applyGit(plan: CleanupPlan, options: CleanupOptions): ApplyResult {
       !sameCleanupAuthority(plan, freshPlan) ||
       !fresh ||
       fresh.tip !== candidate.tip ||
-      fresh.branch !== candidate.branch
+      fresh.branch !== candidate.branch ||
+      JSON.stringify(fresh.ignored ?? []) !== JSON.stringify(candidate.ignored ?? [])
     ) {
       failed.push({ name: candidate.name, reason: "state-changed-before-removal" });
       continue;
@@ -1146,6 +1179,8 @@ function applyJj(plan: CleanupPlan, options: CleanupOptions): ApplyResult {
       !sameCleanupAuthority(plan, freshPlan) ||
       !fresh ||
       fresh.tip !== candidate.tip ||
+      fresh.bookmark !== candidate.bookmark ||
+      fresh.integratedTip !== candidate.integratedTip ||
       fresh.path !== candidate.path ||
       fresh.pathIdentity !== candidate.pathIdentity ||
       !hasExactDirectoryIdentity(candidate, plan.workspaceRoot)
@@ -1239,6 +1274,7 @@ function applyHg(plan: CleanupPlan, options: CleanupOptions): ApplyResult {
       fresh.path !== candidate.path ||
       fresh.pathIdentity !== candidate.pathIdentity ||
       fresh.bookmark !== candidate.bookmark ||
+      JSON.stringify(fresh.ignored ?? []) !== JSON.stringify(candidate.ignored ?? []) ||
       !hasExactDirectoryIdentity(candidate, plan.workspaceRoot)
     ) {
       failed.push({ name: candidate.name, reason: "state-changed-before-removal" });
@@ -1261,7 +1297,16 @@ function applyHg(plan: CleanupPlan, options: CleanupOptions): ApplyResult {
       continue;
     }
     if (!hasExactDirectoryIdentity(candidate, plan.workspaceRoot)) {
-      failed.push({ name: candidate.name, reason: "workspace-path-changed-before-directory-remove" });
+      retained.push({
+        path: candidate.path,
+        bookmarkDeleted: candidate.bookmark,
+        reason: "directory-retained-after-bookmark-delete",
+      });
+      failed.push({
+        name: candidate.name,
+        bookmarkDeleted: candidate.bookmark,
+        reason: "bookmark-deleted-but-workspace-path-changed",
+      });
       continue;
     }
     try {
@@ -1269,12 +1314,30 @@ function applyHg(plan: CleanupPlan, options: CleanupOptions): ApplyResult {
       const bookmarkStillPresent = listHgBookmarks(plan.repository.primaryRoot)
         .some((entry) => entry.name === candidate.bookmark);
       if (existsSync(candidate.path) || bookmarkStillPresent) {
-        failed.push({ name: candidate.name, reason: "workspace-removal-verification-failed" });
+        retained.push({
+          path: candidate.path,
+          bookmarkDeleted: candidate.bookmark,
+          reason: "directory-retained-after-bookmark-delete",
+        });
+        failed.push({
+          name: candidate.name,
+          bookmarkDeleted: candidate.bookmark,
+          reason: "bookmark-deleted-but-removal-verification-failed",
+        });
         continue;
       }
       removed.push({ name: candidate.name, path: candidate.path });
     } catch {
-      failed.push({ name: candidate.name, reason: "directory-remove-failed" });
+      retained.push({
+        path: candidate.path,
+        bookmarkDeleted: candidate.bookmark,
+        reason: "directory-retained-after-bookmark-delete",
+      });
+      failed.push({
+        name: candidate.name,
+        bookmarkDeleted: candidate.bookmark,
+        reason: "bookmark-deleted-but-directory-remove-failed",
+      });
     }
   }
   return { removed, retained, failed };

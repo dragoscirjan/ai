@@ -1,7 +1,7 @@
 ---
 name: isolated-workspace
 description: "Create a dedicated task branch or bookmark before repository edits. Default to the current checkout for single-agent work, or create an isolated Git, Jujutsu, colocated jj+git, or Mercurial workspace when requested or needed."
-compatibility: Requires Git, Jujutsu 0.38 or newer, or Mercurial. The isolated workspace path also requires Bun.
+compatibility: Requires Git, Jujutsu 0.38 or newer (jj+git requires both Git and Jujutsu 0.38 or newer), or Mercurial. The isolated workspace path also requires Bun.
 metadata:
   author: dragoscirjan
   version: "3.0"

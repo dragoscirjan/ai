@@ -2,7 +2,7 @@
 name: cleanup-workspaces
 description: "Audit integrated Git, Jujutsu, colocated jj+git, or Mercurial workspaces, stale registrations, or authorized temporary lanes; apply only an approved exact cleanup plan."
 requires: ["isolated-workspace"]
-compatibility: Requires Bun and Git with worktree support, Jujutsu 0.38 or newer with workspace support, or Mercurial with the share extension.
+compatibility: Requires Bun and Git with worktree support, Jujutsu 0.38 or newer with workspace support (jj+git requires both Git and Jujutsu 0.38 or newer), or Mercurial with the share extension.
 metadata:
   author: dragoscirjan
   version: "2.0"
@@ -18,7 +18,7 @@ Audit isolated workspaces with the bundled helper. Invoking this skill authorize
 
 ## 1. Prepare the audit
 
-Pass `--vcs git`, `--vcs jj`, `--vcs jj+git`, or `--vcs hg` explicitly (even in colocated repos), and pass `--base <ref>` if configured (otherwise the helper uses Git's default branch, Jujutsu's `trunk()`, or Mercurial's `@`, `main`, or primary `.`). Stop if Bun or the chosen VCS is missing.
+Pass `--vcs git`, `--vcs jj`, `--vcs jj+git`, or `--vcs hg` explicitly (even in colocated repos). Pass `--base <ref>` whenever the intended base is known; otherwise the helper falls back to Git's `origin/HEAD` or the primary checkout's current branch, Jujutsu's `trunk()`, or Mercurial's `@`, `main`, or primary `.`. Stop if Bun or the chosen VCS is missing.
 
 - Run ordinary cleanup from the primary or another surviving checkout.
 - Run lane cleanup from its surviving canonical workspace with `--lane <workspace-name> --base <canonical-ref>`.
@@ -42,7 +42,7 @@ Present the full plan and obtain exact confirmation (owner for ordinary cleanup;
 bun <skill-directory>/scripts/cleanup.ts --vcs git --base main --apply --confirm --plan-id PLAN_ID
 ```
 
-The helper re-audits before every removal and stops if anything changed.
+The helper re-audits before every removal and skips or aborts any candidate whose state changed.
 
 **Never bypass the helper or retry with destructive commands:** do not run `git worktree remove --force`, `git branch -D`, `git clean -f`, `jj abandon`, `jj bookmark delete`, `hg strip`, `hg purge`, `hg update --clean`, or `rm -rf`.
 

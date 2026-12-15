@@ -30,4 +30,4 @@ Require `$TASK_REF` to be the active bookmark (`*`) with a clean working copy be
 
 ## Separate shared workspace
 
-Run the helper with `--vcs hg`. Omit `--base` to default to bookmark `@`, bookmark `main`, or the primary checkout's parent `.`; pass a single-commit ref (bookmark, tag, commit hash, or `.`) to `--base`. The helper creates a bookmark-sharing `hg share` sibling workspace (`--config extensions.share=`) and rejects bookmarks already active in another checkout.
+Run the helper with `--vcs hg`. Omit `--base` to default to bookmark `@`, bookmark `main`, or the primary checkout's parent `.`; pass a single-commit ref (bookmark, tag, commit hash, or `.`) to `--base`. The helper creates a bookmark-sharing `hg share` sibling workspace (`--config extensions.share=`) and rejects bookmarks already active in another checkout. Enable `[extensions] share =` in your Mercurial configuration if you also run manual `hg` bookmark commands across shared workspaces.
