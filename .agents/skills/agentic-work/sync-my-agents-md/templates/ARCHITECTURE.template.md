@@ -7,7 +7,7 @@ Rules for engineering and design docs in `arch/`.
 - **Write for developers new to this codebase.** Explain project-specific terms and invariants before using them.
 - **Separate fact from proposal.** Label implemented behavior, accepted designs, and open proposals clearly. Design approval is not proof of implementation.
 - **Keep one source of truth.** Maintain one canonical explanation per topic and link to it instead of repeating it.
-- **Share the docs platform.** Use the same documentation tool and pinned toolchain as `DOCUMENTATION.md`, without adding site setups or migrations unless approved.
+- **Use the shared docs tool.** Follow the documentation tool declared in `AGENTS.md` without adding site setups or migrations unless approved.
 
 ## Document contracts
 

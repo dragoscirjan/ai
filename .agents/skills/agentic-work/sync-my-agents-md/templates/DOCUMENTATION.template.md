@@ -2,9 +2,9 @@
 
 Rules for user-facing docs in `docs/`. Keep internal architecture and design decisions in `ARCHITECTURE.md` under `arch/`.
 
-## Platform and commands
+## Commands
 
-<!-- REPLACE: State the shared documentation platform such as VitePress or MkDocs, config path, and verified build and check commands. -->
+<!-- REPLACE: List the docs config path and verified build and check commands for the documentation tool declared in AGENTS.md. -->
 
 ## Audience and structure
 

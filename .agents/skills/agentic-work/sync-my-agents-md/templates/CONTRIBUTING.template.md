@@ -11,9 +11,9 @@ Coding, design, testing, and review rules for this repository. Follow `AGENTS.md
 5. Self-review the diff with `code-review`.
 6. Run the required checks in `VALIDATION.md` before opening a PR.
 
-## Setup and commands
+## Commands
 
-<!-- REPLACE: List verified prerequisites, runtime versions, and local dev and test commands from project config. -->
+<!-- REPLACE: List verified local dev and test commands using the stack and tooling declared in AGENTS.md. -->
 
 ## Implementation and reuse
 
