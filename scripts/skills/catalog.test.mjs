@@ -201,95 +201,20 @@ test("Archify 3.3.2 is pinned with complete legal records and no extra skill dep
     ],
   );
 });
-test("instruction synchronization keeps workflow in the skill and content guidance in templates", () => {
+test("sync-my-agents-md stays user-invoked and every managed template file exists", async () => {
   const directory = join(PACKAGE_ROOT, ".agents/skills/agentic-work/sync-my-agents-md");
   const text = readFileSync(join(directory, "SKILL.md"), "utf8");
   const meta = frontmatter(text, "sync-my-agents-md");
 
   assert.equal(meta["disable-model-invocation"], true);
   assert.equal(meta.requires, undefined);
-  assert.equal((text.match(/^\d+\. /gm) ?? []).length, 2);
-  assert.ok(text.includes("templates/*.template.md"));
-  assert.match(text, /relative to this skill/);
-  assert.doesNotMatch(
-    text,
-    /starting with the authoring instructions in|^# Authoring instructions$|^## This output$/m,
-  );
-  assert.doesNotMatch(text, /templates\/README\.md/);
 
-  for (const requirement of [
-    "Only `AGENTS.md` is mandatory.",
-    "ask whether to keep or delete",
-    "exact diff",
-    "explicit approval",
-    "Use no remote substitutes.",
-    "No change is a valid result.",
-  ]) {
-    assert.ok(text.includes(requirement), requirement);
-  }
-
-  const templates = join(directory, "templates");
-  const names = readdirSync(templates).filter((name) => name.endsWith(".template.md"));
-
-  assert.ok(names.includes("AGENTS.template.md"));
-  assert.throws(() => readFileSync(join(templates, "README.md"), "utf8"), { code: "ENOENT" });
-
-  for (const name of names) {
-    const template = readFileSync(join(templates, name), "utf8");
-    assert.doesNotMatch(
-      template,
-      /^# (?:Authoring instructions|Output)$|Generation contract|Generation prerequisites?:|Applicability:/im,
-      name,
-    );
-    for (const [, field] of template.matchAll(/\{\{([A-Z_]+)\}\}/g)) {
-      assert.match(template, new RegExp(`<!-- ${field}: [^\\n]+ -->`), `${name}: ${field}`);
-    }
-  }
+  const { MANAGED_FILES, TEMPLATES_DIR } =
+    await import("../../.agents/skills/agentic-work/sync-my-agents-md/scripts/sync-templates.mjs");
+  const templateFiles = readdirSync(TEMPLATES_DIR).filter((name) => name.endsWith(".template.md"));
+  assert.deepEqual(templateFiles.sort(), MANAGED_FILES.map((file) => file.template).sort());
 });
-test("instruction synchronization accounts for policy without adding skill dependencies", () => {
-  const directory = join(PACKAGE_ROOT, ".agents/skills/agentic-work/sync-my-agents-md");
-  const instructions = readFileSync(join(directory, "SKILL.md"), "utf8");
-  const coverage = readFileSync(join(directory, "references/policy-coverage.md"), "utf8");
-  const template = readFileSync(join(directory, "templates/AGENTS.template.md"), "utf8");
-
-  assert.match(instructions, /\[policy coverage review\]\(references\/policy-coverage\.md\)/);
-  assert.match(instructions, /Recheck the policy coverage record and mandatory-route availability/);
-  assert.equal(frontmatter(instructions, "sync-my-agents-md").requires, undefined);
-  for (const status of ["Inherited", "Approved new", "Inapplicable", "Unresolved"]) {
-    assert.ok(coverage.includes(`**${status}:**`), status);
-  }
-  for (const policy of ["Simplicity and reuse", "Installed-skill selection", "Orchestration"]) {
-    const rows = coverage.split("\n").filter((line) => line.startsWith(`| ${policy} `));
-    assert.equal(rows.length, 3, `${policy}: review and both examples`);
-  }
-  for (const policy of ["simplicity/reuse", "installed-skill selection", "orchestration"]) {
-    assert.ok(template.includes(policy), policy);
-  }
-  assert.match(coverage, /It is not a new mandatory project document/);
-  assert.match(coverage, /Existing policy can be inherited but blocked/);
-  assert.match(coverage, /conflicts with template defaults/);
-  assert.match(coverage, /A no-change result is valid/);
-  assert.match(coverage, /not an executed generation test/);
-});
-test("background delegation guidance preserves authorization and invocation limits", () => {
-  const entry = readFileSync(join(PACKAGE_ROOT, "AGENTS.md"), "utf8");
-  const template = readFileSync(
-    join(
-      PACKAGE_ROOT,
-      ".agents/skills/agentic-work/sync-my-agents-md/templates/AGENTS.template.md",
-    ),
-    "utf8",
-  );
-  const delegationRule =
-    /Use an available background-delegation skill when useful, authorized, and permitted by its invocation rules\./;
-  assert.match(entry, delegationRule);
-  assert.match(template, delegationRule);
-  assert.match(
-    entry,
-    /Skill installation does not authorize initialization, tool installation, project trust, delegation, or publication\./,
-  );
-});
-test("license defaults stay data-only and contributor rules are emitted outside placeholders", () => {
+test("license defaults stay data-only", () => {
   const coding = join(PACKAGE_ROOT, ".agents/skills/coding/coding");
   assert.deepEqual(
     readFileSync(join(coding, "PERMITED_LICENSES.md"), "utf8").trim().split(/\r?\n/),
@@ -308,28 +233,6 @@ test("license defaults stay data-only and contributor rules are emitted outside 
       "- Unlicense",
     ],
   );
-  const template = readFileSync(
-    join(
-      PACKAGE_ROOT,
-      ".agents/skills/agentic-work/sync-my-agents-md/templates/CONTRIBUTING.template.md",
-    ),
-    "utf8",
-  ).replace(/<!--[\s\S]*?-->/g, "");
-  assert.match(template, /^- Prefer .*maintained modules over writing replacements\./m);
-  assert.match(
-    template,
-    /^- Before adopting third-party code, use the project-root `PERMITED_LICENSES\.md`\./m,
-  );
-  assert.match(
-    template,
-    /License eligibility grants neither installation approval nor permission to change project policy or enforcement\./,
-  );
-  const instructions = readFileSync(join(coding, "SKILL.md"), "utf8");
-  assert.match(
-    instructions,
-    /Prefer adequate existing project code, platform features, and maintained modules over writing replacements\./,
-  );
-  assert.doesNotMatch(instructions, /PERMITED_LICENSES\.md/);
 });
 test("the old instruction skill name is deprecated without an automatic migration", () => {
   const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT);

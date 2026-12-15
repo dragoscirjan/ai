@@ -28,7 +28,7 @@
     "docs:diagrams": "node scripts/docs/archify.mjs render",
     "format:check": "pnpm run format:markdown:check && pnpm run format:code:check",
     "lint": "pnpm run lint:js && pnpm run lint:markdown && pnpm run lint:instructions",
-    "test": "node --test scripts/skills/*.test.mjs scripts/quality/*.test.mjs scripts/install-dev-skills.test.mjs scripts/harness-smoke.test.mjs && bun test ./.agents/skills/utility/isolated-workspace/scripts/create.test.ts ./.agents/skills/utility/cleanup-workspaces/scripts/cleanup.test.ts",
+    "test": "node --test scripts/skills/*.test.mjs scripts/quality/*.test.mjs scripts/install-dev-skills.test.mjs scripts/harness-smoke.test.mjs .agents/skills/agentic-work/sync-my-agents-md/scripts/sync-templates.test.mjs && bun test ./.agents/skills/utility/isolated-workspace/scripts/create.test.ts ./.agents/skills/utility/cleanup-workspaces/scripts/cleanup.test.ts",
     "test:harnesses": "node --test scripts/harness-smoke.test.mjs",
     "smoke:harness": "node scripts/harness-smoke.mjs",
     "docs:build": "vitepress build docs",
