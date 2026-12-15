@@ -15,13 +15,12 @@ Load only the file or skill needed for the current task. Resolve a skill's `requ
 - **User documentation.** Read `DOCUMENTATION.md`.
 - **Architecture and engineering docs.** Read `ARCHITECTURE.md`.
 - **Validation and delivery checks.** Read `VALIDATION.md`.
-- **Task branches and worktrees.** Use `isolated-workspace` before editing files; use `cleanup-workspaces` to remove integrated worktrees.
 - **Background delegation.** Use `background-agents` only when delegation is authorized.
 - **Instruction changes.** Use `instruction-maintenance` and obtain exact-diff approval before changing instruction files.
 
 ## VCS and workflow
 
-- **Never edit on `main`.** Create a dedicated task branch off `origin/main` in the current checkout or in a separate worktree before modifying files.
+- **Never edit on `main`.** Use `isolated-workspace` to create a dedicated task branch off `origin/main` in the current checkout or in a separate worktree before modifying files. Use `cleanup-workspaces` to remove integrated worktrees.
 - **Local commits inside the branch are yours.** Do not pause for permission on routine local commits inside your task branch.
 - **Track work in issues.** <!-- REPLACE: Name the issue tracker and CLI or MCP tool, for example GitHub via `gh`. --> Use `grilling` to settle unclear work before creating an issue, and `plan-tasks` to divide agreed scope into tasks.
 - **Never merge without explicit consent.** Never merge a branch or PR, push to `main`, release, or deploy without explicit owner instruction.
