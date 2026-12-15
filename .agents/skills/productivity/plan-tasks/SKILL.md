@@ -6,33 +6,15 @@ description: Divide an agreed specification or clear scope into bounded, verifia
 
 # Plan tasks
 
-Break agreed work into bounded tasks that another implementer can complete and verify without repeating the design discussion.
+Slice agreed work into bounded tasks that another implementer can finish and verify without repeating the design discussion.
 
-## 1. Load scope and labeling rules
+1. **Load scope and labels.** Read the spec or scope and affected code. For project work, load the project root's `TASK_LABELING.md` if present, otherwise load [TASK_LABELING.md](TASK_LABELING.md), never both. Stop and ask if the selected file is unreadable or contradictory.
+2. **Slice by deliverable.** Size each task as one independently reviewable **vertical slice**, keeping setup, tests, and docs inside the slice that needs them. Small scope can stay a single task. For compatibility-sensitive refactors, use **expand-contract** steps and name the shared integration check when intermediate steps cannot pass alone.
+3. **Define every task.** Give each task:
+   - **Deliverable.** What ships and its explicit boundaries.
+   - **Anchors.** Covered requirement IDs and inspected paths or interfaces.
+   - **Proof.** Exact, project-verified commands or checks that prove completion.
+   - **Dependencies.** Hard **blockers**, distinct from preferred order, and outputs needed by later tasks.
+4. **Audit, record, and stop.** Verify every in-scope requirement maps to a task, dependencies have no cycles, and every proof tests its deliverable.
 
-Read the full specification or agreed scope, relevant comments, and affected code and tests. A separate specification document is optional when direct scope is clear.
-
-For a project-bound plan, load `TASK_LABELING.md` from the project root if it exists. Otherwise load this skill's bundled [TASK_LABELING.md](TASK_LABELING.md). Load only the selected file; project policy replaces the bundled default. If the selected file is unreadable or contradictory, stop and ask.
-
-Draft the task breakdown in chat by default. If recording tasks in a file or tracker per the request or project policy, confirm the exact destination and format before writing.
-
-## 2. Slice into reviewable deliverables
-
-Size each task around one deliverable worth reviewing on its own. Prefer thin, working end-to-end slices over horizontal layers, and keep setup, tests, and documentation with the deliverable that needs them. Small work can stay a single task.
-
-For every task, state:
-
-- The deliverable and its boundaries.
-- Covered requirements and inspected paths or interfaces where useful.
-- Concrete completion evidence using commands or checks supported by project evidence.
-- Outputs needed by later tasks, plus any genuine blockers or unresolved decisions.
-
-For wide refactors that require compatibility, use expand-then-contract sequencing. When intermediate steps cannot pass alone, name their shared integration check instead of claiming each passes independently.
-
-## 3. Check coverage, record, and stop
-
-Confirm that every in-scope requirement maps to a task, dependencies have no cycles, and every completion check actually verifies its deliverable. Keep hard blocking dependencies separate from preferred ordering.
-
-Present the breakdown for review of task sizing and dependencies before writing to a tracker. When recording tasks in an agreed destination, apply the selected labeling policy and use native parent-child and blocking relationships where supported, or task IDs and links in descriptions otherwise.
-
-Stop at the plan and name the first ready task. Planning does not authorize starting implementation or launching workers.
+Draft in chat by default and confirm sizing before writing to a tracker. When writing, apply the loaded labeling policy and use native parent-child and blocking links where supported, or task IDs in descriptions otherwise. Stop at the plan and name the first ready task.

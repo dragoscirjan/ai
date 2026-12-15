@@ -7,33 +7,14 @@ requires: ["grilling"]
 
 # Initiative
 
-Turn an idea or prior findings into an agreed brief before design or coding starts. Keep technical design and implementation details out of the brief.
+Turn an idea or prior findings into a short, agreed **brief** before design or code starts. Keep technical design and implementation out.
 
-## 1. Gather context
+1. **Grill to agreement.** Treat prior recommendations as proposals until accepted. Use the required interview to lock down four things:
+   - **Problem.** What is broken or missing, who it hurts, and why now.
+   - **Outcome.** The desired result, plus clear success and failure signals.
+   - **Boundaries.** Scope, explicit **non-goals**, and hard constraints.
+   - **Risks.** Key assumptions and open unknowns.
+2. **Stop on blockers.** Never write around an unsettled decision; surface it as a **blocker** until the user chooses.
+3. **Deliver the brief.** Output in chat by default; confirm the exact file or issue before writing. Include the four sections above, source references, status as `draft` or `agreed`, and the next step. Keep confirmed decisions separate from assumptions.
 
-Read supplied references, notes, and prior decisions. Look up verifiable facts directly rather than asking the user.
-
-Treat prior recommendations as proposals until the user accepts them. Flag any missing context that prevents agreement before moving forward.
-
-## 2. Settle the brief
-
-Use the required interview to confirm each of these points:
-
-- The problem, who it affects, and why change now.
-- The desired outcome and how to measure success and failure.
-- What is in scope, out of scope, and constrained.
-- Material assumptions and open risks.
-
-Reuse answers the user already confirmed. Alternate questions with direct inspection as needed. Surface unresolved decisions as blockers instead of drafting around them.
-
-Continue to the brief once the user confirms these points.
-
-## 3. Deliver and stop
-
-Present the brief in chat by default. If the request or project policy calls for an issue or file, confirm the exact destination and whether to create or update it before writing.
-
-Record the agreed points, starting references, open uncertainties, status (`draft` or `agreed`), and the next step. Keep confirmed decisions separate from assumptions and proposals.
-
-After saving to a file or tracker, verify the written content and report its path or URL. If a save is blocked, return the brief marked "not saved" and state what is needed.
-
-Stop at the brief. Agreeing on an initiative does not authorize implementation or delegation.
+If a file or tracker write fails, return the brief marked `not saved` and state why. Stop at the brief.
