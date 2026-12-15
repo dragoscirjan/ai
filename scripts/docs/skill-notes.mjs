@@ -204,7 +204,7 @@ export const notes = {
       "Use background-agents-router for the authorized review. Report the tier and model for each assignment.",
     stop: "If the map is invalid or the harness cannot verify a target, the affected assignment waits for a parent decision.",
     details:
-      "## Choose worker models\n\nList one or more comma-separated model IDs per tier. A single entry is fixed; multiple entries have equal chances. Use `parent` for the current parent model. To override the defaults, place a complete four-tier `MODEL_DELEGATION.md` at the project root. Only an absent project file selects the bundled map.",
+      "## Choose worker models\n\nList one or more comma-separated model IDs per tier. A single entry is fixed; multiple entries have equal chances. Use `parent` for the current parent model. To override the defaults, place `MODEL_DELEGATION.md` at the project root. Only an absent project file selects the bundled map.",
   },
   "background-agents": {
     when: "Authorized work can run in the background without blocking the parent.",

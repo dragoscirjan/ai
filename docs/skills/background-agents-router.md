@@ -52,7 +52,7 @@ If the map is invalid or the harness cannot verify a target, the affected assign
 
 ## Choose worker models
 
-List one or more comma-separated model IDs per tier. A single entry is fixed; multiple entries have equal chances. Use `parent` for the current parent model. To override the defaults, place a complete four-tier `MODEL_DELEGATION.md` at the project root. Only an absent project file selects the bundled map.
+List one or more comma-separated model IDs per tier. A single entry is fixed; multiple entries have equal chances. Use `parent` for the current parent model. To override the defaults, place `MODEL_DELEGATION.md` at the project root. Only an absent project file selects the bundled map.
 
 ## Source and harness support
 

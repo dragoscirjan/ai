@@ -67,6 +67,7 @@ test("model-visible background router adds tier selection to the core", () => {
   const instructions = localInstructions(entry.name);
   assert.match(instructions, /^requires: \["background-agents"\]$/m);
   assert.match(instructions, /^disable-model-invocation: false$/m);
+  assert.doesNotMatch(instructions, /`(?:economy|standard|advanced|expert)`/);
   const bundled = readFileSync(join(root, entry.source.path, "MODEL_DELEGATION.md"), "utf8");
   const project = readFileSync(join(root, "MODEL_DELEGATION.md"), "utf8");
   const routes = (map) =>
@@ -78,29 +79,25 @@ test("model-visible background router adds tier selection to the core", () => {
         const cells = line.split("|").map((cell) => cell.trim());
         assert.equal(cells.length, 5, line);
         const [, tier, assignment, pool] = cells;
-        assert.ok(assignment, tier);
+        assert.ok(tier && assignment, line);
         const models = pool.split(",").map((id) => id.trim());
         for (const id of models) assert.match(id, /^(?:parent|[^\s/]+(?:\/[^\s/]+)+)$/, tier);
         assert.equal(new Set(models).size, models.length, tier);
         return [tier, models];
       });
-  for (const invalid of ["", "economy", "a/b,", "a/b, a/b"]) {
-    assert.throws(
-      () => routes(bundled.replace("openai-codex/gpt-6-luna", invalid)),
-      assert.AssertionError,
-    );
-  }
-  const defaults = routes(bundled);
-  assert.deepEqual(defaults, [
-    ["economy", ["openai-codex/gpt-6-luna"]],
-    ["standard", ["openai-codex/gpt-6.1-sol"]],
-    ["advanced", ["openai-codex/gpt-6.1-sol", "openai-codex/gpt-6-astra"]],
-    ["expert", ["openai-codex/gpt-6-astra"]],
+  assert.ok(routes(bundled).length > 0);
+  assert.ok(routes(project).length > 0);
+  const custom = `| Tier | Assignment | Models |
+| --- | --- | --- |
+| quick | Extract | a/b, a/c |
+| deep | Review | parent |`;
+  assert.deepEqual(routes(custom), [
+    ["quick", ["a/b", "a/c"]],
+    ["deep", ["parent"]],
   ]);
-  assert.deepEqual(
-    routes(project).map(([tier]) => tier),
-    defaults.map(([tier]) => tier),
-  );
+  for (const invalid of ["", "alias", "a/b,", "a/b, a/b"]) {
+    assert.throws(() => routes(custom.replace("a/b, a/c", invalid)), assert.AssertionError);
+  }
 });
 
 test("background package is complete, model-visible and below the instruction word budget", () => {

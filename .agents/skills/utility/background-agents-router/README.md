@@ -7,9 +7,7 @@ It requires `background-agents` and a harness that can select and verify worker 
 
 List one or more comma-separated model IDs per tier. A single entry is fixed; multiple entries have equal chances. Use `parent` for the current parent model.
 
-To use different models, copy the [default map](MODEL_DELEGATION.md) to
-`MODEL_DELEGATION.md` at the project root and replace the model IDs. The project
-table replaces the entire default. Keep all four tiers, from lowest to highest.
+To customize routing, create `MODEL_DELEGATION.md` at the project root. See the [example map](MODEL_DELEGATION.md).
 
 Example: “Use background-agents-router for the authorized review. Report the tier and model.”
 
