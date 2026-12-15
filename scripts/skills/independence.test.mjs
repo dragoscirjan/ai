@@ -479,7 +479,7 @@ test("overview rule leaves nested technical READMEs unchanged", (t) => {
     "renderers/README.md",
   );
 });
-test("all 25 local packages are independent with exactly the seven approved requirement edges", (t) => {
+test("all 25 local packages are independent with exactly the eight approved requirement edges", (t) => {
   const f = fixture(t),
     plan = buildPlan(
       { target: f.target, categories: Object.keys(catalog.groups), agents: ["pi"] },
@@ -494,6 +494,7 @@ test("all 25 local packages are independent with exactly the seven approved requ
       ["background-agents-router", ["background-agents"]],
       ["cleanup-workspaces", ["isolated-workspace"]],
       ["coding-with-rules", ["coding"]],
+      ["debloat", ["coding"]],
       ["grill-me", ["grilling"]],
       ["initiative", ["grilling"]],
       ["research", ["grilling"]],

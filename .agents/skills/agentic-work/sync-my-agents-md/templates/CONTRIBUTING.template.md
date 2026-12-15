@@ -20,5 +20,5 @@ Coding, design, testing, and review rules for this repository. Follow `AGENTS.md
 - **Earn every line.** Be deliberately lazy about writing new code. Before adding code, an option, or an abstraction, verify it adds real value to the project right now; if not, leave it out.
 - **Reuse first.** Prefer adequate existing project code, platform features, and maintained modules over custom replacements. Keep solutions simple and proportional to risk.
 - **Check licenses before adopting third-party code.** Follow the project root's `PERMITED_LICENSES.md` or an approved fallback list. Confirm license terms cover intended use and distribution, and preserve required notices. License eligibility does not authorize installing a dependency.
-- **Keep tests behavioral.** Test observable behavior at public **seams**. Never weaken, skip, or delete failing tests to get a pass.
+- **Keep tests behavioral and co-located.** Test observable behavior at public **seams**, and place test files beside the source files they test whenever the language and project allow it. Never weaken, skip, or delete failing tests to get a pass.
 - **Protect configuration and secrets.** Reject unknown config keys where supported, keep private config outside the repository, and never pass credentials in CLI arguments or read secret files for documentation.

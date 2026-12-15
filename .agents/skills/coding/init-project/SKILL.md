@@ -11,9 +11,9 @@ metadata:
 
 # Project initialization
 
-Initialize only the explicitly requested phase. Loading instructions grants no setup authority. Read applicable project instructions and contribution policy, and satisfy approval and workspace gates before mutation. Stop on missing mandatory instructions or tools. Bun runs helpers only; it is not added to target toolchains.
+Initialize only the explicitly requested phase. Bun runs the bundled helpers and is not added to target toolchains.
 
-## 1. Select one phase
+## 1. Pick one phase
 
 | Requested setup   | Read the applicable definition               | Helper from this directory   |
 | ----------------- | -------------------------------------------- | ---------------------------- |
@@ -21,28 +21,20 @@ Initialize only the explicitly requested phase. Loading instructions grants no s
 | TypeScript        | [TypeScript rules](references/typescript.md) | `scripts/typescript/init.ts` |
 | Godot GDScript    | [GDScript rules](references/gdscript.md)     | `scripts/gdscript/init.ts`   |
 
-Read only applicable definitions, their linked prerequisites first, and each document once. Missing references, cycles, unsupported languages, or unsupported project shapes stop setup for a new approved plan.
+Read only the selected definition and its linked prerequisites once. Foundation approval does not cover language setup, and language helpers require an existing approved foundation. Preserve other languages in mixed repositories, and stop on missing references, cycles, or unsupported shapes.
 
-Foundation approval does not cover language setup. Language helpers require an approved existing foundation; if missing, stop for separately approved foundation setup rather than applying it automatically. Preserve other languages in mixed projects. Continue when the selected phase and its prerequisites are established.
+## 2. Plan and confirm
 
-## 2. Inspect and approve the complete plan
+Inspect Git state, manifests, lockfiles, mise tasks, hooks, validation, and CI. Preserve equivalent existing tools, versions, hooks, and package contracts.
 
-Inspect Git state, manifests/locks, mise tasks, hooks, validation, CI, runtimes, and platform constraints. Preserve equivalent tools, package managers, versions, hooks, publishable-package contracts, and unrelated settings.
+Run the selected helper's `--help` from this directory, then run it in its default non-mutating plan mode with the absolute target root. Present the proposed files, versions, dependencies, scripts, hooks, conflicts, install commands, and lockfile changes with existing secrets redacted. Obtain explicit approval for this phase; upgrades, autofixes, and `--install` require separate consent.
 
-Run the selected helper's `--help` from this directory and pass an absolute target root. Inspect the default non-mutating JSON plan and every proposed file.
+## 3. Apply the approved plan
 
-Show final proposed contents, versions and sources, dependencies/overrides, scripts/tasks, hooks, conflicts, install commands, and lockfile changes. Redact sensitive existing values without hiding proposed edits. Obtain explicit approval for this phase; language approval follows foundation approval separately. Upgrades, automatic fixes, and executable addons are separate choices.
+Re-run the approved command with `--apply --confirm`, adding `--install` only when tool installation, lockfile updates, and user-level mise trust changes were explicitly approved. Treat stdout as JSON data and stderr as diagnostics.
 
-## 3. Apply the approved phase
-
-Repeat selected arguments with `--apply --confirm`. Add `--install` only when installation, lockfile changes, and user-level mise trust-store changes are approved. Treat stdout as result data and stderr as diagnostics. Conflicts and unsupported shapes require a revised plan, not forced templates.
-
-Use the owning package manager for manifest/lock changes instead of hand-editing locks. Honor configured tools, approved ignore paths, and project-defined thresholds. Mark unconfigured quality categories as gaps rather than passed.
-
-Use bundled helpers for supported contracts. An approved replacement must remain plan-first, confirmation-gated, idempotent, root-confined, argument-array based, conflict-detecting, and failure-propagating. Preserve unrelated fields, avoid broad upgrades, and keep credentials unread, unlogged, and unpersisted.
+Reconcile conflicts with a revised plan instead of forcing templates, and use the owning package manager for manifest and lockfile updates.
 
 ## 4. Verify and report
 
-After approved application, synchronize dependencies and run applicable language/aggregate checks. Inspect generated configuration, hook executability, outputs, lockfiles, and the full diff.
-
-Report each gate as passed, failed, not run, or unsupported. Finish only when the selected phase is verified and every missing implementation or unchecked target is identified as a gap.
+Inspect generated configs, hook permissions, lockfiles, and the full diff. Synchronize dependencies when approved, or report pending installs and lockfiles as gaps, then run applicable checks. Report every gate as `passed`, `failed`, `not run`, or `unsupported`, marking any unconfigured category as a gap.

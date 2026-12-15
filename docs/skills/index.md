@@ -29,7 +29,6 @@ Scaffold, implement, test, diagnose, simplify, and review code.
 
 - [`coding`](/skills/coding) — Design, implement, refactor, review, or test code under project conventions, risk-based security, and behavior-focused checks.
 - [`coding-with-rules`](/skills/coding-with-rules) — Language-aware coding: resolve the base workflow, then select rules for the languages and file extensions being changed.
-- [`vcs-workflow`](/skills/vcs-workflow) — Apply Conventional Commits, issue-linked task refs, shared-history safeguards, and PR merge consent when committing or synchronizing Git, Jujutsu, or Mercurial changes.
 - [`scaffold`](/skills/scaffold) — Create source skeletons for an approved feature, validate their structure, and stop before implementing behavior.
 - [`code-review`](/skills/code-review) — Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X".
 - [`systematic-debugging`](/skills/systematic-debugging) — Diagnose bugs, failing tests, regressions, flaky behavior, and unexpected results through evidence, root-cause tracing, and single-hypothesis experiments before proposing fixes. Use for debugging in any language, including failures across component or environment boundaries.
@@ -61,6 +60,7 @@ Run background agents, initialize projects, isolate changes, and clean approved 
 - [`init-project`](/skills/init-project) — Initialize or adopt project foundations, TypeScript tooling, or Godot GDScript tooling only when explicitly requested.
 - [`isolated-workspace`](/skills/isolated-workspace) — Create a dedicated task branch or bookmark before repository edits. Choose the current checkout or an isolated Git worktree or Jujutsu workspace; ask the user when the location is unclear.
 - [`cleanup-workspaces`](/skills/cleanup-workspaces) — Audit integrated Git/Jujutsu workspaces, stale registrations, or authorized temporary lanes; apply only an approved exact cleanup plan.
+- [`vcs-workflow`](/skills/vcs-workflow) — Apply Conventional Commits, issue-linked task refs, shared-history safeguards, and PR merge consent when committing or synchronizing Git, Jujutsu, or Mercurial changes.
 - [`background-agents`](/skills/background-agents) — Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state.
 - [`background-agents-router`](/skills/background-agents-router) — Route authorized background work to models by task tier.
 

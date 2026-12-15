@@ -138,7 +138,7 @@ test("vcs-workflow is a model-invoked independent skill with four backend refere
   const entry = c.byName.get("vcs-workflow");
   assert.deepEqual(entry.source, {
     type: "local",
-    path: ".agents/skills/coding/vcs-workflow",
+    path: ".agents/skills/utility/vcs-workflow",
   });
   assert.equal(entry.category, "version-control");
   assert.deepEqual(entry.prerequisites, []);

@@ -26,6 +26,12 @@ Audit integrated Git/Jujutsu workspaces, stale registrations, or authorized temp
 
 **Choose it when:** You want to audit integrated workspaces, stale registrations, or explicitly authorized temporary lanes.
 
+## [`vcs-workflow`](/skills/vcs-workflow)
+
+Apply Conventional Commits, issue-linked task refs, shared-history safeguards, and PR merge consent when committing or synchronizing Git, Jujutsu, or Mercurial changes.
+
+**Choose it when:** An established task needs safe Git, Jujutsu, or Mercurial commit and synchronization operations.
+
 ## [`background-agents`](/skills/background-agents)
 
 Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state.
