@@ -6,9 +6,7 @@ Checks and reporting rules before pushing or delivering work.
 
 Run the project's verification suite before pushing:
 
-```bash
-# REPLACE: Verified pre-push validation command, for example `mise run validate` or `pnpm test`.
-```
+<!-- REPLACE: Insert the project's verified pre-push validation command, for example `mise run validate` or `pnpm test`, in a fenced bash block. -->
 
 For every change, also verify:
 

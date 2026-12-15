@@ -39,7 +39,7 @@ test("inspectProject reports existing files, gitignore status, and Claude detect
   assert.equal(report.managedFiles.find((f) => f.name === "CONTRIBUTING.md").exists, false);
 });
 
-test("ensureGitignore adds backup folder once without duplicating existing entries", (t) => {
+test("ensureGitignore adds backup folder once and re-ignores negated entries", (t) => {
   const dir = makeTempProject(t);
   writeFileSync(join(dir, ".gitignore"), "node_modules/\n");
 
@@ -49,6 +49,15 @@ test("ensureGitignore adds backup folder once without duplicating existing entri
     "node_modules/\n.sync-agents-backup/\n",
   );
   assert.equal(ensureGitignore(dir), false);
+
+  writeFileSync(join(dir, ".gitignore"), ".sync-agents-backup/\n!.sync-agents-backup/\n");
+  assert.equal(inspectProject(dir).gitignoreHasBackup, false);
+  assert.equal(ensureGitignore(dir), true);
+  assert.equal(
+    readFileSync(join(dir, ".gitignore"), "utf8"),
+    ".sync-agents-backup/\n!.sync-agents-backup/\n.sync-agents-backup/\n",
+  );
+  assert.equal(inspectProject(dir).gitignoreHasBackup, true);
 });
 
 test("applySync backs up existing files into timestamped folder, copies selected templates, and deletes unselected when confirmed", (t) => {
@@ -87,7 +96,7 @@ test("applySync backs up existing files into timestamped folder, copies selected
   assert.equal(existsSync(join(dir, "CONTRIBUTING.md")), true);
 });
 
-test("applySync avoids overwriting an existing timestamped backup directory", (t) => {
+test("applySync reserves backup directories atomically on timestamp collisions", (t) => {
   const dir = makeTempProject(t);
   writeFileSync(join(dir, "AGENTS.md"), "# First\n");
 
@@ -110,14 +119,32 @@ test("applySync avoids overwriting an existing timestamped backup directory", (t
   );
 });
 
-test("applySync rejects unknown managed filenames and symlink targets", (t) => {
+test("applySync rejects unknown managed filenames and existing, dangling, or auxiliary symlinks", (t) => {
   const dir = makeTempProject(t);
   assert.throws(
     () => applySync({ targetDir: dir, selectedNames: ["UNKNOWN.md"] }),
     /Unknown managed file/,
   );
 
+  // Existing managed-file symlink
   writeFileSync(join(dir, "outside.md"), "secret");
   symlinkSync(join(dir, "outside.md"), join(dir, "AGENTS.md"));
+  assert.throws(() => applySync({ targetDir: dir, selectedNames: ["AGENTS.md"] }), /symlink/);
+  rmSync(join(dir, "AGENTS.md"));
+
+  // Dangling managed-file symlink
+  symlinkSync(join(dir, "missing-target.md"), join(dir, "AGENTS.md"));
+  assert.throws(() => applySync({ targetDir: dir, selectedNames: ["AGENTS.md"] }), /symlink/);
+  assert.equal(existsSync(join(dir, "missing-target.md")), false);
+  rmSync(join(dir, "AGENTS.md"));
+
+  // Auxiliary .gitignore symlink
+  symlinkSync(join(dir, "outside.md"), join(dir, ".gitignore"));
+  assert.throws(() => applySync({ targetDir: dir, selectedNames: ["AGENTS.md"] }), /symlink/);
+  rmSync(join(dir, ".gitignore"));
+
+  // Auxiliary .sync-agents-backup symlink
+  const externalBackup = makeTempProject(t);
+  symlinkSync(externalBackup, join(dir, BACKUP_ROOT));
   assert.throws(() => applySync({ targetDir: dir, selectedNames: ["AGENTS.md"] }), /symlink/);
 });

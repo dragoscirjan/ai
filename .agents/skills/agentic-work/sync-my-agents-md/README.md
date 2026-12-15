@@ -9,7 +9,7 @@ Locally authored in dragoscirjan/ai. No required skills. Uses a bundled zero-dep
 Example request to an agent with the skill installed:
 
 ```text
-Use sync-my-agents-md to generate or update this project's instructions from its evidence and your bundled templates. Show exact proposed changes before editing.
+Use sync-my-agents-md to inspect this project's instruction files, confirm which templates to install or delete, back up existing files, copy the selected templates, and propose exact merge edits from the backups.
 ```
 
 ## Install

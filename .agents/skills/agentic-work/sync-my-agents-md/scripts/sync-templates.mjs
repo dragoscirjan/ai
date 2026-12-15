@@ -39,20 +39,27 @@ function formatTimestamp(date = new Date()) {
   ].join("");
 }
 
-function hasGitignoreEntry(content, entry) {
+function hasEffectiveGitignoreEntry(content, entry) {
   const normalized = entry.replace(/\/+$/, "");
-  return content.split(/\r?\n/).some((rawLine) => {
+  let ignored = false;
+  for (const rawLine of content.split(/\r?\n/)) {
     const line = rawLine.trim();
-    if (!line || line.startsWith("#")) return false;
-    return line.replace(/^\//, "").replace(/\/+$/, "") === normalized;
-  });
+    if (!line || line.startsWith("#")) continue;
+    const negated = line.startsWith("!");
+    const pattern = (negated ? line.slice(1) : line).replace(/^\//, "").replace(/\/+$/, "");
+    if (pattern === normalized) {
+      ignored = !negated;
+    }
+  }
+  return ignored;
 }
 
 export function ensureGitignore(targetDir, entry = `${BACKUP_ROOT}/`) {
   const gitignorePath = join(targetDir, ".gitignore");
+  assertNotSymlink(gitignorePath);
   if (existsSync(gitignorePath)) {
     const current = readFileSync(gitignorePath, "utf8");
-    if (hasGitignoreEntry(current, entry)) return false;
+    if (hasEffectiveGitignoreEntry(current, entry)) return false;
     const eol = current.includes("\r\n") ? "\r\n" : "\n";
     const needsLeadingNewline = current.length > 0 && !current.endsWith("\n");
     const next = `${current}${needsLeadingNewline ? eol : ""}${entry}${eol}`;
@@ -69,21 +76,48 @@ function assertValidTarget(targetDir) {
   }
 }
 
-function assertNotSymlink(filePath) {
-  if (existsSync(filePath) && lstatSync(filePath).isSymbolicLink()) {
-    throw new Error(`Refusing to overwrite or delete symlink: ${filePath}`);
+function lstatIfPresent(filePath) {
+  try {
+    return lstatSync(filePath);
+  } catch (error) {
+    if (error && typeof error === "object" && error.code === "ENOENT") {
+      return null;
+    }
+    throw error;
   }
 }
 
-function resolveBackupDir(targetDir, timestamp) {
-  const root = join(targetDir, BACKUP_ROOT);
-  let candidate = join(root, timestamp);
-  let suffix = 2;
-  while (existsSync(candidate)) {
-    candidate = join(root, `${timestamp}-${suffix}`);
-    suffix += 1;
+function assertNotSymlink(filePath) {
+  const stats = lstatIfPresent(filePath);
+  if (stats?.isSymbolicLink()) {
+    throw new Error(`Refusing to follow or modify symlink: ${filePath}`);
   }
-  return candidate;
+  return stats;
+}
+
+function reserveBackupDir(targetDir, timestamp) {
+  const root = join(targetDir, BACKUP_ROOT);
+  const rootStats = assertNotSymlink(root);
+  if (rootStats && !rootStats.isDirectory()) {
+    throw new Error(`Backup root exists and is not a directory: ${root}`);
+  }
+  mkdirSync(root, { recursive: true });
+
+  let suffix = 1;
+  while (true) {
+    const leaf = suffix === 1 ? timestamp : `${timestamp}-${suffix}`;
+    const candidate = join(root, leaf);
+    try {
+      mkdirSync(candidate);
+      return { absBackupDir: candidate, backupDir: join(BACKUP_ROOT, leaf) };
+    } catch (error) {
+      if (error && typeof error === "object" && error.code === "EEXIST") {
+        suffix += 1;
+        continue;
+      }
+      throw error;
+    }
+  }
 }
 
 export function inspectProject(targetDir) {
@@ -91,7 +125,7 @@ export function inspectProject(targetDir) {
   assertValidTarget(target);
   const gitignorePath = join(target, ".gitignore");
   const gitignoreHasBackup = existsSync(gitignorePath)
-    ? hasGitignoreEntry(readFileSync(gitignorePath, "utf8"), `${BACKUP_ROOT}/`)
+    ? hasEffectiveGitignoreEntry(readFileSync(gitignorePath, "utf8"), `${BACKUP_ROOT}/`)
     : false;
   const managedFiles = MANAGED_FILES.map((file) => ({
     name: file.name,
@@ -138,6 +172,12 @@ export function applySync({
   const selected = normalizeSelection(selectedNames);
   const selectedSet = new Set(selected.map((file) => file.name));
 
+  // Preflight all target paths, including dangling symlinks and auxiliary write paths.
+  assertNotSymlink(join(target, ".gitignore"));
+  const backupRootStats = assertNotSymlink(join(target, BACKUP_ROOT));
+  if (backupRootStats && !backupRootStats.isDirectory()) {
+    throw new Error(`Backup root exists and is not a directory: ${join(target, BACKUP_ROOT)}`);
+  }
   for (const file of MANAGED_FILES) {
     assertNotSymlink(join(target, file.name));
   }
@@ -155,13 +195,12 @@ export function applySync({
 
   if (existingFiles.length > 0) {
     gitignoreUpdated = ensureGitignore(target, `${BACKUP_ROOT}/`);
-    const absBackupDir = resolveBackupDir(target, timestamp);
-    mkdirSync(absBackupDir, { recursive: true });
+    const reserved = reserveBackupDir(target, timestamp);
+    backupDir = reserved.backupDir;
     for (const file of existingFiles) {
-      copyFileSync(join(target, file.name), join(absBackupDir, file.name));
+      copyFileSync(join(target, file.name), join(reserved.absBackupDir, file.name));
       backedUp.push(file.name);
     }
-    backupDir = join(BACKUP_ROOT, absBackupDir.slice(join(target, BACKUP_ROOT).length + 1));
   }
 
   const copied = [];
@@ -233,8 +272,8 @@ function printHelp() {
   console.log(
     [
       "Usage:",
-      "  node scripts/sync-templates.mjs --target <dir>",
-      "  node scripts/sync-templates.mjs --target <dir> --apply --select AGENTS.md,CONTRIBUTING.md [--delete-unselected]",
+      '  node "scripts/sync-templates.mjs" --target "<dir>"',
+      '  node "scripts/sync-templates.mjs" --target "<dir>" --apply --select AGENTS.md,CONTRIBUTING.md [--delete-unselected]',
       "",
       `Managed files: ${MANAGED_FILES.map((file) => file.name).join(", ")}`,
     ].join("\n"),
