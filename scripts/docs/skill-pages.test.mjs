@@ -22,7 +22,6 @@ const expected = {
   coding: [
     "coding",
     "coding-with-rules",
-    "vcs-workflow",
     "scaffold",
     "code-review",
     "systematic-debugging",
@@ -42,6 +41,7 @@ const expected = {
     "init-project",
     "isolated-workspace",
     "cleanup-workspaces",
+    "vcs-workflow",
     "background-agents",
     "background-agents-router",
   ],

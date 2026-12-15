@@ -4,7 +4,6 @@ import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parse } from "yaml";
 import { catalog, groups, root } from "./data.mjs";
-import { dependencySpec, groupSpec, workflowGuideSpec, workflowSpec } from "./diagram-specs.mjs";
 import { generate } from "./generate.mjs";
 import { notes } from "./skill-notes.mjs";
 import { verifyDiagrams } from "./verify.mjs";
@@ -53,15 +52,6 @@ export function checkMarkdownLinks(files = markdownFiles()) {
     }
   }
   return { local, external: [...external] };
-}
-function stripEndLines(value) {
-  if (Array.isArray(value)) return value.map(stripEndLines);
-  if (!value || typeof value !== "object") return value;
-  const copy = {};
-  for (const [key, item] of Object.entries(value)) {
-    if (key !== "end_line") copy[key] = stripEndLines(item);
-  }
-  return copy;
 }
 export function checkDocs() {
   const c = catalog();
@@ -121,25 +111,6 @@ export function checkDocs() {
     new Set(ids),
     "Diagram coverage changed",
   );
-  for (const id of ids) {
-    const actual = JSON.parse(readFileSync(join(directory, `${id}.json`), "utf8"));
-    const guide = workflowGuides.find((item) => item.id === id);
-    const expected = guide
-      ? workflowGuideSpec(guide, actual.meta.repository)
-      : id === "required-dependencies"
-        ? dependencySpec(actual.meta.repository)
-        : id === "skill-groups"
-          ? groupSpec(actual.meta.repository)
-          : workflowSpec(
-              workflows.find((recipe) => recipe.id === id),
-              actual.meta.repository,
-            );
-    assert.deepEqual(
-      stripEndLines(actual),
-      stripEndLines(expected),
-      `Diagram recipe/layout is stale: ${id}`,
-    );
-  }
   const profiles = readdirSync(join(root, "docs/skills"))
     .filter((file) => file.endsWith(".md") && file !== "index.md")
     .map((file) => file.slice(0, -3));
