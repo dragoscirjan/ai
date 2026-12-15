@@ -19,6 +19,8 @@ Inspect nearby code, public interfaces, tests, build config, and CI first. Match
 
 Be deliberately lazy about writing new code. Check whether existing project code, platform features, or a maintained library already solves the problem before writing custom code.
 
+- **Principles and patterns.** Follow **KISS**, **YAGNI**, **DRY** for stable shared concepts rather than incidental similarity, and **SOLID** where boundaries benefit. Reach for a **design pattern** only when it solves a recurring problem better than direct code.
+- **Style bias.** Prefer **composition** over inheritance and a **functional core** with pure functions and side effects pushed to the edges when idiomatic for the language.
 - Add indirection, classes, or abstractions only to cut real coupling, isolate volatility, or open a required test **seam**.
 - Keep responsibilities cohesive, state changes visible, and errors propagated with useful context.
 - Check third-party code for fit, compatibility, security, and project license rules before adopting it.
