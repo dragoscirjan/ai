@@ -22,4 +22,4 @@ Split docs by responsibility and failure boundary, not one file per source file.
 
 - Follow `document-project`, `asd-ste100-technical`, and `unslop`.
 - Update affected pages and diagrams with any architectural change, or explain why none is needed.
-- Verify links, builds, and source accuracy per `VALIDATION.md`.
+- **Do not write tests for documentation.** Verify links, builds, and source accuracy per `VALIDATION.md`, never by writing unit tests for prose.
