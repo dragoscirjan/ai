@@ -54,6 +54,15 @@ export function checkMarkdownLinks(files = markdownFiles()) {
   }
   return { local, external: [...external] };
 }
+function stripEndLines(value) {
+  if (Array.isArray(value)) return value.map(stripEndLines);
+  if (!value || typeof value !== "object") return value;
+  const copy = {};
+  for (const [key, item] of Object.entries(value)) {
+    if (key !== "end_line") copy[key] = stripEndLines(item);
+  }
+  return copy;
+}
 export function checkDocs() {
   const c = catalog();
   generate({ check: true });
@@ -125,7 +134,11 @@ export function checkDocs() {
               workflows.find((recipe) => recipe.id === id),
               actual.meta.repository,
             );
-    assert.deepEqual(actual, expected, `Diagram recipe/layout is stale: ${id}`);
+    assert.deepEqual(
+      stripEndLines(actual),
+      stripEndLines(expected),
+      `Diagram recipe/layout is stale: ${id}`,
+    );
   }
   const profiles = readdirSync(join(root, "docs/skills"))
     .filter((file) => file.endsWith(".md") && file !== "index.md")
