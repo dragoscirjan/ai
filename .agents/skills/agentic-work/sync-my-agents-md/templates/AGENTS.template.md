@@ -2,9 +2,16 @@
 
 <!-- REPLACE: Summarize what this project does and who uses it in 2 plain sentences. -->
 
-## Project and stack
+## Project scope and status
 
-- **Stack and tooling.** <!-- REPLACE: List languages, runtimes, and package or task managers such as mise, pnpm, Node, Python, or Go. -->
+<!-- REPLACE: State the active focus in one sentence so agents leave stalled or planned areas untouched. Group by goals, modules, or targets as needed, using `[x]` for implemented or active items and `[ ]` for planned, gated, or stalled ones. -->
+
+- [x] <!-- REPLACE: Active or completed goal, module, or target. -->
+- [ ] <!-- REPLACE: Planned, gated, or stalled goal, module, or target. -->
+
+## Stack and tooling
+
+- **Stack.** <!-- REPLACE: List languages, runtimes, and package or task managers such as mise, pnpm, Node, Python, or Go. -->
 - **Documentation tool.** <!-- REPLACE: Name the shared docs platform such as VitePress or MkDocs, or remove this bullet if none. -->
 - **Key paths and gotchas.** <!-- REPLACE: List key directories, entrypoints, and non-obvious traps no config file confesses. -->
 
