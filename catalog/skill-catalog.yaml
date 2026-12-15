@@ -368,7 +368,7 @@ skills:
     selection: optional
     safety: project-write-guidance
     harnesses: [pi, opencode, claude-code]
-    prerequisites: []
+    prerequisites: [coding]
     signals:
       askWithoutSignals: true
     install:

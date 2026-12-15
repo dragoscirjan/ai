@@ -24,6 +24,8 @@ npx -y skills@1.7.4 add https://github.com/dragoscirjan/ai/tree/main/.agents/ski
 
 This command selects only `debloat`.
 
+Required instruction packages: [`coding`](/skills/coding#install-this-skill). If any are missing, the agent must stop and ask you to install them before continuing. The command above does not install these requirements.
+
 Before applying a skill, the agent must verify that it and its declared requirements are installed. Missing instructions stop the task. The agent must ask you to install them rather than fetch, synchronize, substitute, or continue automatically.
 
 See [installation choices](/guide/install) for prerequisites and direct install examples.
@@ -38,7 +40,7 @@ Use debloat on this design. Identify unnecessary mechanisms, explain what must r
 
 ## Requirements and boundaries
 
-**Catalogued instruction requirements:** None recorded in the catalog.
+**Catalogued instruction requirements:** [`coding`](/skills/coding)
 
 Resolve required instructions in their declared order before applying the skill. The project-specific `requires` extension is not a native harness installation guarantee. A missing requirement stops the affected phase; it does not authorize a download.
 

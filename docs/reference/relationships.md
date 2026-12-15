@@ -8,7 +8,7 @@ A line between two skill names can mean different things. Treating every useful 
 
 ## Required instruction dependencies
 
-`A → B` in this map means: resolve the installed instructions for **B before applying A**. It does not mean execute B after A. The catalog currently records **7 edges**, checked against the local `requires` frontmatter.
+`A → B` in this map means: resolve the installed instructions for **B before applying A**. It does not mean execute B after A. The catalog currently records **8 edges**, checked against the local `requires` frontmatter.
 
 ![Declared instruction dependencies, directed from each requesting skill to its required instructions.](/diagrams/required-dependencies.svg)
 
@@ -18,6 +18,7 @@ A line between two skill names can mean different things. Treating every useful 
 | --- | --- |
 | [`cleanup-workspaces`](/skills/cleanup-workspaces) | [`isolated-workspace`](/skills/isolated-workspace) |
 | [`coding-with-rules`](/skills/coding-with-rules) | [`coding`](/skills/coding) |
+| [`debloat`](/skills/debloat) | [`coding`](/skills/coding) |
 | [`grill-me`](/skills/grill-me) | [`grilling`](/skills/grilling) |
 | [`initiative`](/skills/initiative) | [`grilling`](/skills/grilling) |
 | [`research`](/skills/research) | [`grilling`](/skills/grilling) |

@@ -73,6 +73,7 @@ export function dependencySpec(repository) {
     "isolated-workspace": [400, 40],
     "coding-with-rules": [40, 185],
     coding: [400, 185],
+    debloat: [760, 185],
     research: [40, 355],
     initiative: [40, 485],
     specify: [40, 615],
