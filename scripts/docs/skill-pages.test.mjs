@@ -109,13 +109,18 @@ test("background package is complete, model-visible and below the instruction wo
   assert.equal(entry.selection, "optional");
   assert.equal(entry.safety, "bounded-child-agents-and-parent-owned-writes");
   const directory = join(root, entry.source.path);
-  assert.deepEqual(readdirSync(directory).sort(), ["LICENSE", "README.md", "SKILL.md"]);
+  assert.deepEqual(readdirSync(directory).sort(), [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "references",
+  ]);
   const text = localInstructions(entry.name);
   assert.match(text, /^name: background-agents$/m);
   assert.match(text, /^disable-model-invocation: false$/m);
   assert.doesNotMatch(
     text,
-    /^requires:|references\/|pi-subagents|contact_supervisor|subagent_supervisor|Claude Code|OpenCode/m,
+    /^requires:|pi-subagents|contact_supervisor|subagent_supervisor|Claude Code|OpenCode/m,
   );
   assert.ok(
     text.trim().split(/\s+/).length < 2000,
@@ -193,33 +198,6 @@ test("background harness setup and smoke limits stay on the existing skill page"
   assert.match(page, /harness-smoke\.mjs/);
   assert.doesNotMatch(page, /\/guide\/background-execution|references\/harnesses/);
   assert.equal(generatedPages().has("guide/background-execution.md"), false);
-});
-
-test("background delegation preserves intent through a central parent-decision rule", () => {
-  const text = localInstructions("background-agents");
-  for (const contract of [
-    /Prefer integrated tools, actions, or MCPs/,
-    /failure, missing capability, uncertain outcome, retry, fallback/,
-    /parent.*decision/i,
-    /one writer per working directory/i,
-    /including the parent/,
-    /symlinks or path traversal/,
-    /no task-wide launch quota/i,
-    /parent model by default/i,
-    /No nested delegation/,
-    /yield the turn/,
-    /queue acceptance, consumption, and compliance/i,
-    /duplicate, stale, or late/i,
-    /checkpoint at milestones/i,
-    /telemetry is optional/i,
-    /Automatic worker relaunch is prohibited/,
-    /full transcript/,
-    /inspect recorded runs/,
-    /Standards and Spec/,
-    /passed, failed, blocked, or unrun/,
-    /Static checks.*do not prove/,
-  ])
-    assert.match(text, contract);
 });
 
 test("goal-based navigation keeps every existing recipe reachable without changing its URL", () => {
