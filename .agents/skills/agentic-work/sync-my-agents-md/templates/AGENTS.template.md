@@ -22,7 +22,7 @@ Skills live in `.agents/skills/<skill-name>/SKILL.md`. Load only the file or ski
 
 ## VCS and workflow
 
-- **VCS tool.** <!-- REPLACE: State the VCS tool and base branch, for example Git with `--vcs git` and base `origin/main`, or Jujutsu with `--vcs jj` and base `trunk()`. --> Pass the configured `--vcs` flag to workspace helpers.
+- **VCS tool.** <!-- REPLACE: State the VCS tool and base branch, for example Git with `--vcs git` and base `origin/main`, Jujutsu with `--vcs jj` and base `trunk()`, or Mercurial with `--vcs hg` and base `default`. --> Pass the configured `--vcs` flag to workspace helpers.
 - **Never edit on the default branch.** Use `isolated-workspace` to create a dedicated task branch or bookmark off the configured base in the current checkout or in a separate worktree before modifying files. Use `cleanup-workspaces` to remove integrated worktrees.
 - **Local commits inside the branch are yours.** Do not pause for permission on routine local commits inside your task branch.
 - **Track work in issues.** <!-- REPLACE: Name the issue tracker and CLI or MCP tool, for example GitHub via `gh`. --> Use `grilling` to settle unclear work before creating an issue, and `plan-tasks` to divide agreed scope into tasks.
