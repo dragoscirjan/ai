@@ -39,7 +39,7 @@ Consult the [OWASP Developer Guide](https://devguide.owasp.org/) and [CWE Top 25
 
 ## 4. Test behavior and run gates
 
-Test observable contracts, boundaries, failure paths, and security regressions at real **seams**. Keep tests deterministic and isolated. Never skip, weaken, delete, or over-mock tests to force a pass, and honor project coverage thresholds without inventing new ones.
+Test observable contracts, boundaries, failure paths, and security regressions at real **seams**. Co-locate test files beside the source files they test whenever the language and project allow it, instead of placing them in a separate test folder. Keep tests deterministic and isolated. Never skip, weaken, delete, or over-mock tests to force a pass, and honor project coverage thresholds without inventing new ones.
 
 Discover configured commands and CI first, then run applicable gates in order:
 
