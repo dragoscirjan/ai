@@ -12,7 +12,7 @@ Use background-agents for this authorized task. Keep the parent available, assig
 
 ## Origin
 
-Condensed from the [original workflow at revision 059fa8a](https://github.com/dragoscirjan/ai/tree/059fa8aff1d334f1bbd625b32a3e7ea8d5688fe1/.agents/skills/utility/background-agents) for [issue #114](https://github.com/dragoscirjan/ai/issues/114). Its failure cases share one parent-decision rule, and its validation instructions stay in the main file.
+Condensed from the [original workflow at revision 059fa8a](https://github.com/dragoscirjan/ai/tree/059fa8aff1d334f1bbd625b32a3e7ea8d5688fe1/.agents/skills/utility/background-agents) for [issue #114](https://github.com/dragoscirjan/ai/issues/114). Failure cases share one parent-decision rule, and rare recovery and validation details live in `references/recovery.md`.
 
 ## Install
 
