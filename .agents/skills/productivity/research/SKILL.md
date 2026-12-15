@@ -7,13 +7,11 @@ requires: ["grilling"]
 
 # Research
 
-Answer the question with evidence you read yourself. A repository or final decision is optional.
+Answer the question with evidence you inspected yourself. A repository or final decision is optional.
 
-1. **Bound the question.** Use the required interview only when scope or criteria are unclear. Look up facts directly without delegating to sub-agents unless authorized.
-2. **Follow primary sources.** Trace claims to code, tests, specs, docs, or official records. Note dates, versions, and revisions that affect the answer.
-3. **Hunt disconfirming evidence.** Look for counter-examples, edge cases, and source limits, not only support for the first lead.
-4. **Lead with the verdict.** Put the direct answer or comparison first, then back every factual claim with a **receipt** such as an exact URL, quote, or file path with revision and line range.
+1. **Bound the question.** Use the required interview only when scope or criteria are unclear. Look up facts directly instead of dispatching sub-agents unless delegation is authorized.
+2. **Follow primary sources.** Trace claims to code, tests, specifications, documentation, or official records. Note dates, versions, and revisions that affect the answer. Keep investigation read-only.
+3. **Disconfirm the first lead.** Look for counter-examples, conflicting accounts, edge cases, and source limits alongside supporting evidence. Stop investigating when inspected evidence answers the question or reaches the investigation limit.
+4. **Lead with the verdict.** Put the direct answer or comparison first. Back every factual claim with a verifiable source, such as an exact URL, brief quote, or file path with revision and line range. Drop any claim without inspected evidence, or mark the question unresolved. Keep facts, reported claims, inferences, and recommendations separate, explain each inference, and label synthetic examples as illustrative. State every **gap** instead of guessing, and name the next check that would close it.
 
-Keep **facts**, **reported claims**, **inferences**, and **recommendations** clearly separate. Label synthetic examples as illustrative. State every **gap** openly instead of guessing, and name the next check that would close it.
-
-Answer in chat by default; confirm the target before writing to a file or tracker. Stop at the findings.
+Answer in chat by default, and confirm the target before writing to a file or tracker. Stop at the findings.
