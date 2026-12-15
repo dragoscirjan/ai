@@ -26,13 +26,8 @@ jobs:
       - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3
       - name: Install frozen dependencies
         run: mise run deps:sync
-      - name: Run formatting, lint, docs, Node tests, and docs build
-        run: |
-          mise run format:check
-          mise run lint
-          mise run docs:check
-          mise exec -- node --test scripts/skills/*.test.mjs scripts/quality/*.test.mjs scripts/install-dev-skills.test.mjs scripts/harness-smoke.test.mjs .agents/skills/agentic-work/sync-my-agents-md/scripts/sync-templates.test.mjs
-          mise run docs:build
+      - name: Run full validation
+        run: mise run validate
 
   workspace-vcs-matrix:
     runs-on: ubuntu-latest
