@@ -1,6 +1,6 @@
 # Use the current checkout
 
-Create or verify the task ref directly in the current checkout without creating a worktree or requiring Bun. Use only the selected VCS.
+Create or verify the task ref directly in the current checkout without creating a separate workspace or requiring Bun. Use only the selected VCS.
 
 ## Pre-check
 
@@ -56,3 +56,38 @@ jj status
 ```
 
 Require both commands to succeed with `$TASK_REF` at `@` and no file changes. If bookmark creation fails after `jj new`, stop and report the partial setup while preserving the new change and existing bookmarks.
+
+## Colocated Jujutsu and Git (`jj+git`)
+
+Before running the Jujutsu commands above, verify colocation and confirm Git has no unfinished merge, rebase, cherry-pick, revert, bisect, or staged index entries:
+
+```sh
+jj --ignore-working-copy git colocation status
+git status --short
+```
+
+If Git has an active operation or staged entries, stop and resolve them with Git first. Otherwise follow the **Jujutsu** steps above; Jujutsu exports the task bookmark to Git automatically.
+
+## Mercurial (`hg`)
+
+Prefer movable bookmarks; use named branches only when explicit project policy requires them. Inspect status, active operations, base, and bookmarks:
+
+```sh
+TASK_REF='change/issue-42'
+BASE='default'
+hg status
+hg resolve --list
+hg parents
+hg bookmarks
+```
+
+Continue only when the working copy is clean, no merge or unresolved conflict is active, `$BASE` resolves cleanly, and `$TASK_REF` does not exist. Then update to `$BASE` and create the active task bookmark:
+
+```sh
+hg update --rev "$BASE"
+hg bookmarks -- "$TASK_REF"
+hg bookmarks
+hg status
+```
+
+Require `$TASK_REF` to be the active bookmark (`*`) with a clean working copy before starting edits. Never pass `--clean` or `--force`.

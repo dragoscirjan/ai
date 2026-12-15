@@ -13,7 +13,7 @@ bun <skill-directory>/scripts/cleanup.ts \
   --base change/issue-44
 ```
 
-Use `--vcs jj` for Jujutsu. Canonical refs must not contain `--lane-`.
+Use `--vcs jj`, `--vcs jj+git`, or `--vcs hg` for Jujutsu, colocated Jujutsu+Git, or Mercurial. Canonical refs must not contain `--lane-`.
 
 ## Scope and confirmation
 

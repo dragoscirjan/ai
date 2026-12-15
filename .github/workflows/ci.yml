@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3
+      - name: Install frozen dependencies
+        run: mise run deps:sync
+      - name: Run formatting, lint, docs, Node tests, and docs build
+        run: |
+          mise run format:check
+          mise run lint
+          mise run docs:check
+          mise exec -- node --test scripts/skills/*.test.mjs scripts/quality/*.test.mjs scripts/install-dev-skills.test.mjs scripts/harness-smoke.test.mjs .agents/skills/agentic-work/sync-my-agents-md/scripts/sync-templates.test.mjs
+          mise run docs:build
+
+  workspace-vcs-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: git-only
+            install_jj: false
+            install_hg: false
+            hide_git: false
+            require_vcs: git
+          - name: jj-only
+            install_jj: true
+            install_hg: false
+            hide_git: true
+            require_vcs: jj
+          - name: jj+git
+            install_jj: true
+            install_hg: false
+            hide_git: false
+            require_vcs: git,jj,jj+git
+          - name: hg-only
+            install_jj: false
+            install_hg: true
+            hide_git: true
+            require_vcs: hg
+          - name: all-vcs
+            install_jj: true
+            install_hg: true
+            hide_git: false
+            require_vcs: git,jj,jj+git,hg
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db # v3
+      - name: Install Jujutsu
+        if: matrix.install_jj
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: mise use -g jj@0.43.0
+      - name: Install Mercurial
+        if: matrix.install_hg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends mercurial
+      - name: Run workspace helper tests (${{ matrix.name }})
+        env:
+          REQUIRE_VCS: ${{ matrix.require_vcs }}
+          HIDE_GIT: ${{ matrix.hide_git }}
+          INSTALL_JJ: ${{ matrix.install_jj }}
+          INSTALL_HG: ${{ matrix.install_hg }}
+        run: |
+          BUN_BIN="$(mise which bun)"
+          if [ "$HIDE_GIT" = "true" ]; then
+            SHIM_DIR="$(mktemp -d)"
+            trap 'rm -rf "$SHIM_DIR"' EXIT
+            ln -s "$BUN_BIN" "$SHIM_DIR/bun"
+            for bin in sh env rm ln chmod python3; do
+              if resolved="$(command -v "$bin" 2>/dev/null)"; then
+                ln -s "$resolved" "$SHIM_DIR/$bin"
+              fi
+            done
+            if [ "$INSTALL_JJ" = "true" ]; then
+              JJ_BIN="$(mise which jj)"
+              ln -s "$JJ_BIN" "$SHIM_DIR/jj"
+            fi
+            if [ "$INSTALL_HG" = "true" ]; then
+              HG_BIN="$(command -v hg)"
+              ln -s "$HG_BIN" "$SHIM_DIR/hg"
+            fi
+            PATH="$SHIM_DIR" "$SHIM_DIR/bun" test \
+              ./.agents/skills/utility/isolated-workspace/scripts/create.test.ts \
+              ./.agents/skills/utility/cleanup-workspaces/scripts/cleanup.test.ts
+          else
+            mise exec -- bun test \
+              ./.agents/skills/utility/isolated-workspace/scripts/create.test.ts \
+              ./.agents/skills/utility/cleanup-workspaces/scripts/cleanup.test.ts
+          fi

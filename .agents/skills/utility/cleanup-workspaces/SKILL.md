@@ -1,8 +1,8 @@
 ---
 name: cleanup-workspaces
-description: "Audit integrated Git/Jujutsu workspaces, stale registrations, or authorized temporary lanes; apply only an approved exact cleanup plan."
+description: "Audit integrated Git, Jujutsu, colocated jj+git, or Mercurial workspaces, stale registrations, or authorized temporary lanes; apply only an approved exact cleanup plan."
 requires: ["isolated-workspace"]
-compatibility: Requires Bun and either Git with worktree support or Jujutsu 0.38 or newer with workspace support.
+compatibility: Requires Bun and Git with worktree support, Jujutsu 0.38 or newer with workspace support, or Mercurial with the share extension.
 metadata:
   author: dragoscirjan
   version: "2.0"
@@ -18,11 +18,11 @@ Audit isolated workspaces with the bundled helper. Invoking this skill authorize
 
 ## 1. Prepare the audit
 
-Pass `--vcs git` or `--vcs jj` explicitly (even in colocated repos), and pass `--base <ref>` if configured (otherwise the helper uses Git's default branch or Jujutsu's `trunk()`). Stop if Bun or the chosen VCS is missing.
+Pass `--vcs git`, `--vcs jj`, `--vcs jj+git`, or `--vcs hg` explicitly (even in colocated repos), and pass `--base <ref>` if configured (otherwise the helper uses Git's default branch, Jujutsu's `trunk()`, or Mercurial's `default`). Stop if Bun or the chosen VCS is missing.
 
 - Run ordinary cleanup from the primary or another surviving checkout.
 - Run lane cleanup from its surviving canonical workspace with `--lane <workspace-name> --base <canonical-ref>`.
-- Read the matching reference before running: [Git](references/git.md), [Jujutsu](references/jj.md), or [lane cleanup](references/orchestration-lanes.md).
+- Read the matching reference before running: [Git](references/git.md), [Jujutsu](references/jj.md), [Colocated jj+git](references/jj+git.md), [Mercurial](references/mercurial.md), or [lane cleanup](references/orchestration-lanes.md).
 
 ## 2. Run the audit and inspect the plan
 
@@ -44,8 +44,8 @@ bun <skill-directory>/scripts/cleanup.ts --vcs git --base main --apply --confirm
 
 The helper re-audits before every removal and stops if anything changed.
 
-**Never bypass the helper or retry with destructive commands:** do not run `git worktree remove --force`, `git branch -D`, `git clean -f`, `jj abandon`, `jj bookmark delete`, or `rm -rf`.
+**Never bypass the helper or retry with destructive commands:** do not run `git worktree remove --force`, `git branch -D`, `git clean -f`, `jj abandon`, `jj bookmark delete`, `hg strip`, `hg purge`, `hg update --clean`, or `rm -rf`.
 
 ## 4. Report actual results
 
-Report removed workspaces and stale registrations, deleted Git branches or forgotten Jujutsu bookmarks, retained items, skipped targets with reasons, failures, and limits. Treat a nonzero exit as partial failure, never success. Cleanup grants no merge or release authority.
+Report removed workspaces and stale registrations, deleted Git or Mercurial refs or forgotten Jujutsu bookmarks, retained items, skipped targets with reasons, failures, and limits. Treat a nonzero exit as partial failure, never success. Cleanup grants no merge or release authority.
