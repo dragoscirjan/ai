@@ -109,7 +109,7 @@ function hgRepository(): string {
   mustRun("hg", ["init", "."], repository);
   writeFileSync(
     join(repository, ".hg", "hgrc"),
-    "[ui]\nusername = Workspace Test <workspace@example.invalid>\n",
+    "[ui]\nusername = Workspace Test <workspace@example.invalid>\n[extensions]\nshare =\n",
   );
   writeFileSync(join(repository, "README.md"), "test\n");
   mustRun("hg", ["add", "README.md"], repository);
@@ -579,7 +579,7 @@ describe("isolated-workspace create script", () => {
 
     test("creates a Mercurial temporary lane from an explicit canonical bookmark", () => {
       const repository = hgRepository();
-      const canonicalArgs = ["--vcs", "hg", "--branch", "change/canonical", "--base", "default"];
+      const canonicalArgs = ["--vcs", "hg", "--branch", "change/canonical"];
       const canonicalPlan = output(invoke(repository, canonicalArgs));
       output(invoke(repository, approvedApply(canonicalArgs, canonicalPlan)));
       writeFileSync(join(canonicalPlan.result.workspacePath, "canonical.txt"), "canonical\n");

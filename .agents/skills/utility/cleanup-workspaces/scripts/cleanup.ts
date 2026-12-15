@@ -19,6 +19,7 @@ import {
   gitBase,
   handleError,
   hgBase,
+  hgCommand,
   hgParents,
   hgSharedInfo,
   isContained,
@@ -729,7 +730,7 @@ function auditJj(options: CleanupOptions): CleanupPlan {
 }
 
 function hgIntegrated(repository: string, tip: string, base: BaseRevision): boolean {
-  const result = command(repository, "hg", [
+  const result = hgCommand(repository, [
     "log",
     "-r",
     `id(${JSON.stringify(tip)}) and ancestors(id(${JSON.stringify(base.commit)}))`,
@@ -887,7 +888,7 @@ function auditHg(options: CleanupOptions): CleanupPlan {
       skipped.push({ name, path, reason: "bookmarks-not-shared" });
       continue;
     }
-    const status = command(path, "hg", ["status"], { allowFailure: true });
+    const status = hgCommand(path, ["status"], { allowFailure: true });
     if (status.status !== 0) {
       skipped.push({ name, path, reason: "status-failed" });
       continue;
@@ -933,7 +934,7 @@ function auditHg(options: CleanupOptions): CleanupPlan {
       });
       continue;
     }
-    const ignoredResult = command(path, "hg", ["status", "--ignored", "--no-status"], {
+    const ignoredResult = hgCommand(path, ["status", "--ignored", "--no-status"], {
       allowFailure: true,
     });
     const ignored = ignoredResult.status === 0
@@ -944,7 +945,7 @@ function auditHg(options: CleanupOptions): CleanupPlan {
     const commands: CleanupCommand[] = [
       {
         command: "hg",
-        args: ["bookmarks", "--delete", "--", active.name],
+        args: ["--config", "extensions.share=", "bookmarks", "--delete", "--", active.name],
         cwd: commandDirectory,
       },
       {
@@ -1248,7 +1249,7 @@ function applyHg(plan: CleanupPlan, options: CleanupOptions): ApplyResult {
       failed.push({ name: candidate.name, reason: "eligible-bookmark-missing" });
       continue;
     }
-    const bookmark = command(commandDirectory, "hg", [
+    const bookmark = hgCommand(commandDirectory, [
       "bookmarks",
       "--delete",
       "--",

@@ -36,7 +36,7 @@ bun <skill-directory>/scripts/create.ts \
   --base main
 ```
 
-Pass `--vcs git`, `--vcs jj`, `--vcs jj+git` (verifies colocation and clean Git state before creating a Jujutsu workspace), or `--vcs hg` (creates a bookmark-sharing `hg share` workspace). Omit `--base` to use the VCS default (`origin/HEAD` or current branch for Git, `trunk()` for Jujutsu, `default` for Mercurial). The helper derives `<repository>--workspaces`, resolves the base, enforces safe paths and ownership checks, and prints a plan with `action`, paths, commands, and `planId`.
+Pass `--vcs git`, `--vcs jj`, `--vcs jj+git` (verifies colocation and clean Git state before creating a Jujutsu workspace), or `--vcs hg` (creates a bookmark-sharing `hg share` workspace). Omit `--base` to use the VCS default (`origin/HEAD` or current branch for Git, `trunk()` for Jujutsu, or bookmark `@`, `main`, or `.` for Mercurial). The helper derives `<repository>--workspaces`, resolves the base, enforces safe paths and ownership checks, and prints a plan with `action`, paths, commands, and `planId`.
 
 Review the plan (`create` for a new task; `attach`, `repair-bookmark`, or `reuse` only for verified continuation). Stop if Bun or the chosen VCS is missing, or if the helper rejects the plan; a failed isolated setup never authorizes switching to in-place edits.
 

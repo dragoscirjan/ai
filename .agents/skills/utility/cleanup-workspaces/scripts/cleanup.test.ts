@@ -129,7 +129,7 @@ function hgRepository(): string {
   mustRun("hg", ["init", "."], repository);
   writeFileSync(
     join(repository, ".hg", "hgrc"),
-    "[ui]\nusername = Workspace Test <workspace@example.invalid>\n",
+    "[ui]\nusername = Workspace Test <workspace@example.invalid>\n[extensions]\nshare =\n",
   );
   writeFileSync(join(repository, "README.md"), "test\n");
   mustRun("hg", ["add", "README.md"], repository);
@@ -818,7 +818,7 @@ exit "$status"
       mustRun("hg", ["merge", "--rev", "change/merged"], repository);
       mustRun("hg", ["commit", "-m", "merge feature"], repository);
 
-      const args = ["--vcs", "hg", "--base", "default"];
+      const args = ["--vcs", "hg"];
       const plan = output(invoke(repository, args));
       expect(plan.vcs).toBe("hg");
       expect(plan.eligible).toEqual([
@@ -840,7 +840,7 @@ exit "$status"
       const canonicalRef = "change/canonical";
       const laneRef = `${canonicalRef}--lane-worker-a`;
       const otherLaneRef = `${canonicalRef}--lane-worker-b`;
-      const canonical = create(repository, "hg", canonicalRef, "default");
+      const canonical = create(repository, "hg", canonicalRef);
       const lane = create(repository, "hg", laneRef, canonicalRef);
       const otherLane = create(repository, "hg", otherLaneRef, canonicalRef);
 
@@ -892,7 +892,7 @@ exit "$status"
       const linkPath = join(`${repository}--workspaces`, "link-target");
       symlinkSync(plainDir, linkPath);
 
-      const plan = output(invoke(repository, ["--vcs", "hg", "--base", "default"], active));
+      const plan = output(invoke(repository, ["--vcs", "hg"], active));
       expect(plan.eligible).toEqual([]);
       expect(plan.skipped).toEqual(expect.arrayContaining([
         expect.objectContaining({ name: "dirty", reason: "dirty" }),

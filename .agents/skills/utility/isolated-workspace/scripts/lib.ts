@@ -464,8 +464,16 @@ export function parseHgBookmarks(output: string): HgBookmark[] {
   return bookmarks;
 }
 
+export function hgCommand(
+  cwd: string,
+  args: string[],
+  options: CommandOptions = {},
+): CommandResult {
+  return command(cwd, "hg", ["--config", "extensions.share=", ...args], options);
+}
+
 export function listHgBookmarks(repository: string): HgBookmark[] {
-  const result = command(repository, "hg", [
+  const result = hgCommand(repository, [
     "bookmarks",
     "-T",
     "{bookmark}\\0{node}\\0{if(active, 'true', 'false')}\\0",
@@ -512,7 +520,9 @@ export function hgSharedInfo(workspacePath: string): HgSharedInfo | null {
 }
 
 export function resolveHgRevision(repository: string, expression: string): string {
-  const direct = command(repository, "hg", ["log", "-r", expression, "-T", "{node}\\n"], {
+  const bookmark = listHgBookmarks(repository).find((entry) => entry.name === expression);
+  if (bookmark) return bookmark.node;
+  const direct = hgCommand(repository, ["log", "-r", expression, "-T", "{node}\\n"], {
     allowFailure: true,
   });
   if (direct.status !== 0) {
@@ -520,19 +530,6 @@ export function resolveHgRevision(repository: string, expression: string): strin
   }
   const commits = direct.stdout.trim().split(/\r?\n/).filter(Boolean);
   if (commits.length === 1) return commits[0];
-  if (commits.length > 1) {
-    const branchHeads = command(repository, "hg", [
-      "log",
-      "-r",
-      `branch(${JSON.stringify(expression)}) and head() and not closed()`,
-      "-T",
-      "{node}\\n",
-    ], { allowFailure: true });
-    if (branchHeads.status === 0) {
-      const heads = branchHeads.stdout.trim().split(/\r?\n/).filter(Boolean);
-      if (heads.length === 1) return heads[0];
-    }
-  }
   throw new WorkspaceError(
     `Mercurial revision must resolve to one commit: ${expression}`,
     EXIT.CONFLICT,
@@ -540,12 +537,21 @@ export function resolveHgRevision(repository: string, expression: string): strin
 }
 
 export function hgBase(repository: string, requested?: string): BaseRevision {
-  const expression = requested || "default";
-  return { expression, commit: resolveHgRevision(repository, expression) };
+  if (requested) {
+    return { expression: requested, commit: resolveHgRevision(repository, requested) };
+  }
+  const bookmarks = listHgBookmarks(repository);
+  for (const preferred of ["@", "main"]) {
+    const match = bookmarks.find((entry) => entry.name === preferred);
+    if (match) return { expression: preferred, commit: match.node };
+  }
+  const parents = hgParents(repository);
+  if (parents.length === 1) return { expression: ".", commit: parents[0] };
+  throw new WorkspaceError("Could not detect the Mercurial base; pass --base", EXIT.ENVIRONMENT);
 }
 
 export function hgParents(workspacePath: string): string[] {
-  const result = command(workspacePath, "hg", ["parents", "-T", "{node}\\n"]);
+  const result = hgCommand(workspacePath, ["parents", "-T", "{node}\\n"]);
   return result.stdout.trim().split(/\r?\n/).filter(Boolean);
 }
 
@@ -564,7 +570,7 @@ export function operationStateHg(workspacePath: string): string[] {
     if (existsSync(target)) active.add(label);
   }
   if (hgParents(workspacePath).length > 1) active.add("merge-parents");
-  const resolved = command(workspacePath, "hg", ["resolve", "--list"], { allowFailure: true });
+  const resolved = hgCommand(workspacePath, ["resolve", "--list"], { allowFailure: true });
   if (
     resolved.status === 0 &&
     resolved.stdout.split(/\r?\n/).some((line) => line.startsWith("U "))
@@ -575,7 +581,7 @@ export function operationStateHg(workspacePath: string): string[] {
 }
 
 function hgPrimaryRoot(start: string): RepositoryContext {
-  const current = command(start, "hg", ["root"], {
+  const current = hgCommand(start, ["root"], {
     errorCode: EXIT.ENVIRONMENT,
   }).stdout.trim();
   const currentRoot = realpathSync(current);

@@ -18,7 +18,7 @@ Audit isolated workspaces with the bundled helper. Invoking this skill authorize
 
 ## 1. Prepare the audit
 
-Pass `--vcs git`, `--vcs jj`, `--vcs jj+git`, or `--vcs hg` explicitly (even in colocated repos), and pass `--base <ref>` if configured (otherwise the helper uses Git's default branch, Jujutsu's `trunk()`, or Mercurial's `default`). Stop if Bun or the chosen VCS is missing.
+Pass `--vcs git`, `--vcs jj`, `--vcs jj+git`, or `--vcs hg` explicitly (even in colocated repos), and pass `--base <ref>` if configured (otherwise the helper uses Git's default branch, Jujutsu's `trunk()`, or Mercurial's `@`, `main`, or primary `.`). Stop if Bun or the chosen VCS is missing.
 
 - Run ordinary cleanup from the primary or another surviving checkout.
 - Run lane cleanup from its surviving canonical workspace with `--lane <workspace-name> --base <canonical-ref>`.

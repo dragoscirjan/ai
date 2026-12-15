@@ -21,6 +21,7 @@ import {
   gitBase,
   handleError,
   hgBase,
+  hgCommand,
   hgParents,
   hgSharedInfo,
   jjBase,
@@ -429,7 +430,7 @@ function hgPlan(options: CreateOptions): CreatePlan {
         EXIT.CONFLICT,
       );
     }
-    const status = command(expectedPath, "hg", ["status"]).stdout.trim();
+    const status = hgCommand(expectedPath, ["status"]).stdout.trim();
     return {
       vcs: "hg",
       repository,
@@ -474,7 +475,11 @@ function hgPlan(options: CreateOptions): CreatePlan {
       status: "not-created",
       commands: [
         shareCommand,
-        { command: "hg", args: ["update", "--", options.branch], cwd: layout.workspacePath },
+        {
+          command: "hg",
+          args: ["--config", "extensions.share=", "update", "--", options.branch],
+          cwd: layout.workspacePath,
+        },
       ],
     };
   }
@@ -489,8 +494,16 @@ function hgPlan(options: CreateOptions): CreatePlan {
     status: "not-created",
     commands: [
       shareCommand,
-      { command: "hg", args: ["update", "--rev", base.commit], cwd: layout.workspacePath },
-      { command: "hg", args: ["bookmarks", "--", options.branch], cwd: layout.workspacePath },
+      {
+        command: "hg",
+        args: ["--config", "extensions.share=", "update", "--rev", base.commit],
+        cwd: layout.workspacePath,
+      },
+      {
+        command: "hg",
+        args: ["--config", "extensions.share=", "bookmarks", "--", options.branch],
+        cwd: layout.workspacePath,
+      },
     ],
   };
 }
