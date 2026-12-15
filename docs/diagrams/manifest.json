@@ -6,8 +6,8 @@
   },
   "artifacts": {
     "required-dependencies": {
-      "candidateSha256": "8182219d2450c4d3ede8bf5ff1bf671d8a8312f7ef49d067f98df256deb47db0",
-      "htmlSha256": "7ab7627ff14600e98c1de186cda1df807da1852db73c6c659d8b8b4520bb0150",
+      "candidateSha256": "264c2f3c3d97405232b45e170e0f9597550f3747ec7c7ab8604af8b226795b77",
+      "htmlSha256": "fd7e0c885e3d16b7e684900f2d1cfafa1f19756ebd0ef982f930202dabd63a1d",
       "svgSha256": "946e7311e67e2af54ddf1bde26a700d2d2e133ea85a5d77abd4477036a543436",
       "gates": {
         "validate": "pass",
@@ -18,7 +18,7 @@
       "quality": "showcase",
       "repository": {
         "url": "git@github.com:dragoscirjan/ai.git",
-        "revision": "45ca68fabf4d6aaa0831419d815be4549b3c5b8c",
+        "revision": "d1293af6724cfde931d20694459a19a0ae5bacbd",
         "link_mode": "local-only"
       },
       "visualReview": "not-requested"

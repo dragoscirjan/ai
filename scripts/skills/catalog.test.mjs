@@ -280,21 +280,13 @@ test("background delegation guidance preserves authorization and invocation limi
     ),
     "utf8",
   );
+  const delegationRule =
+    /Use an available background-delegation skill when useful, authorized, and permitted by its invocation rules\./;
+  assert.match(entry, delegationRule);
+  assert.match(template, delegationRule);
   assert.match(
     entry,
-    /When background delegation is authorized, before substantial execution or any child launch/,
-  );
-  assert.match(
-    entry,
-    /Read and follow `\.agents\/skills\/utility\/background-agents\/SKILL\.md`\./,
-  );
-  assert.match(
-    entry,
-    /Respect its explicit-selection and runtime requirements; this route does not authorize delegation\./,
-  );
-  assert.match(
-    template,
-    /Use an available background-delegation skill when useful, authorized, and permitted by its invocation rules\./,
+    /Skill installation does not authorize initialization, tool installation, project trust, delegation, or publication\./,
   );
 });
 test("license defaults stay data-only and contributor rules are emitted outside placeholders", () => {

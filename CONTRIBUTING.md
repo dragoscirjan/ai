@@ -12,9 +12,9 @@ Read this document before planning or performing a repository architecture, desi
 4. For code design, edits, tests, or review, follow `coding-with-rules` and affected-language rules. Use `tdd` for implementation and `debloat` to prevent unnecessary complexity.
 5. Implement a focused change. Assess user-documentation impact under `DOCUMENTATION.md` and engineering-documentation impact under `ARCHITECTURE.md`. Update affected material together or explain concretely why no update is needed.
 6. Self-review implementation changes with `code-review` before delivery. Perform review for the skill and prompt definitions as well.
-7. Add README.md and LICENSE (MIT) files for each written skill. 
-  - If the skill is adopted from a different source, the README.md should only mention the source and the direction the skill was modified into. No license file.
-7. Follow `VALIDATION.md`, report its evidence, and complete the delivery requirements below. One phase does not authorize the next.
+7. Add README.md and LICENSE (MIT) files for each written skill.
+   - If the skill is adopted from a different source, the README.md should only mention the source and the direction the skill was modified into. No license file.
+8. Follow `VALIDATION.md`, report its evidence, and complete the delivery requirements below. One phase does not authorize the next.
 
 ### Instruction dependencies
 

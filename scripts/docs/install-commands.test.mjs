@@ -156,10 +156,12 @@ test("startup and reader guidance hard-stop on missing instructions and require 
   assert.match(policy, /Invoke it only when the user explicitly requests instruction maintenance/);
   assert.match(
     policy,
-    /Before changing repository files for a new task, create a dedicated task branch/,
+    /Use a dedicated task branch based on `origin\/main` unless the owner approves otherwise\./,
   );
-  assert.match(policy, /Choose the current checkout or a separate workspace/);
-  assert.doesNotMatch(policy, /isolated-workspace/);
+  assert.match(
+    policy,
+    /Use `isolated-workspace` to establish the task branch and owner-selected checkout or worktree\./,
+  );
   assert.doesNotMatch(read("CONTRIBUTING.md"), /isolated-workspace/);
   assert.doesNotMatch(policy, /With owner approval, install it/);
   for (const [path, text] of generatedPages())

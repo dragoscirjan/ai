@@ -8,7 +8,7 @@
     "output": ".docs-artifacts/archify/required-dependencies.html",
     "repository": {
       "url": "git@github.com:dragoscirjan/ai.git",
-      "revision": "45ca68fabf4d6aaa0831419d815be4549b3c5b8c",
+      "revision": "d1293af6724cfde931d20694459a19a0ae5bacbd",
       "link_mode": "local-only"
     },
     "legend": {
@@ -235,7 +235,7 @@
         {
           "path": ".agents/skills/utility/background-agents-router/SKILL.md",
           "line": 1,
-          "end_line": 21,
+          "end_line": 15,
           "label": "Authoritative skill instructions"
         }
       ]
