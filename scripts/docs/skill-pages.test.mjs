@@ -75,16 +75,27 @@ test("model-visible background router adds tier selection to the core", () => {
       .filter((line) => line.startsWith("|"))
       .slice(2)
       .map((line) => {
-        const [, tier, assignment, target] = line.split("|").map((cell) => cell.trim());
-        assert.ok(assignment && target);
-        return [tier, target];
+        const cells = line.split("|").map((cell) => cell.trim());
+        assert.equal(cells.length, 5, line);
+        const [, tier, assignment, pool] = cells;
+        assert.ok(assignment, tier);
+        const models = pool.split(",").map((id) => id.trim());
+        for (const id of models) assert.match(id, /^(?:parent|[^\s/]+(?:\/[^\s/]+)+)$/, tier);
+        assert.equal(new Set(models).size, models.length, tier);
+        return [tier, models];
       });
+  for (const invalid of ["", "economy", "a/b,", "a/b, a/b"]) {
+    assert.throws(
+      () => routes(bundled.replace("openai-codex/gpt-6-luna", invalid)),
+      assert.AssertionError,
+    );
+  }
   const defaults = routes(bundled);
   assert.deepEqual(defaults, [
-    ["economy", "economy"],
-    ["standard", "standard"],
-    ["advanced", "advanced"],
-    ["expert", "parent"],
+    ["economy", ["openai-codex/gpt-6-luna"]],
+    ["standard", ["openai-codex/gpt-6.1-sol"]],
+    ["advanced", ["openai-codex/gpt-6.1-sol", "openai-codex/gpt-6-astra"]],
+    ["expert", ["openai-codex/gpt-6-astra"]],
   ]);
   assert.deepEqual(
     routes(project).map(([tier]) => tier),

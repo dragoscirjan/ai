@@ -5,11 +5,11 @@ It requires `background-agents` and a harness that can select and verify worker 
 
 ## Usage
 
-Configure the aliases in the [default map](MODEL_DELEGATION.md) in your harness.
-To use different models, copy the table to `MODEL_DELEGATION.md` at the project
-root and replace the targets with your aliases or model IDs. The project table
-replaces the entire default. Keep all four tiers, from lowest to highest.
-Use `parent` to select the current parent model.
+List one or more comma-separated model IDs per tier. A single entry is fixed; multiple entries have equal chances. Use `parent` for the current parent model.
+
+To use different models, copy the [default map](MODEL_DELEGATION.md) to
+`MODEL_DELEGATION.md` at the project root and replace the model IDs. The project
+table replaces the entire default. Keep all four tiers, from lowest to highest.
 
 Example: “Use background-agents-router for the authorized review. Report the tier and model.”
 
