@@ -31,6 +31,6 @@ Work on a dedicated task branch or bookmark in the current checkout or an approv
 
 ## 4. Validate structure and stop
 
-Run existing syntax, type, or contract checks without weakening tests or asserting unfinished behavior works. Inspect the diff to verify every unimplemented callable fails explicitly and no production wiring reaches it.
+Run existing syntax, type, or contract checks without weakening tests or asserting unfinished behavior works. When adding new contract test files, co-locate them beside the scaffolded source files whenever the language and project allow it. Inspect the diff to verify every unimplemented callable fails explicitly and no production wiring reaches it.
 
 Report changed files, branch, working directory, checks with pre-existing versus placeholder failures separated, and remaining decisions. Stop at the skeleton; implementing behavior requires a separate instruction.

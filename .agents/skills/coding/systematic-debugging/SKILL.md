@@ -51,7 +51,7 @@ Change one variable at a time, preferring a focused test or observation over a s
 
 ## Phase 4: prove the fix
 
-1. Write the smallest failing regression test and confirm it goes **red** for the right reason first. If a deterministic test is infeasible, document why and use the strongest safe check without calling manual observation automated coverage.
+1. Write the smallest failing regression test, co-located beside the affected source file whenever the language and project allow it, and confirm it goes **red** for the right reason first. If a deterministic test is infeasible, document why and use the strongest safe check without calling manual observation automated coverage.
 2. Apply the smallest fix at the responsible boundary, keeping unrelated refactoring out. Add downstream guards only for a distinct trust boundary or bypass path.
 3. Re-run the regression case and broader relevant checks. For flaky bugs, report trial counts and conditions; one green run does not prove flakiness is gone.
 4. Remove temporary instrumentation, re-run affected checks, and inspect the full diff. Never weaken tests, swallow errors, or add arbitrary sleeps.
