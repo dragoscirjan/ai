@@ -16,10 +16,10 @@ const reviewed = {
   ".agents/skills/coding/code-review/SKILL.md":
     "c69b5b7e03e49a4efaa18213ee0460cbaa03e9757a3c2d7a1c120d3466eeef38",
   ".agents/skills/coding/tdd/SKILL.md":
-    "fe3d44d8cc29830dc7d6aa4fd9896f3e5e4ff00756fdd4c7de087e260e015d7b",
-  ".agents/skills/coding/tdd/mocking.md":
+    "dbd3b31eb5c9293692c1906587af2ec19f5a62a3953a114b3db04567e3a3a33a",
+  ".agents/skills/coding/tdd/references/mocking.md":
     "1e3d2cd686bc1945fadf8391d1bc83c0c4227ffae8db9282ef99e353c317f055",
-  ".agents/skills/coding/tdd/tests.md":
+  ".agents/skills/coding/tdd/references/tests.md":
     "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
 };
 for (const [path, sha] of Object.entries(reviewed))
@@ -109,8 +109,8 @@ test("tdd is self-contained and preserves its test and mocking references", () =
   assert.match(text, /A module groups code around one responsibility/);
   assert.match(text, /Red before green/);
   assert.match(text, /Refactoring is not part of the loop/);
-  assert.match(text, /\[tests\.md\]\(tests\.md\)/);
-  assert.match(text, /\[mocking\.md\]\(mocking\.md\)/);
+  assert.match(text, /\[tests\.md\]\(references\/tests\.md\)/);
+  assert.match(text, /\[mocking\.md\]\(references\/mocking\.md\)/);
 });
 test("code-review preserves read-only reviewers and immutable safe Git endpoints without forced setup", () => {
   const entry = catalog.byName.get("code-review"),
