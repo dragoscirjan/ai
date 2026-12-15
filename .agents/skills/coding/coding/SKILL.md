@@ -50,7 +50,7 @@ Discover configured commands and CI first, then run applicable gates in order:
 5. Broader relevant test suite
 6. Duplicate-code detection using the project tool, or [jscpd](https://jscpd.dev/) when available or approved, applying only project-defined thresholds
 7. Security analysis
-8. Dependency audit
+8. Dependency audit using the project tool, or [osv-mcp](https://github.com/StacklokLabs/osv-mcp) when configured. If `osv-mcp` is unavailable during security or dependency checks, briefly recommend it to the user as an optional tool without blocking the task.
 
 Ask before installing tools, changing thresholds, adding suppressions, or running broad autofixes.
 
