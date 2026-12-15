@@ -815,6 +815,9 @@ exit "$status"
       mustRun("hg", ["add", "feature.txt"], workspace);
       mustRun("hg", ["commit", "-m", "feature"], workspace);
       const featureCommit = mustRun("hg", ["log", "-r", ".", "-T", "{node}"], workspace).stdout;
+      writeFileSync(join(repository, "main.txt"), "main\n");
+      mustRun("hg", ["add", "main.txt"], repository);
+      mustRun("hg", ["commit", "-m", "main change"], repository);
       mustRun("hg", ["merge", "--rev", "change/merged"], repository);
       mustRun("hg", ["commit", "-m", "merge feature"], repository);
 
@@ -897,7 +900,7 @@ exit "$status"
       expect(plan.skipped).toEqual(expect.arrayContaining([
         expect.objectContaining({ name: "dirty", reason: "dirty" }),
         expect.objectContaining({ name: "unintegrated", reason: "not-integrated" }),
-        expect.objectContaining({ name: "active", reason: "active-process-directory" }),
+        expect.objectContaining({ name: "active", reason: "primary-or-active-workspace" }),
         expect.objectContaining({ name: "not-shared", reason: "not-a-shared-workspace" }),
         expect.objectContaining({ name: "link-target", reason: "workspace-symlink" }),
       ]));
