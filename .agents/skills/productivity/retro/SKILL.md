@@ -6,28 +6,30 @@ description: Review a bounded work period for evidence-backed process improvemen
 
 # Retro
 
-Find evidence-backed changes that would prevent observed process or agent-environment problems. Recommend changes; let the user choose which to adopt.
+Find evidence-backed changes that prevent observed process or tooling problems. Recommend improvements and let the user choose which to adopt.
 
-## 1. Bound and inspect the evidence
+## 1. Bound the period and inspect evidence
 
-Resolve destination and format from the target project's `AGENTS.md` and `CONTRIBUTING.md`. Ask before drafting if either is unclear; let the user choose chat, a file, or a tracker.
+Review the current session unless the user names another period. Present findings in chat by default; if the request or project policy calls for a file or tracker record, confirm the destination and format before writing.
 
-Use the current session unless the user names another period. Read the available transcript or session record, relevant diffs, review comments, and check results. Cite evidence and state what unavailable records prevent you from verifying. Stay within the requested project and period, without searching unrelated private conversations.
+Read the available session record, diffs, review comments, and check results within the requested project and period. Cite concrete evidence and state what unavailable records prevent you from verifying.
 
-## 2. Identify specific problems
+## 2. Diagnose concrete failure points
 
-- Inspect lint, type-check, and test commands, CI, and hooks. Distinguish missing checks from checks that never run or silently fail. Missing automated enforcement is a finding even when this session caught no violation.
-- Inspect difficulty finding code, decisions, logs, or other context. Look for missing or stale references before proposing another document.
-- Identify duplicate, conflicting, or ineffective instructions. Keep implementation guidance in force rather than moving standards exclusively to reviewers.
-- Check repeated searches, costly tool output, poor task boundaries, unnecessary clarification, and handoffs that lost decisions or verification state.
-- Separate lasting lessons from one-off friction. Use explicit user corrections and repeated failures as evidence rather than personal workflow preferences.
+Look across five areas:
 
-Continue when each candidate has an observation that the available record supports.
+- **Automated checks.** Inspect lint, type-check, test commands, CI, and hooks. Separate missing checks from checks that exist but never ran or failed silently. Treat missing automated enforcement as a finding even when this session stayed clean.
+- **Discoverability.** Look for wasted effort finding code, decisions, logs, or context. Fix missing or stale pointers before proposing another document.
+- **Instruction clarity.** Spot duplicate, conflicting, or ignored instructions. Keep implementation standards where work happens instead of pushing them onto reviewers alone.
+- **Workflow friction.** Check for repeated searches, noisy tool output, unclear task boundaries, unnecessary back-and-forth, and handoffs that lost decisions or verification state.
+- **Signal versus noise.** Separate lasting process gaps from one-off friction. Base findings on observed failures and user corrections rather than personal preferences.
 
-## 3. Propose and stop
+Keep only candidates backed by an observation in the available record.
 
-For each candidate, cite the observation, explain the likely cause, name the smallest change and its destination, and state how to verify it. Separate facts from hypotheses and order candidates by impact.
+## 3. Recommend and stop
 
-Recommend deterministic checks for mechanical rules and reuse existing standards or skills for judgment calls. Keep guidance in its suitable existing location instead of adding duplicate prose.
+For each candidate, cite the observed evidence, explain the likely cause, name the smallest concrete change and its destination, and state how to verify it. Keep facts separate from hypotheses and order candidates by impact.
 
-Stop at recommendations. Instruction-graph changes require the project's human-approved maintenance process; other changes follow normal contribution rules. Edits, tool installation, and backlog publication require authorization. Report when the evidence supports no change.
+Prefer deterministic checks (linters, tests, hooks) for mechanical rules, and update existing docs or skills instead of adding duplicate prose.
+
+Stop at the recommendations. If the evidence supports no change, say so directly. Do not edit files, change instructions, install tools, or publish backlog items without separate authorization.

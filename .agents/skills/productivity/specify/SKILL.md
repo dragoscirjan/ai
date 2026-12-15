@@ -7,30 +7,28 @@ requires: ["grilling"]
 
 # Specify
 
-Record agreed behavior so implementation and review share the same requirements. Writing the specification is not permission to make new decisions.
+Record agreed behavior in a compact specification that implementation and review can verify against. Writing the specification captures settled decisions; it does not invent new ones.
 
-## 1. Resolve the requirements
+## 1. Lock down the requirements
 
-Read source requirements, relevant issue comments, and confirmed answers. Inspect available code, contracts, and tests. Use the project's vocabulary and recorded architectural decisions. Use existing context when it is available.
+Read prior requirements, issue comments, confirmed answers, and relevant code, contracts, and tests. Match the project's domain vocabulary and existing architectural decisions.
 
-Use the required interview for unresolved behavior, constraints, contract values, or test expectations. Reuse confirmed answers and inspect available facts yourself. Obtain agreement for any change to the agreed scope. Return to clarification whenever another material decision appears.
+Use the required interview to resolve ambiguous behavior, constraints, contract values, or failure cases. Look up verifiable facts directly instead of asking. Return to clarification whenever a new product decision appears, and get explicit agreement before changing settled scope.
 
-Continue only when the requirements and test boundaries are settled. Report blockers instead of speculative requirements.
+Continue once every requirement and test boundary is settled. Report unresolved decisions as blockers instead of guessing.
 
 ## 2. Define observable correctness
 
-Cover intended behavior, scope, exclusions, constraints, success, relevant failures, and boundary cases. Give acceptance criteria stable identifiers and observable results.
+Cover intended behavior, scope, exclusions, constraints, success paths, failure modes, and boundary cases. Give each acceptance criterion a stable ID and an observable result that a fresh reader can check without guessing.
 
-Capture agreed module, interface, API, or schema decisions where they matter. Preserve exact agreed values. Use stable contracts rather than guessed file paths or unnecessary code snippets.
+Capture exact agreed APIs, schemas, interfaces, and values. Specify stable contracts rather than guessed file paths or speculative code snippets.
 
-Identify where tests can observe every required behavior. Prefer existing interfaces and examples; settle new test boundaries with the user. Continue when a fresh reader can determine correctness without guessing.
+Name the test boundary where each required behavior can be observed. Prefer existing interfaces; confirm any new test boundary with the user.
 
-## 3. Choose the specification record
+## 3. Deliver and stop
 
-Resolve destination and format from the request and applicable `AGENTS.md` and `CONTRIBUTING.md`. Ask if either is unclear. Confirm whether to create or update an issue, document, or section. Continue when the exact destination and operation are authorized.
+Present the draft in chat by default. If the request or project policy calls for an issue or file, confirm the exact destination and whether to create or update it before writing.
 
-## 4. Save, verify, and stop
+Include source references, settled requirements, test boundaries, status (`draft` or `agreed`), and the next step. After saving to a file or tracker, verify the written content and report its path or URL. If saving is blocked, return the draft marked "not saved" and state what is needed.
 
-Save source references, settled requirements and test boundaries, draft or agreed status with evidence, and the next authorized action. Verify the saved content and report its actual path or URL, format, and status. Say when verification is unavailable.
-
-If saving is blocked, provide the prepared content marked "not saved" and explain what is needed. Stop at the specification handoff. Creating tasks, implementing behavior, or publishing beyond the agreed destination requires separate authorization under project gates. Specification agreement does not authorize execution.
+Stop at the specification. A settled specification does not authorize breaking into tasks or starting implementation.

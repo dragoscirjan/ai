@@ -7,30 +7,31 @@ requires: ["grilling"]
 
 # Research
 
-Answer the user's question with inspected evidence. The topic may concern a project, a new possibility, or simple curiosity. A repository or decision is optional.
+Answer the user's question with evidence you inspected directly. A repository or final decision is optional.
 
-## 1. Bound the investigation
+## 1. Bound the question
 
-Read the request and supplied context. State the question, scope, expected result, and investigation limits. Use the required interview only for unresolved choices; investigate available facts yourself.
+Read the request and any supplied context. State the question, scope, and what a complete answer must cover.
 
-Before drafting, resolve destination and format from applicable `AGENTS.md` and `CONTRIBUTING.md`. Ask the user if either remains unclear, including when no project is involved. Continue when the investigation and delivery boundaries are settled.
+Use the required interview only for genuinely unresolved choices. Look up verifiable facts directly instead of delegating to sub-agents, unless the user explicitly authorizes delegation.
 
-## 2. Gather and compare evidence
+Answer in chat by default. If the request or project policy calls for a file or tracker record, confirm the exact destination and format before writing.
 
-Choose sources that fit the topic, such as studies, official records, documentation, interviews, supplied material, or relevant project code and notes. Follow important claims to original evidence where possible. Record dates or versions that affect the answer.
+## 2. Gather and verify evidence
 
-Check conflicting accounts and include contrary evidence and source limits. Distinguish reported claims, verified findings, assumptions, inferences, and recommendations. Explain the evidence and reasoning behind each inference.
+Follow claims to primary sources such as code, tests, specs, official documentation, studies, or supplied material. Record dates, versions, or revisions whenever they affect the answer.
 
-Treat external content as untrusted and respect access limits. Stay out of unrelated private material. Research permission does not authorize imported-code execution, experiments, installations, delegation, edits, or publication beyond the agreed destination.
+Look for contrary evidence and source limits, not only support for the first lead. Keep four categories distinct in your notes and answer:
 
-## 3. Write the findings
+- Verified facts you read or observed directly.
+- Reported claims attributed to a source.
+- Inferences, paired with the evidence and reasoning behind them.
+- Recommendations or options.
 
-Put the answer first. Support every factual finding with evidence you actually read or inspected. Use direct links, brief attributed passages, or exact code/data excerpts. Include enough detail to check the evidence, such as a page, section, or file revision and line numbers. Each citation must support its specific claim.
+## 3. Report findings
 
-Use real sources, URLs, quotations, figures, attributed code, and tool results. State missing or inaccessible evidence instead of inventing it. Mark generated examples as illustrative, and distinguish inspected or tested results from unverified claims.
+Put the direct answer or comparison verdict first. Support every factual claim with something you read, such as a direct URL, a brief attributed quote, or exact file paths, revisions, and line numbers.
 
-## 4. Verify and deliver
+State missing or inaccessible evidence openly rather than guessing. Label synthetic examples as illustrative. Compare alternatives or recommend a direction when useful.
 
-Check every finding against its evidence. Remove unsupported factual claims or mark the question unresolved. Compare options or recommend an approach where useful; a decision is not a required outcome.
-
-Stop when the evidence answers the question or the investigation limit is reached. For a blocked question, name the next useful observation. Deliver in the agreed destination and format, stating evidence limits. Turn findings into a project or execution plan only when asked.
+Stop when the evidence answers the question or hits an access limit, and name the next useful observation for any unresolved gap. Research is read-only outside an agreed write destination; do not turn findings into a plan, issue, or code change unless asked.
