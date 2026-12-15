@@ -124,7 +124,7 @@ export async function formatSources({ root = ROOT, fix = false } = {}) {
     }
     for (const file of changes) await writeFile(file.filename, file.formatted);
   }
-  return { files: files.length, changes };
+  return { files: files.length, changes, paths: files.map((file) => file.path) };
 }
 
 export async function lintSources(root = ROOT) {
@@ -159,14 +159,22 @@ async function main(args) {
     process.exitCode = result.errors ? 1 : 0;
   } else {
     const fix = args[0] === "--fix";
-    const result = await formatSources({ fix });
-    if (!fix) {
-      for (const file of result.changes) console.error(`Formatting differs: ${file.path}`);
+    const { files, changes, paths } = await formatSources({ fix });
+    const changed = new Set(changes.map((file) => file.path));
+    const status = fix ? "formatted" : "needs formatting";
+    for (const path of paths) {
+      const display = path.replace(
+        /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu,
+        (char) => `\\u{${char.codePointAt(0).toString(16)}}`,
+      );
+      console.log(`${display} (${changed.has(path) ? status : "unchanged"})`);
     }
+    const count = changes.length;
+    const action = fix || count === 1 ? status : "need formatting";
     console.log(
-      `Markdown ${fix ? "format" : "check"}: ${result.changes.length}/${result.files} files`,
+      `Markdown ${fix ? "format" : "check"}: ${files} checked, ${files - count} unchanged, ${count} ${action}.`,
     );
-    process.exitCode = !fix && result.changes.length ? 1 : 0;
+    process.exitCode = !fix && count ? 1 : 0;
   }
 }
 

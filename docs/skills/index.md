@@ -4,7 +4,7 @@ title: "Find a skill"
 
 # Find a skill
 
-The catalog contains **29 skills**: 24 local entries and 5 remote-source entries. Search by an exact skill name or start with your task.
+The catalog contains **30 skills**: 25 local entries and 5 remote-source entries. Search by an exact skill name or start with your task.
 
 ![The collection's six groups include local and external skills; grouping is not a runtime dependency.](/diagrams/skill-groups.svg)
 
@@ -62,6 +62,7 @@ Run background agents, initialize projects, isolate changes, and clean approved 
 - [`isolated-workspace`](/skills/isolated-workspace) — Create a dedicated task branch or bookmark before repository edits. Choose the current checkout or an isolated Git worktree or Jujutsu workspace; ask the user when the location is unclear.
 - [`cleanup-workspaces`](/skills/cleanup-workspaces) — Audit integrated Git/Jujutsu workspaces, stale registrations, or authorized temporary lanes; apply only an approved exact cleanup plan.
 - [`background-agents`](/skills/background-agents) — Compact background delegation with parent-owned decisions, worker handoffs, and recoverable task state.
+- [`background-agents-router`](/skills/background-agents-router) — Route authorized background work to models by task tier.
 
 ## [Unpolished](/groups/unpolished)
 

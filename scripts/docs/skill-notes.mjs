@@ -197,8 +197,17 @@ export const notes = {
       "Use excalidraw to explain these components. Deliver the image first, retain the editable scene, and propose any missing local renderer or browser setup before installing it.",
     stop: "The local rendering toolchain is a separate setup requirement. Do not deliver only diagram source when the requested artifact is an image, or silently substitute a remote renderer.",
   },
+  "background-agents-router": {
+    when: "You want the parent to choose each worker’s model from a tier map.",
+    result: "The task record identifies the map, tier, reason and resolved worker model.",
+    prompt:
+      "Use background-agents-router for the authorized review. Report the tier and model for each assignment.",
+    stop: "If the map is invalid or the harness cannot verify a target, the affected assignment waits for a parent decision.",
+    details:
+      "## Choose worker models\n\nList one or more comma-separated model IDs per tier. A single entry is fixed; multiple entries have equal chances. Use `parent` for the current parent model. To override the defaults, place `MODEL_DELEGATION.md` at the project root. Only an absent project file selects the bundled map.",
+  },
   "background-agents": {
-    when: "You explicitly select the compact delegation workflow for authorized work.",
+    when: "Authorized work can run in the background without blocking the parent.",
     result:
       "A self-contained instruction set with bounded workers, parent-owned decisions, recoverable state, and concise evidence-backed handoffs.",
     prompt:

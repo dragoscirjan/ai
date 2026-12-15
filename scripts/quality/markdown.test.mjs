@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { execFileSync, spawnSync } from "node:child_process";
+import { copyFile, mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -117,6 +117,56 @@ test("Markdown checks are read-only and fixes are idempotent on tracked source f
     "Unformatted generated content.",
   );
 });
+
+async function markdownCli(t, sources) {
+  const root = await repository(t, sources);
+  const script = join(root, "scripts/quality/markdown.mjs");
+  await mkdir(dirname(script), { recursive: true });
+  await copyFile(new URL("./markdown.mjs", import.meta.url), script);
+  await symlink(
+    join(import.meta.dirname, "../../node_modules"),
+    join(root, "node_modules"),
+    "junction",
+  );
+
+  return (mode, status) => {
+    const cli = spawnSync(process.execPath, [script, mode], { cwd: root, encoding: "utf8" });
+    assert.equal(cli.status, status, cli.stderr);
+    return cli.stdout.trimEnd().split(/\r?\n/);
+  };
+}
+
+test("Markdown CLI reports each tracked source and explicit check and fix totals", async (t) => {
+  const skill = ".agents/skills/utility/example/SKILL.md";
+  const cli = await markdownCli(t, {
+    [skill]: "# Example\n",
+    "README.md": "# Heading",
+    "docs/generated.md": "Not a source",
+  });
+  function run(mode, status, result, summary) {
+    assert.deepEqual(cli(mode, status), [`${skill} (unchanged)`, `README.md (${result})`, summary]);
+  }
+  run(
+    "--check",
+    1,
+    "needs formatting",
+    "Markdown check: 2 checked, 1 unchanged, 1 needs formatting.",
+  );
+  run("--fix", 0, "formatted", "Markdown format: 2 checked, 1 unchanged, 1 formatted.");
+  run("--check", 0, "unchanged", "Markdown check: 2 checked, 2 unchanged, 0 need formatting.");
+});
+
+test(
+  "Markdown CLI keeps control characters in paths on one line",
+  { skip: process.platform === "win32" },
+  async (t) => {
+    const cli = await markdownCli(t, { "notes\n\x1b[31m.md": "# Notes\n" });
+    assert.deepEqual(cli("--check", 0), [
+      "notes\\u{a}\\u{1b}[31m.md (unchanged)",
+      "Markdown check: 1 checked, 1 unchanged, 0 need formatting.",
+    ]);
+  },
+);
 
 test("Markdown formatting preserves a UTF-8 BOM and remains idempotent", async () => {
   const source = "\uFEFF# Heading\n\n|a|long|\n|-|-|\n|b|c|\n";

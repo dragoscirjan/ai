@@ -10,7 +10,7 @@ Compact background delegation with parent-owned decisions, worker handoffs, and 
 
 ## When to choose it
 
-You explicitly select the compact delegation workflow for authorized work.
+Authorized work can run in the background without blocking the parent.
 
 **Expected result:** A self-contained instruction set with bounded workers, parent-owned decisions, recoverable state, and concise evidence-backed handoffs.
 

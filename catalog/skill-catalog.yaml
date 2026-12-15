@@ -36,7 +36,14 @@ groups:
   utility:
     title: Utility
     summary: "Run background agents, initialize projects, isolate changes, and clean approved workspaces."
-    skills: [init-project, isolated-workspace, cleanup-workspaces, background-agents]
+    skills:
+      [
+        init-project,
+        isolated-workspace,
+        cleanup-workspaces,
+        background-agents,
+        background-agents-router,
+      ]
   unpolished:
     title: Unpolished
     summary: "Audit instruction changes."
@@ -778,6 +785,35 @@ skills:
         ]
     legal:
       - path: .agents/skills/utility/background-agents/LICENSE
+        target: LICENSE
+        spdx: MIT
+  background-agents-router:
+    kind: authored
+    description: "Route authorized background work to models by task tier."
+    source:
+      type: local
+      path: .agents/skills/utility/background-agents-router
+    category: orchestration
+    selection: optional
+    safety: bounded-child-agents-and-parent-owned-writes
+    harnesses: [pi, opencode, claude-code]
+    prerequisites: [background-agents]
+    runtime:
+      - The harness must resolve, select and verify the worker model.
+    signals: {}
+    install:
+      argv:
+        [
+          npx,
+          -y,
+          skills@1.7.4,
+          add,
+          https://github.com/dragoscirjan/ai/tree/main/.agents/skills/utility/background-agents-router,
+          --skill,
+          background-agents-router,
+        ]
+    legal:
+      - path: .agents/skills/utility/background-agents-router/LICENSE
         target: LICENSE
         spdx: MIT
   sync-my-agents-md:

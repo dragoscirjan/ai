@@ -7,11 +7,17 @@ This repository is the source collection of reusable AI-agent skills, prompts, c
 All skills are written and categorized under `.agents/skills` folder:
 
 - [x] agentic-work - used for agentinc work
+
 - [x] coding - used for coding, testing, vcs
+
 - [x] documentation - used for documentation, language and design
+
 - [x] productivity - used for research, task planning, retrospective
+
 - [ ] retired - used for retired versions of the other categories
+
 - [x] unpolished - tasks that are not yet finalized
+
 - [x] utility - used for sub-agents, worktrees, any other utility skills
 
 - [x] node skill for sync-ing skills - used to sync our the skills defined above
@@ -20,7 +26,7 @@ Packages under `.agents/skills/retired/` are historical, not active instruction 
 
 ## Instruction routing
 
-Resolve maintained skill names to their source paths in `catalog/skill-catalog.yaml`. Source packages are usually grouped under `.agents/skills/<category>/<name>/`, not the flat layout used by synchronized installations.  Load a selected skill and its `requires` closure, not every skill.
+Resolve maintained skill names to their source paths in `catalog/skill-catalog.yaml`. Source packages are usually grouped under `.agents/skills/<category>/<name>/`, not the flat layout used by synchronized installations. Load a selected skill and its `requires` closure, not every skill.
 
 - **Delegation** Use an available background-delegation skill when useful, authorized, and permitted by its invocation rules. If required instructions or prerequisites are unavailable, stop the affected phase and report the gap. Obtain approval for a resolution rather than inventing a substitute.
 - **Communication:** Use `unslop` for user-facing responses.

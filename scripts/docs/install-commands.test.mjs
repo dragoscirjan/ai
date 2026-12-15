@@ -26,7 +26,7 @@ test("external grill-me installs its exact upstream pin and not a local adaptati
 test("every local install URL names the actual grouped source directory and declared skill", () => {
   const c = catalog();
   const local = c.skills.filter((entry) => entry.source.type === "local");
-  assert.equal(local.length, 24);
+  assert.equal(local.length, 25);
   for (const entry of local) {
     const expected = `${c.repository}/tree/${c.ref}/${entry.source.path}`;
     assert.equal(entry.install.argv[4], expected, entry.name);
@@ -94,7 +94,7 @@ test("all maintained overviews have usage and independent pinned install example
   const coding = read(".agents/skills/coding/coding-with-rules/README.md");
   assert.match(coding, /Requires `coding`/);
   const own = catalog().skills.filter((entry) => entry.source.type === "local");
-  assert.equal(own.length, 24);
+  assert.equal(own.length, 25);
   for (const entry of own) {
     const path = `${entry.source.path}/README.md`,
       text = read(path);
@@ -156,10 +156,12 @@ test("startup and reader guidance hard-stop on missing instructions and require 
   assert.match(policy, /Invoke it only when the user explicitly requests instruction maintenance/);
   assert.match(
     policy,
-    /Before changing repository files for a new task, create a dedicated task branch/,
+    /Use a dedicated task branch based on `origin\/main` unless the owner approves otherwise\./,
   );
-  assert.match(policy, /Choose the current checkout or a separate workspace/);
-  assert.doesNotMatch(policy, /isolated-workspace/);
+  assert.match(
+    policy,
+    /Use `isolated-workspace` to establish the task branch and owner-selected checkout or worktree\./,
+  );
   assert.doesNotMatch(read("CONTRIBUTING.md"), /isolated-workspace/);
   assert.doesNotMatch(policy, /With owner approval, install it/);
   for (const [path, text] of generatedPages())

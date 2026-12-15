@@ -38,7 +38,13 @@ const expected = {
     "archify",
   ],
   "agentic-work": ["writing-for-agents", "sync-my-agents-md"],
-  utility: ["init-project", "isolated-workspace", "cleanup-workspaces", "background-agents"],
+  utility: [
+    "init-project",
+    "isolated-workspace",
+    "cleanup-workspaces",
+    "background-agents",
+    "background-agents-router",
+  ],
   unpolished: ["instruction-maintenance"],
 };
 
@@ -55,7 +61,46 @@ test("documentation uses the owner's six groups, external memberships and utilit
   assert.deepEqual(new Set(documented), new Set(catalog().skills.map((entry) => entry.name)));
 });
 
-test("background package is complete, explicit-only and below the instruction word budget", () => {
+test("model-visible background router adds tier selection to the core", () => {
+  const entry = catalog().byName.get("background-agents-router");
+  assert.deepEqual(entry.prerequisites, ["background-agents"]);
+  const instructions = localInstructions(entry.name);
+  assert.match(instructions, /^requires: \["background-agents"\]$/m);
+  assert.match(instructions, /^disable-model-invocation: false$/m);
+  assert.doesNotMatch(instructions, /`(?:economy|standard|advanced|expert)`/);
+  const bundled = readFileSync(join(root, entry.source.path, "MODEL_DELEGATION.md"), "utf8");
+  const project = readFileSync(join(root, "MODEL_DELEGATION.md"), "utf8");
+  const routes = (map) =>
+    map
+      .split("\n")
+      .filter((line) => line.startsWith("|"))
+      .slice(2)
+      .map((line) => {
+        const cells = line.split("|").map((cell) => cell.trim());
+        assert.equal(cells.length, 5, line);
+        const [, tier, assignment, pool] = cells;
+        assert.ok(tier && assignment, line);
+        const models = pool.split(",").map((id) => id.trim());
+        for (const id of models) assert.match(id, /^(?:parent|[^\s/]+(?:\/[^\s/]+)+)$/, tier);
+        assert.equal(new Set(models).size, models.length, tier);
+        return [tier, models];
+      });
+  assert.ok(routes(bundled).length > 0);
+  assert.ok(routes(project).length > 0);
+  const custom = `| Tier | Assignment | Models |
+| --- | --- | --- |
+| quick | Extract | a/b, a/c |
+| deep | Review | parent |`;
+  assert.deepEqual(routes(custom), [
+    ["quick", ["a/b", "a/c"]],
+    ["deep", ["parent"]],
+  ]);
+  for (const invalid of ["", "alias", "a/b,", "a/b, a/b"]) {
+    assert.throws(() => routes(custom.replace("a/b, a/c", invalid)), assert.AssertionError);
+  }
+});
+
+test("background package is complete, model-visible and below the instruction word budget", () => {
   const c = catalog();
   const entry = c.byName.get("background-agents");
   assert.ok(entry);
@@ -67,7 +112,7 @@ test("background package is complete, explicit-only and below the instruction wo
   assert.deepEqual(readdirSync(directory).sort(), ["LICENSE", "README.md", "SKILL.md"]);
   const text = localInstructions(entry.name);
   assert.match(text, /^name: background-agents$/m);
-  assert.match(text, /^disable-model-invocation: true$/m);
+  assert.match(text, /^disable-model-invocation: false$/m);
   assert.doesNotMatch(
     text,
     /^requires:|references\/|pi-subagents|contact_supervisor|subagent_supervisor|Claude Code|OpenCode/m,
@@ -117,7 +162,7 @@ test("background safeguards and profiles use only the canonical active package",
   const routing = readFileSync(join(root, "AGENTS.md"), "utf8");
   assert.match(
     routing,
-    /Read and follow `\.agents\/skills\/utility\/background-agents\/SKILL\.md`\./,
+    /Use an available background-delegation skill when useful, authorized, and permitted by its invocation rules\./,
   );
   assert.doesNotMatch(routing, /background-agents-2/);
 });

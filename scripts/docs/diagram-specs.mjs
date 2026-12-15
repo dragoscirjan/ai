@@ -78,6 +78,8 @@ export function dependencySpec(repository) {
     specify: [40, 615],
     grilling: [400, 485],
     "grill-me": [760, 485],
+    "background-agents-router": [40, 760],
+    "background-agents": [400, 760],
   };
   const edges = catalog().skills.flatMap((entry) =>
     entry.prerequisites.map((to) => ({ from: entry.name, to })),

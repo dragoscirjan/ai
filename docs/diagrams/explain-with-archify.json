@@ -8,7 +8,7 @@
     "output": ".docs-artifacts/archify/explain-with-archify.html",
     "repository": {
       "url": "git@github.com:dragoscirjan/ai.git",
-      "revision": "c9c64f79a31cd850dafa87b0ebc59097fd6fb073",
+      "revision": "45ca68fabf4d6aaa0831419d815be4549b3c5b8c",
       "link_mode": "local-only"
     },
     "legend": {
@@ -58,8 +58,8 @@
       "sources": [
         {
           "path": "catalog/skill-catalog.yaml",
-          "line": 45,
-          "end_line": 122,
+          "line": 52,
+          "end_line": 129,
           "label": "Pinned source and runtime record"
         }
       ]
@@ -75,8 +75,8 @@
       "sources": [
         {
           "path": "catalog/skill-catalog.yaml",
-          "line": 45,
-          "end_line": 122,
+          "line": 52,
+          "end_line": 129,
           "label": "Pinned source and runtime record"
         }
       ]
@@ -92,8 +92,8 @@
       "sources": [
         {
           "path": "catalog/skill-catalog.yaml",
-          "line": 45,
-          "end_line": 122,
+          "line": 52,
+          "end_line": 129,
           "label": "Pinned source and runtime record"
         }
       ]
@@ -109,8 +109,8 @@
       "sources": [
         {
           "path": "catalog/skill-catalog.yaml",
-          "line": 45,
-          "end_line": 122,
+          "line": 52,
+          "end_line": 129,
           "label": "Pinned source and runtime record"
         }
       ]
@@ -143,8 +143,8 @@
       "sources": [
         {
           "path": "catalog/skill-catalog.yaml",
-          "line": 45,
-          "end_line": 122,
+          "line": 52,
+          "end_line": 129,
           "label": "Pinned source and runtime record"
         }
       ]

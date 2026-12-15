@@ -140,12 +140,12 @@ test("every catalog entry and recipe has one generated page and a meaningful sto
     assert.ok(recipe.steps.length > 1);
   }
 });
-test("all checked-in learning pages, six requirements, diagram sources, hashes and local links agree", () => {
+test("all checked-in learning pages, seven requirements, diagram sources, hashes and local links agree", () => {
   const result = checkDocs();
-  assert.equal(result.skills, 29);
-  assert.equal(result.instructionEdges, 6);
+  assert.equal(result.skills, 30);
+  assert.equal(result.instructionEdges, 7);
   assert.equal(result.diagrams, 32);
-  assert.equal(result.pages, 79);
+  assert.equal(result.pages, 80);
 });
 test("raw legal-download links are checked alongside Markdown links", () => {
   assert.ok(checkMarkdownLinks([join(root, "docs/reference/notices.md")]).local >= 8);
