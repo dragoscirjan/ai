@@ -32,13 +32,13 @@ Managed files: `AGENTS.md`, which is always required, plus optional `CLAUDE.md`,
 
    This adds `.sync-agents-backup/` to `.gitignore`, copies every pre-existing managed file into `.sync-agents-backup/<timestamp>/`, writes the selected `templates/*.template.md` verbatim, and deletes unselected old files.
 
-4. **Strip uninstalled references.** Using the script's `uninstalled` list, remove every route, bullet, and cross-reference to uninstalled files from all newly copied files. Leave no dangling filename mentions behind. If any existing managed files were deleted, also check other project docs such as `README.md` for broken inbound links and include proposed link fixes in Step 5.
+4. **Strip uninstalled references.** Using the script's `uninstalled` list, remove routes and bullets dedicated to uninstalled files, and remove only the cross-reference clause when an uninstalled file is mentioned inside a rule that still applies so independent instructions stay intact. Leave no dangling filename mentions behind. If any existing managed files were deleted, also check other project docs such as `README.md` for broken inbound links and include proposed link fixes in Step 5.
 
 5. **Merge from backups and fill facts.** Inspect the repository read-only. If `backupDir` is present, diff `.sync-agents-backup/<timestamp>/` against the new files; if `backupDir` is `null`, skip the backup diff and fill placeholders from repository evidence directly. Propose exact edits to:
    - Replace `{{PROJECT_NAME}}` and every `<!-- REPLACE: ... -->` marker with verified repository facts, and drop unused markers.
    - Carry over real project-specific rules, commands, and custom conventions from the backups without reintroducing stale boilerplate.
    - Fix any broken inbound links to deleted files found in Step 4.
-   - Ask about unresolved choices, show the exact diff, and apply only approved edits. If the user aborts after Step 3, offer to restore the untouched originals from `backupDir`.
+   - Ask about unresolved choices, show the exact diff, and apply only approved edits. If the user aborts after Step 3, offer to restore the full pre-run state: restore files from `backupDir` if present, delete newly created files listed in `created`, and revert the `.gitignore` edit if `gitignoreUpdated` is true, removing `.gitignore` if `gitignoreCreated` is true.
 
 6. **Finish and verify.** Confirm no `{{...}}` placeholders, `<!-- REPLACE: ... -->` comments, or references to uninstalled files remain. If `backupDir` is present, ask whether to remove `.sync-agents-backup/<timestamp>/` or keep it ignored under `.sync-agents-backup/`. Report changed files, deleted files, and the backup path if created.
 

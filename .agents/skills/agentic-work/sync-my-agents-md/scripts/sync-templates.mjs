@@ -189,12 +189,16 @@ export function applySync({
   }
 
   const existingFiles = MANAGED_FILES.filter((file) => existsSync(join(target, file.name)));
+  const existingSet = new Set(existingFiles.map((file) => file.name));
+  const gitignoreExisted = existsSync(join(target, ".gitignore"));
   let backupDir = null;
   let gitignoreUpdated = false;
+  let gitignoreCreated = false;
   const backedUp = [];
 
   if (existingFiles.length > 0) {
     gitignoreUpdated = ensureGitignore(target, `${BACKUP_ROOT}/`);
+    gitignoreCreated = gitignoreUpdated && !gitignoreExisted;
     const reserved = reserveBackupDir(target, timestamp);
     backupDir = reserved.backupDir;
     for (const file of existingFiles) {
@@ -204,9 +208,13 @@ export function applySync({
   }
 
   const copied = [];
+  const created = [];
   for (const file of selected) {
     copyFileSync(join(templatesDir, file.template), join(target, file.name));
     copied.push(file.name);
+    if (!existingSet.has(file.name)) {
+      created.push(file.name);
+    }
   }
 
   const deleted = [];
@@ -229,8 +237,10 @@ export function applySync({
     target,
     backupDir,
     gitignoreUpdated,
+    gitignoreCreated,
     backedUp,
     copied,
+    created,
     deleted,
     unselectedExisting,
     uninstalled,

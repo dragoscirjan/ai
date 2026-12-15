@@ -73,9 +73,11 @@ test("applySync backs up existing files into timestamped folder, copies selected
   });
 
   assert.equal(result.gitignoreUpdated, true);
+  assert.equal(result.gitignoreCreated, true);
   assert.equal(result.backupDir, join(BACKUP_ROOT, "20261215-170000"));
   assert.deepEqual(result.backedUp, ["AGENTS.md", "ARCHITECTURE.md"]);
   assert.deepEqual(result.copied, ["AGENTS.md", "CONTRIBUTING.md"]);
+  assert.deepEqual(result.created, ["CONTRIBUTING.md"]);
   assert.deepEqual(result.deleted, ["ARCHITECTURE.md"]);
   assert.deepEqual(result.uninstalled, [
     "CLAUDE.md",
