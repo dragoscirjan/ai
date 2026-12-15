@@ -9,11 +9,11 @@ metadata:
 
 # Systematic debugging
 
-Prove the **root cause** with evidence before changing code. A plausible story is a **hypothesis**, not a diagnosis. Keep the loop short for an obvious local defect; go deep when uncertainty or component boundaries demand it.
+Prove the **root cause** with evidence before changing code. A plausible story is a **hypothesis**, not a diagnosis. Keep diagnosis read-only until edits or fixes are authorized, keep the loop short for an obvious local defect, and go deep when uncertainty or component boundaries demand it.
 
 ## Phase 1: reproduce and trace
 
-1. Record expected behavior, observed behavior, the exact failing command, and the complete error or stack trace.
+1. Record expected behavior, observed behavior, the exact failing command, and the sanitized error or stack trace.
 2. Build the smallest reliable **repro** and note its inputs, preconditions, and frequency. If reproduction fails, gather more evidence instead of guessing.
 3. Inspect recent changes to code, dependencies, config, and environment as leads, not proof.
 4. Trace the invalid value or state backward to where it first went wrong, comparing what entered, what left, and which config each component actually used.

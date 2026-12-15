@@ -20,7 +20,7 @@ Ask about unresolved data models, authorization, external contracts, or missing 
 
 ## 2. Verify branch and workspace
 
-Work on a dedicated task branch or bookmark in the current checkout or an approved separate worktree, never on the default branch.
+Work on a dedicated task branch or bookmark in the current checkout or an approved separate worktree, never on the default branch. Check working-tree status first so planned scaffold paths never overwrite unrelated work.
 
 ## 3. Write fail-fast skeletons
 

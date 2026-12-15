@@ -29,7 +29,7 @@ Stop on missing tools, unsupported backends, or conflicting project rules. Never
 Use `<type>/<issue-id>-<slug>` after any repo-mandated prefix, such as `feat/123-add-auth`, `fix/PROJ-456-reject-empty-input`, or `change/chore/123-update-tooling`.
 
 - Require a real issue ID and short lowercase hyphenated slug; ask rather than inventing an ID.
-- Use Git branches and Jujutsu or Mercurial bookmarks. Reuse a ref only for verified same-task continuation, and never auto-rename conflicting refs.
+- Use Git branches and Jujutsu or Mercurial bookmarks, or Mercurial named branches when explicit project policy requires them. Reuse a ref only for verified same-task continuation, and never auto-rename conflicting refs.
 - Keep breaking-change markers in commit messages, not branch prefixes.
 
 ## 3. Write Conventional Commits
@@ -46,7 +46,7 @@ Format every finalized commit, authored merge, or squash title per [Conventional
 
 Use project types and scopes, or `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, and `revert`. Add required issue footers such as `Refs: #123`. Mark breaking changes with `!` or a `BREAKING CHANGE:` footer explaining impact and migration. Leave imported history intact.
 
-Under [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html), `fix` maps to PATCH, `feat` to MINOR, and breaking changes to MAJOR without authorizing a release. Published full-version release tags are immutable and must target the exact approved revision.
+Under [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html), for stable public APIs `fix` maps to PATCH, `feat` to MINOR, and breaking changes to MAJOR without authorizing a release; follow project policy for `0.y.z`. Published full-version release tags are immutable and must target the exact approved revision.
 
 ## 4. Protect diffs and shared history
 

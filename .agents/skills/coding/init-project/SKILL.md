@@ -37,4 +37,4 @@ Reconcile conflicts with a revised plan instead of forcing templates, and use th
 
 ## 4. Verify and report
 
-Inspect generated configs, hook permissions, lockfiles, and the full diff, then run applicable checks. Report every gate as `passed`, `failed`, `not run`, or `unsupported`, marking any unconfigured category as a gap.
+Inspect generated configs, hook permissions, lockfiles, and the full diff. Synchronize dependencies when approved, or report pending installs and lockfiles as gaps, then run applicable checks. Report every gate as `passed`, `failed`, `not run`, or `unsupported`, marking any unconfigured category as a gap.
