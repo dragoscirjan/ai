@@ -25,8 +25,9 @@ Ask the user when location preference or ownership is unclear. Keep one canonica
 
 ## 2. Create or verify the location
 
-- **Current checkout:** Follow [references/current-checkout.md](references/current-checkout.md) (no Bun or helper needed).
-- **Temporary parallel lane:** Read [references/orchestration-lanes.md](references/orchestration-lanes.md) first, then use the helper below.
+Read the matching reference before acting: [Git](references/git.md), [Jujutsu](references/jj.md), [Colocated jj+git](references/jj+git.md), or [Mercurial](references/mercurial.md). For a temporary parallel lane, also read [orchestration lanes](references/orchestration-lanes.md).
+
+- **Current checkout:** Follow the **Current checkout** section in your VCS reference (no Bun or helper needed).
 - **Separate workspace:** Run the bundled helper in plan mode (JSON by default; `--dry-run` is identical):
 
 ```sh
@@ -36,7 +37,7 @@ bun <skill-directory>/scripts/create.ts \
   --base main
 ```
 
-Pass `--vcs git`, `--vcs jj`, `--vcs jj+git` (verifies colocation and clean Git state before creating a Jujutsu workspace), or `--vcs hg` (creates a bookmark-sharing `hg share` workspace). Omit `--base` to use the VCS default (`origin/HEAD` or current branch for Git, `trunk()` for Jujutsu, or bookmark `@`, `main`, or `.` for Mercurial). The helper derives `<repository>--workspaces`, resolves the base, enforces safe paths and ownership checks, and prints a plan with `action`, paths, commands, and `planId`.
+Pass `--vcs git`, `--vcs jj`, `--vcs jj+git`, or `--vcs hg`, and omit `--base` to use the VCS default. The helper derives `<repository>--workspaces`, resolves the base, enforces safe paths and ownership checks, and prints a plan with `action`, paths, commands, and `planId`.
 
 Review the plan (`create` for a new task; `attach`, `repair-bookmark`, or `reuse` only for verified continuation). Stop if Bun or the chosen VCS is missing, or if the helper rejects the plan; a failed isolated setup never authorizes switching to in-place edits.
 
