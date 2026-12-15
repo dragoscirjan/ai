@@ -468,7 +468,7 @@ export function listHgBookmarks(repository: string): HgBookmark[] {
   const result = command(repository, "hg", [
     "bookmarks",
     "-T",
-    "{bookmark}\\0{node}\\0{active}\\0",
+    "{bookmark}\\0{node}\\0{if(active, 'true', 'false')}\\0",
   ]);
   return parseHgBookmarks(result.stdout);
 }

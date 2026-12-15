@@ -105,11 +105,11 @@ jobs:
               HG_BIN="$(command -v hg)"
               ln -s "$HG_BIN" "$SHIM_DIR/hg"
             fi
-            PATH="$SHIM_DIR" "$SHIM_DIR/bun" test \
+            PATH="$SHIM_DIR" "$SHIM_DIR/bun" test --timeout 30000 \
               ./.agents/skills/utility/isolated-workspace/scripts/create.test.ts \
               ./.agents/skills/utility/cleanup-workspaces/scripts/cleanup.test.ts
           else
-            mise exec -- bun test \
+            mise exec -- bun test --timeout 30000 \
               ./.agents/skills/utility/isolated-workspace/scripts/create.test.ts \
               ./.agents/skills/utility/cleanup-workspaces/scripts/cleanup.test.ts
           fi

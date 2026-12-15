@@ -169,7 +169,9 @@ function invoke(
 }
 
 function output(result: SpawnSyncReturns<string>): CleanupOutput {
-  expect(result.status).toBe(0);
+  if (result.status !== 0) {
+    throw new Error(`Expected exit 0, got ${String(result.status)}:\n${result.stdout}${result.stderr}`);
+  }
   return JSON.parse(result.stdout) as CleanupOutput;
 }
 

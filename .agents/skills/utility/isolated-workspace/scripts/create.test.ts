@@ -122,7 +122,9 @@ function invoke(repository: string, args: string[]): SpawnSyncReturns<string> {
 }
 
 function output(result: SpawnSyncReturns<string>): ScriptOutput {
-  expect(result.status).toBe(0);
+  if (result.status !== 0) {
+    throw new Error(`Expected exit 0, got ${String(result.status)}:\n${result.stdout}${result.stderr}`);
+  }
   return JSON.parse(result.stdout) as ScriptOutput;
 }
 
