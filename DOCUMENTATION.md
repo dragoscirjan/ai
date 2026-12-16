@@ -4,7 +4,7 @@ Rules for user-facing docs in `docs/`. Keep skill architecture rules and interna
 
 ## Commands
 
-VitePress configuration lives at `docs/.vitepress/config.mjs` (theme in `docs/.vitepress/theme/`). Read `mise.toml` for the `docs*` tasks and run them from the repository root with project-scoped `mise`. Pass `DOCS_BASE=/projects/ai-skills/` when building for the hosted publication path; local builds default to `/`.
+VitePress configuration lives at `docs/.vitepress/config.mjs` (theme in `docs/.vitepress/theme/`), with base path `/` for both `docs/` and `arch/`. Read `mise.toml` for the `docs*` tasks and run them from the repository root with project-scoped `mise`.
 
 ## Audience
 
@@ -28,7 +28,7 @@ Update this map when pages or sections are added, moved, or removed.
 ## Writing and maintenance
 
 - Follow `document-project`, `asd-ste100-technical`, and `unslop`.
-- **Edit at the source, never hand-edit generated pages.** Update `catalog/skill-catalog.yaml`, `scripts/docs/skill-notes.mjs`, `scripts/docs/workflows.mjs`, or `scripts/docs/diagram-specs.mjs`, then run `mise exec -- node scripts/docs/generate.mjs` and `mise run docs:check`.
+- **Edit at the source, never hand-edit generated pages.** Update `catalog/skill-catalog.yaml`, `scripts/docs/skill-notes.mjs`, or `scripts/docs/workflows.mjs`, then run `mise exec -- node scripts/docs/generate.mjs` and `mise run docs:check`. When changing diagram definitions in `scripts/docs/diagram-specs.mjs` or `scripts/docs/workflow-guide-diagrams.mjs`, follow `docs/maintenance/diagrams.md` for approval and `mise run docs:diagrams` rendering before running `mise run docs:check`.
 - Update affected guides, references, examples, and navigation in the same change as any user-visible skill or CLI change, or state concretely why no update is needed.
 - Preserve incoming URLs and anchors when moving pages (including focused recipe URLs under `docs/workflows/`), and rebuild generated site output instead of editing `docs/.vitepress/dist/` by hand.
 - **Do not write unit tests for documentation prose.** Verify prose and layout with `mise run docs:check`, `mise run docs`, link checks, and walkthroughs per `VALIDATION.md`. Keep `scripts/docs/*.test.mjs` focused strictly on generator logic, catalog invariants, and security checks. A passing build does not prove usability.
