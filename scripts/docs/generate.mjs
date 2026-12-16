@@ -89,10 +89,23 @@ export function generatedPages() {
   }
   for (const group of groups) {
     const recipes = workflows.filter((recipe) => recipe.group === group.id);
+    const skillSections = group.skills.length
+      ? group.skills
+          .map(
+            (name) =>
+              `## ${link(name)}\n\n${c.byName.get(name).description}\n\n**Choose it when:** ${notes[name].when}\n`,
+          )
+          .join("\n")
+      : "This group currently contains no skills.\n";
+    const recipeList = recipes.length
+      ? recipes
+          .map((recipe) => `- [${recipe.title}](/workflows/${recipe.id}) — ${recipe.when}`)
+          .join("\n")
+      : "This group currently has no dedicated workflows.";
     pages.set(
       `groups/${group.id}.md`,
       title(group.title) +
-        `# ${group.title}\n\n${group.summary}\n\nChoose by the task you have now. These are the collection's groups, including external recommendations. They are not a mandatory delivery pipeline.\n\n${group.skills.map((name) => `## ${link(name)}\n\n${c.byName.get(name).description}\n\n**Choose it when:** ${notes[name].when}\n`).join("\n")}\n## Related procedures\n\n[Choose an end-to-end workflow](/workflows/) before selecting an individual procedure.\n\n${recipes.map((recipe) => `- [${recipe.title}](/workflows/${recipe.id}) — ${recipe.when}`).join("\n")}\n`,
+        `# ${group.title}\n\n${group.summary}\n\nChoose by the task you have now. These are the collection's groups, including external recommendations. They are not a mandatory delivery pipeline.\n\n${skillSections}\n## Related procedures\n\n[Choose an end-to-end workflow](/workflows/) before selecting an individual procedure.\n\n${recipeList}\n`,
     );
   }
   for (const recipe of workflows) {
@@ -112,7 +125,7 @@ export function generatedPages() {
   pages.set(
     "skills/index.md",
     title("Find a skill") +
-      `# Find a skill\n\nThe catalog contains **${c.skills.length} skills**: ${c.skills.filter((entry) => entry.source.type === "local").length} local entries and ${c.skills.filter((entry) => entry.source.type !== "local").length} remote-source entries. Search by an exact skill name or start with your task.\n\n${image("skill-groups", "The collection's six groups include local and external skills; grouping is not a runtime dependency.")}\n${groups.map((group) => `## [${group.title}](/groups/${group.id})\n\n${group.summary}\n\n${group.skills.map((name) => `- ${link(name)} — ${c.byName.get(name).description}`).join("\n")}\n`).join("\n")}\nThe YAML catalog is the only authored inventory. Grouping and learning prose reference its IDs; generated pages do not define a second installable collection. See the [catalog reference](/reference/catalog).\n`,
+      `# Find a skill\n\nThe catalog contains **${c.skills.length} skills**: ${c.skills.filter((entry) => entry.source.type === "local").length} local entries and ${c.skills.filter((entry) => entry.source.type !== "local").length} remote-source entries. Search by an exact skill name or start with your task.\n\n${image("skill-groups", "The collection's six groups include local and external skills; grouping is not a runtime dependency.")}\n${groups.map((group) => `## [${group.title}](/groups/${group.id})\n\n${group.summary}\n\n${group.skills.length ? group.skills.map((name) => `- ${link(name)} — ${c.byName.get(name).description}`).join("\n") : "This group currently contains no skills."}\n`).join("\n")}\nThe YAML catalog is the only authored inventory. Grouping and learning prose reference its IDs; generated pages do not define a second installable collection. See the [catalog reference](/reference/catalog).\n`,
   );
   pages.set(
     "workflows/index.md",

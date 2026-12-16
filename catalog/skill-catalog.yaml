@@ -22,7 +22,7 @@ groups:
   agentic-work:
     title: Agentic work
     summary: "Maintain project instructions and write agent-facing guidance."
-    skills: [writing-for-agents, sync-my-agents-md]
+    skills: [writing-for-agents, sync-my-agents-md, instruction-maintenance]
   utility:
     title: Utility
     summary: "Run background agents, initialize projects, isolate changes, and clean approved workspaces."
@@ -37,8 +37,8 @@ groups:
       ]
   unpolished:
     title: Unpolished
-    summary: "Audit instruction changes."
-    skills: [instruction-maintenance]
+    summary: "Staging area for draft skills before promotion to a main category."
+    skills: []
 skills:
   archify:
     kind: upstream
@@ -570,10 +570,10 @@ skills:
         ]
   instruction-maintenance:
     kind: authored
-    description: "Audit instruction drift, routing, and skill metadata; propose exact changes for human approval before mutation."
+    description: "Audit and propose exact fixes when project instructions, routing metadata, dependencies, or active skills conflict, break, or go stale; wait for human approval before editing."
     source:
       type: local
-      path: .agents/skills/unpolished/instruction-maintenance
+      path: .agents/skills/agentic-work/instruction-maintenance
     category: instruction-policy
     selection: optional
     safety: read-only-until-approved
@@ -587,12 +587,12 @@ skills:
           -y,
           skills@1.7.4,
           add,
-          https://github.com/dragoscirjan/ai/tree/main/.agents/skills/unpolished/instruction-maintenance,
+          https://github.com/dragoscirjan/ai/tree/main/.agents/skills/agentic-work/instruction-maintenance,
           --skill,
           instruction-maintenance,
         ]
     legal:
-      - path: .agents/skills/unpolished/instruction-maintenance/LICENSE
+      - path: .agents/skills/agentic-work/instruction-maintenance/LICENSE
         target: LICENSE
         spdx: MIT
   isolated-workspace:

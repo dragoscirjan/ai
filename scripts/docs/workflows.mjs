@@ -409,7 +409,7 @@ export const workflows = [
   {
     id: "repair-instruction-routes",
     title: "Repair instruction drift through exact approval",
-    group: "unpolished",
+    group: "agentic-work",
     when: "Routes, requirements, or policy instructions are missing, duplicated, stale, or conflicting.",
     outcome: "An approved targeted repair with preserved security and authority boundaries.",
     steps: [

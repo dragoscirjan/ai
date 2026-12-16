@@ -38,6 +38,6 @@ Use the Node.js CLI for installation. Existing destinations require explicit ove
 
 - Choose [`isolated-workspace`](/skills/isolated-workspace) when a modifying task needs a dedicated branch or bookmark and a choice between the current checkout and a separate workspace.
 - Choose [`sync-my-agents-md`](/skills/sync-my-agents-md) when you explicitly want to review AGENTS.md and its referenced instruction documents.
-- Choose [`instruction-maintenance`](/skills/instruction-maintenance) when instruction routing, dependencies, metadata, or policy documents appear missing, stale, conflicting, or unsuitable.
+- Choose [`instruction-maintenance`](/skills/instruction-maintenance) when project instructions, routing, dependencies, metadata, or active skills conflict, break, or go stale.
 
 Optional branches are not prerequisites or permission to launch another phase. You can omit them or stop at the stated result. See [relationship types](/reference/relationships) for the distinction.

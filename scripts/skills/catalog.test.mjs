@@ -128,6 +128,8 @@ test("catalog covers every tracked/local skill and six shared groups", () => {
   const c = loadCatalog(CATALOG_PATH, PACKAGE_ROOT);
   assert.equal(c.skills.length, 30);
   assert.equal(Object.keys(c.groups).length, 6);
+  assert.deepEqual(c.groups.unpolished.skills, []);
+  assert.ok(c.groups["agentic-work"].skills.includes("instruction-maintenance"));
   assert.equal(c.byName.has("sync-my-skills"), false);
   assert.equal(c.byName.get("sync-my-agents-md").scope, "both");
   assert.deepEqual(c.byName.get("sync-my-agents-md").prerequisites, []);
