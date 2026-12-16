@@ -388,7 +388,11 @@ test("category expansion includes project-compatible dual-scope instruction main
       f.context,
     );
   assert.deepEqual(plan.excludedByScope, []);
-  assert.deepEqual(plan.selected, ["writing-for-agents", "sync-my-agents-md"]);
+  assert.deepEqual(plan.selected, [
+    "writing-for-agents",
+    "sync-my-agents-md",
+    "instruction-maintenance",
+  ]);
   assert.equal(
     plan.entries.find((entry) => entry.name === "sync-my-agents-md").argv.includes("--global"),
     false,

@@ -52,6 +52,7 @@ Maintain project instructions and write agent-facing guidance.
 
 - [`writing-for-agents`](/skills/writing-for-agents) — Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
 - [`sync-my-agents-md`](/skills/sync-my-agents-md) — Generate or update AGENTS.md and selected instruction documents from project evidence and maintained templates.
+- [`instruction-maintenance`](/skills/instruction-maintenance) — Audit and propose exact fixes when project instructions, routing metadata, dependencies, or active skills conflict, break, or go stale; wait for human approval before editing.
 
 ## [Utility](/groups/utility)
 
@@ -66,8 +67,8 @@ Run background agents, initialize projects, isolate changes, and clean approved 
 
 ## [Unpolished](/groups/unpolished)
 
-Audit instruction changes.
+Staging area for draft skills before promotion to a main category.
 
-- [`instruction-maintenance`](/skills/instruction-maintenance) — Audit instruction drift, routing, and skill metadata; propose exact changes for human approval before mutation.
+This group currently contains no skills.
 
 The YAML catalog is the only authored inventory. Grouping and learning prose reference its IDs; generated pages do not define a second installable collection. See the [catalog reference](/reference/catalog).

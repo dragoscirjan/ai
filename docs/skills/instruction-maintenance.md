@@ -4,22 +4,22 @@ title: "instruction-maintenance"
 
 # instruction-maintenance
 
-Audit instruction drift, routing, and skill metadata; propose exact changes for human approval before mutation.
+Audit and propose exact fixes when project instructions, routing metadata, dependencies, or active skills conflict, break, or go stale; wait for human approval before editing.
 
-**Group:** [Unpolished](/groups/unpolished) · **Availability:** Authored here · **Scope:** project
+**Group:** [Agentic work](/groups/agentic-work) · **Availability:** Authored here · **Scope:** project
 
 ## When to choose it
 
-Instruction routing, dependencies, metadata, or policy documents appear missing, stale, conflicting, or unsuitable.
+Project instructions, routing, dependencies, metadata, or active skills conflict, break, or go stale.
 
-**Expected result:** A read-only audit and exact evidence-backed proposal, followed by only the human-approved instruction changes.
+**Expected result:** A read-only audit with a lightweight diff for mechanical drift or a full proposal for policy and behavior changes, followed by only human-approved edits.
 
 ## Install this skill
 
 You need Node.js 22.20 or newer, Git, and npm/npx. Run this command from the target project after reviewing its instructions and the skill source.
 
 ```sh
-npx -y skills@1.7.4 add https://github.com/dragoscirjan/ai/tree/main/.agents/skills/unpolished/instruction-maintenance --skill instruction-maintenance
+npx -y skills@1.7.4 add https://github.com/dragoscirjan/ai/tree/main/.agents/skills/agentic-work/instruction-maintenance --skill instruction-maintenance
 ```
 
 This command selects only `instruction-maintenance`.
@@ -33,7 +33,7 @@ See [installation choices](/guide/install) for prerequisites and direct install 
 Load the installed skill in your harness, then adapt this request to your project. This is a prompt, not a shell command.
 
 ```text
-Use instruction-maintenance to audit these routes. Give me the exact current and proposed changes, protected rules, and validation plan; wait for approval before editing.
+Use instruction-maintenance to audit these instructions and active skills. Give me the exact diff, protected-rule impact, and validation plan; wait for approval before editing.
 ```
 
 ## Requirements and boundaries
@@ -52,6 +52,6 @@ An audit does not authorize its own proposal. Changed scope or protected rules r
 
 The catalog records this entry as **optional**, not as automatically selected for every project.
 
-[Read the authoritative skill instructions](https://github.com/dragoscirjan/ai/blob/main/.agents/skills/unpolished/instruction-maintenance/SKILL.md). This link follows the source repository's configured catalog ref; the maintained local copy is the documented entry.
+[Read the authoritative skill instructions](https://github.com/dragoscirjan/ai/blob/main/.agents/skills/agentic-work/instruction-maintenance/SKILL.md). This link follows the source repository's configured catalog ref; the maintained local copy is the documented entry.
 
 Supported catalog harnesses: `pi`, `opencode`, `claude-code`. Runtime availability and actual discovery must still be checked in your chosen harness.

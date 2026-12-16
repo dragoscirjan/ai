@@ -35,7 +35,7 @@ Stop at proposals; tool changes, instruction edits, cleanup, and publication nee
 
 ## Optional branches
 
-- Choose [`instruction-maintenance`](/skills/instruction-maintenance) when instruction routing, dependencies, metadata, or policy documents appear missing, stale, conflicting, or unsuitable.
+- Choose [`instruction-maintenance`](/skills/instruction-maintenance) when project instructions, routing, dependencies, metadata, or active skills conflict, break, or go stale.
 - Choose [`document-project`](/skills/document-project) when implementation changes how readers use the project, or existing documentation blocks a real developer task.
 - Choose [`wait-what`](/skills/wait-what) when the last answer is hard to understand or omits context needed to follow the current proposal.
 

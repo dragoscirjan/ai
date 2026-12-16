@@ -36,7 +36,7 @@ const expected = {
     "excalidraw",
     "archify",
   ],
-  "agentic-work": ["writing-for-agents", "sync-my-agents-md"],
+  "agentic-work": ["writing-for-agents", "sync-my-agents-md", "instruction-maintenance"],
   utility: [
     "init-project",
     "isolated-workspace",
@@ -45,7 +45,7 @@ const expected = {
     "background-agents",
     "background-agents-router",
   ],
-  unpolished: ["instruction-maintenance"],
+  unpolished: [],
 };
 
 test("documentation uses the owner's six groups, external memberships and utility initializer", () => {

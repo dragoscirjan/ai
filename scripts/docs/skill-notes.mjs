@@ -225,11 +225,11 @@ export const notes = {
     stop: "Resolve isolated-workspace first. Dirty, uncertain, or unproven lanes remain protected; audit permission is not removal permission. Never infer integration from a similar or squash-shaped diff alone.",
   },
   "instruction-maintenance": {
-    when: "Instruction routing, dependencies, metadata, or policy documents appear missing, stale, conflicting, or unsuitable.",
+    when: "Project instructions, routing, dependencies, metadata, or active skills conflict, break, or go stale.",
     result:
-      "A read-only audit and exact evidence-backed proposal, followed by only the human-approved instruction changes.",
+      "A read-only audit with a lightweight diff for mechanical drift or a full proposal for policy and behavior changes, followed by only human-approved edits.",
     prompt:
-      "Use instruction-maintenance to audit these routes. Give me the exact current and proposed changes, protected rules, and validation plan; wait for approval before editing.",
+      "Use instruction-maintenance to audit these instructions and active skills. Give me the exact diff, protected-rule impact, and validation plan; wait for approval before editing.",
     stop: "An audit does not authorize its own proposal. Changed scope or protected rules require renewed approval; never weaken security or owner-authority gates to unblock the work.",
   },
   retro: {

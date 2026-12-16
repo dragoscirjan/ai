@@ -35,7 +35,7 @@ This route ends at a draft. Existing project-policy edits must go through instru
 
 ## Optional branches
 
-- Choose [`instruction-maintenance`](/skills/instruction-maintenance) when instruction routing, dependencies, metadata, or policy documents appear missing, stale, conflicting, or unsuitable.
+- Choose [`instruction-maintenance`](/skills/instruction-maintenance) when project instructions, routing, dependencies, metadata, or active skills conflict, break, or go stale.
 - Choose [`unslop`](/skills/unslop) when a draft contains generic phrasing, repetitive structure, filler, or claims that do not help the reader act.
 
 Optional branches are not prerequisites or permission to launch another phase. You can omit them or stop at the stated result. See [relationship types](/reference/relationships) for the distinction.

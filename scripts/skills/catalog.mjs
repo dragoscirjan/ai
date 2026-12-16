@@ -443,7 +443,7 @@ export function loadCatalog(path = CATALOG_PATH, sourceRoot) {
     );
     strings(group.skills, `group ${id} skills`, true);
     check(
-      group.skills.length && group.skills.every((name) => result.byName.has(name)),
+      group.skills.every((name) => result.byName.has(name)),
       "Unknown group member",
     );
     members.push(...group.skills);
