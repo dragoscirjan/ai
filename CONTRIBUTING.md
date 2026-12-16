@@ -1,64 +1,41 @@
 # Contributing to AI Skills
 
-Contributions through focused issues and pull requests are welcome. This guide applies to human contributors and coding agents.
+Skill authoring, catalog maintenance, supporting script, testing, and review rules for this repository. Follow `AGENTS.md` for branch, merge, and safety policy.
 
-Read this document before planning or performing a repository architecture, design, implementation, documentation, configuration, policy, or publication change.
+## Workflow
 
-## Contribution workflow
+1. Clarify ambiguous requirements and confirm the issue or scope before editing. Use `research` when needed, and complete the external skill-discovery check in `ARCHITECTURE.md` before proposing or revising a skill.
+2. Start on a dedicated task branch or worktree per `AGENTS.md`; verify ownership before continuing existing work.
+3. For skill, prompt, and template authoring or edits, follow `writing-for-agents`, `asd-ste100-technical`, and `unslop`.
+4. For changes to supporting scripts (`scripts/`, skill helpers, or VitePress tooling), follow `coding-with-rules` for affected languages, `tdd` when building test-first, and `debloat` to keep the design simple.
+5. Update `catalog/skill-catalog.yaml`, skill overviews, legal files, affected user docs under `DOCUMENTATION.md`, and design docs under `ARCHITECTURE.md` in the same change, or explain concretely why no update is needed.
+6. Self-review both skill definitions and any supporting script changes with `code-review`.
+7. Run the required checks in `VALIDATION.md` before opening an issue-linked PR. One phase never authorizes the next.
 
-1. Clarify ambiguous requirements and confirm shared understanding. Make use of `research` skill whenever you consider necessary or user requires it.
-2. Establish the task branch and location under `AGENTS.md`; verify ownership before continuing existing work.
-3. For skills or prompts writing and editing, follow `writing-for-agents`, `asd-ste100-technical` and `unslop` skill rules.
-4. For code design, edits, tests, or review, follow `coding-with-rules` and affected-language rules. Use `tdd` for implementation and `debloat` to prevent unnecessary complexity.
-5. Implement a focused change. Assess user-documentation impact under `DOCUMENTATION.md` and engineering-documentation impact under `ARCHITECTURE.md`. Update affected material together or explain concretely why no update is needed.
-6. Self-review implementation changes with `code-review` before delivery. Perform review for the skill and prompt definitions as well.
-7. Add README.md and LICENSE (MIT) files for each written skill.
-   - If the skill is adopted from a different source, the README.md should only mention the source and the direction the skill was modified into. No license file.
-8. Follow `VALIDATION.md`, report its evidence, and complete the delivery requirements below. One phase does not authorize the next.
+## Skill authoring and package rules
+
+- **Earn every line.** Be deliberately selective about adding rules, options, reference files, or helper scripts. Before adding an instruction or abstraction, verify it solves a real recurring problem right now; if not, leave it out.
+- **Skill overviews and legal files.** Add `README.md` and `LICENSE` (MIT) for every authored skill. Keep `README.md` limited to intent, real dependencies, a short `## Usage` example, a pinned standalone `## Install` command (`ref="<published-tag-or-commit>"` using the pinned `skills` CLI version from `catalog/skill-catalog.yaml`), and optional factual `## Origin` or `## Inspiration`. Omit operating workflows, harness-specific paths (`.claude/`), license prose or links, and `sync-skills` guidance from `README.md`. For locally maintained adaptations of upstream skills, document the pinned upstream revision and adaptation direction in `README.md` and keep required legal files (such as `LICENSE` and `LICENSE.upstream`) beside `SKILL.md` as declared in `catalog/skill-catalog.yaml`.
+- **Catalog and source ownership.** `catalog/skill-catalog.yaml` is the single authored inventory for locally authored skills, pinned upstream sources, maintained adaptations, groups, prerequisites, filtering, and legal files. Every `npx` command must include `-y` right after `npx`. Catalog commands describe acquisition, not authority to run them. Exclude `agents/openai.yaml` from installed outputs while preserving required supporting and legal files. The `sync-skills` CLI installs or updates selected skills from the catalog after explicit preview and confirmation, and never edits project instruction files.
 
 ### Instruction dependencies
 
-Declare instruction dependencies only for thin, intentional compositions or individually owner-approved exceptions. For example:
+Declare `requires` only for thin, intentional compositions or owner-approved exceptions:
 
 ```yaml
 requires: ["grilling"]
 ```
 
-Omit the field when no skills are required. When present, use exactly one unquoted top-level `requires` key with a nonempty, single-line JSON-compatible array of unique skill names. Multiline lists, unquoted items, anchors, and trailing comments are unsupported for this property. Names must resolve to local or installed external skills identified by the YAML catalog; self-references and cycles are invalid. A catalogued but uninstalled requirement is a setup stop, not permission to fetch it. The former `require` spelling is rejected. Rename it to `requires` and do not declare both.
+Omit `requires` when no skills are required. When present, use one unquoted top-level `requires` key with a nonempty, single-line JSON-compatible array of unique skill names. Multiline lists, unquoted items, anchors, trailing comments, self-references, cycles, and the former `require` spelling are invalid. Names must resolve to local or catalogued external skills; a catalog entry is a source record, not permission to fetch an uninstalled skill. Operational cross-skill references require a declared dependency; same-package supporting files (such as `references/`) are not separately discoverable skills or `requires` targets. Keep catalog `prerequisites` (installation closure), `capabilities` (harness features), and `runtime` (external tools) distinct, and keep local frontmatter `requires` aligned with catalog `prerequisites`. Top-level `requires` is a project routing convention, not part of the strict Agent Skills specification.
 
-The declaration is the sole source of mandatory skill-to-skill instruction dependencies. Resolve requirements recursively in array order, loading each skill once before its caller. The composition body defines execution sequence, handoffs between declared components, and stops; do not repeat loading procedures or component instructions. A skill may conditionally load its own supporting documents, such as language reference files. Those documents are not separately discoverable skills or `requires` targets, and must not hide undeclared skill dependencies. Operational cross-skill references require a declared dependency; optional recommendations do not create an exception. Verified origin or inspiration in a skill overview README is attribution only, as defined above. Separate repository workflow guides may describe skills explicitly selected by a user or project, but those guides are not part of an individual skill's package or profile.
+## Commands
 
-Keep catalog `prerequisites` (installation closure), `capabilities` (harness features), and `runtime` (tools/runtime requirements) distinct. Local frontmatter instruction requirements must be represented in the catalog's prerequisite closure; catalog validation checks this when a complete source checkout is supplied. Upstream skills may omit the project-specific frontmatter field. Do not interpret a harness capability as a skill name or duplicate source inventories.
+Read `mise.toml` for available `mise run` tasks and descriptions, and `mise.lock` for pinned tool versions. Run tasks from the repository root with project-scoped `mise`.
 
-Top-level `requires` is not part of the Agent Skills standard and fails its strict reference validator. It acquires model-driven semantics through project routing, not a custom harness loader. External Skills CLI commands do not automatically install these requirements. Outside a managed project, install the declared skills and supply this routing convention explicitly. Report tested harness behavior separately from source inspection or unverified compatibility.
+## Supporting scripts, reuse, and licensing
 
-### Skills, instructions, and source ownership
-
-`catalog/skill-catalog.yaml` is the single authored inventory for locally authored skills, unchanged upstream sources, and maintained adaptations. Record source/version information, installation argument arrays, legal files, filtering, prerequisites, and adaptation intent there. Small patches may help, but semantic LLM adaptation is allowed when inputs change and requires a reviewed result. Do not force substantial maintained variants into brittle replacement recipes.
-
-Every `npx` invocation must include `-y` immediately after `npx`. Catalog commands are acquisition instructions, not authority to execute. Keep unwanted OpenAI metadata such as `agents/openai.yaml` out of installed outputs while preserving required supporting and legal files. Missing runtime/parser dependencies require approved setup; read-only detection never installs them.
-
-The Node.js `sync-skills` CLI installs or updates selected skills from the shared catalog. Categories, prerequisites, source commands, filtering, and legal files come from that catalog. Show the exact commands and destinations before execution, require explicit confirmation, preserve skipped/custom content and legacy locks, and stop on unsupported requirements, conflicts, or failed commands. Reuse the pinned Skills CLI; do not create another package manager, custom ownership lock, or instruction installer.
-
-## Setup and development
-
-Keep user documentation in `docs/` and engineering documentation in `arch/`.
-
-## Implementation and tests
-
-- Prefer adequate existing project code, platform features, and maintained modules over writing replacements. Use custom code when reuse cannot meet the requirements or would add more integration and maintenance work. Keep the solution complete and the reuse/build rationale proportional to risk.
-- Before adopting third-party code, use the project-root `PERMITED_LICENSES.md`. If absent, use an available installed fallback list. Preserve project restrictions and checks; resolve missing or unreadable lists, conflicts, and unclear terms with the owner before adoption. Confirm selected grants, including dual-license choices, cover the component/version, relevant embedded/transitive code, and intended use, modification, and distribution without requiring proprietary source disclosure or negotiated permission. Honor required notices, attribution, change records, and downstream, patent, and trademark conditions. Use only approved exceptions and authorized checks; list membership or passing checks do not prove product compliance. License eligibility grants neither installation approval nor permission to change project policy or enforcement.
-
-## Configuration
-
-Allow omitted defaultable groups/fields. Preserve required model settings, unknown-setting rejection, selected credentials, explicit capability failures, and publication separation. Keep private configuration outside reviewed repositories and credentials out of CLI arguments. Never inspect credential files for documentation.
-
-Identify the documented revision. Replace obsolete guidance when replacement behavior is delivered; do not advertise proposed files or flags as available.
-
-## Commits, reviews, and publication
-
-Follow branch/location rules, Conventional Commits, and validation gates. Open an issue-linked PR with relevant documentation, changed-behavior tests, separate user/engineering-documentation assessments, check results, unsupported behavior, and gaps.
-
-Release automation remains parked; restoring it requires separate approval. Keep full-version Action tags immutable, release source identical to reviewed source, and npm/Docker/Action versioning distinct.
-
-Publication, version changes, releases, merges, and deployment require their separate owner authorization. Follow `AGENTS.md` for authority.
+- **Reuse first.** Prefer adequate existing project helpers, platform features, and maintained modules over custom replacements when editing supporting scripts. Keep solutions simple and proportional to risk.
+- **Check licenses before adopting third-party skills or code.** Follow a project-root `PERMITED_LICENSES.md` if present, or the bundled fallback list in `.agents/skills/coding/coding/PERMITED_LICENSES.md`. Confirm license terms cover intended use, modification, and distribution, and preserve required notices and legal files. License eligibility does not authorize installing a dependency or changing project policy.
+- **Keep script tests behavioral and co-located.** Test observable behavior at public seams, and place `*.test.mjs` or `*.test.ts` files beside the scripts they test. Never weaken, skip, or delete failing tests to get a pass.
+- **Protect configuration and secrets.** Keep private configuration outside the repository, never pass credentials in CLI arguments, and never inspect secret files for documentation.
+- **Releases and publication.** Version releases run only via the manual `version.yml` workflow on `main` (see `README.md`) with explicit owner approval. Never tag, publish, merge, or deploy without separate owner authorization.
