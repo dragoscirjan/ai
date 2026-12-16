@@ -1,70 +1,49 @@
-<!-- AUTHORING: Apply the skill's baseline and adaptation rules to every section and placeholder, including the inline prompts below. Preserve predefined content as the baseline. Fill facts from verified evidence; add instructions only for an evidenced gap and with owner approval of the exact diff. Leave unnecessary extension slots empty. Propose necessary project-specific substitutions separately from new policy. -->
+# Architecture documentation for AI Skills
 
-<!-- DOCUMENTATION_PLATFORM: Use the same owner-selected platform for user and architecture documentation. Inspect existing choices; ask if none is settled or they conflict. Adapt copied product terminology and platform-specific wording, paths, configuration, navigation, references, and verified commands in the proposed output. Synchronization does not create or migrate a site. -->
+Skill design rules, external skill discovery, and engineering documentation standards for this repository.
 
-<!-- STRUCTURE: Keep the headings and their order. Adapt wording only as required by verified project facts and the shared documentation-platform decision, with exact-diff approval. -->
+## Skill discovery
 
-# Architecture and design documentation
+Before proposing a new skill or revising an existing draft, search all five external skill sources:
+
+- [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills)
+- [obra/superpowers](https://github.com/obra/superpowers/tree/main/skills)
+- [cursor/plugins](https://github.com/cursor/plugins)
+- [vercel-labs/skills](https://github.com/vercel-labs/skills)
+- [affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/.agents/skills)
+
+Read relevant skill instructions, compare them with local capabilities, and explain what to reuse, adapt, or author anew. Report unavailable sources; do not treat an unsuccessful search as evidence that no suitable skill exists.
+
+## Skill architecture rules
+
+- Follow the [Agent Skills specification](https://agentskills.io/specification) for core skill fields. The top-level `requires` convention is an explicit project extension, not a standard or native harness feature. Preserve documented harness-specific fields where applicable.
+- Match each skill directory name to the `name` in its `SKILL.md` frontmatter.
+- Keep portable skill packages independent: operational cross-skill references, links, and helper imports may target only self or declared `requires`. Keep collection setup and `sync-skills` guidance out of individual skill packages.
+- Keep reusable assets independent of absolute machine paths and individual harnesses unless the coupling is explicit.
+- Keep detailed reusable workflows in skills. Keep only startup routing, project configuration, security boundaries, and owner authority in `AGENTS.md`.
+- Preserve security boundaries and required workflow gates when simplifying or adapting imported instructions.
+- Prefer direct, testable instructions over commentary about intent.
+- Keep workspace commands inside the workspace skills (`isolated-workspace`, `cleanup-workspaces`), not duplicated in project policy files.
 
 ## Audience and ownership
 
-Write for developers who know the project's languages but not Redline. Explain warmup, indexing, and other project terms before use.
-
-`arch/` is the authoritative engineering-documentation source. Its VitePress site, navigation, search, and output are separate from `docs/`. Reuse pinned tools. Do not add npm projects or plugins merely to author documentation.
-
-Site setup, migration, deployment, and publication require separate approval. Preserve existing pages and incoming links until an approved migration supplies replacements. Maintain one authoritative explanation per topic.
-
-Distinguish implemented behavior, accepted designs, proposals, and historical evidence. Design approval does not prove implementation. Documentation cannot change runtime policy or authorize execution, tools, credentials, or publication.
-
-### Skill discovery
-
-Before proposing a skill solution in this project, including revisions to current drafts, search all five sources:
-
-- [https://github.com/mattpocock/skills/tree/main/skills](https://github.com/mattpocock/skills/tree/main/skills)
-- [https://github.com/obra/superpowers/tree/main/skills](https://github.com/obra/superpowers/tree/main/skills)
-- [https://github.com/cursor/plugins](https://github.com/cursor/plugins)
-- [https://github.com/vercel-labs/skills](https://github.com/vercel-labs/skills)
-- [https://github.com/affaan-m/ECC/tree/main/.agents/skills](https://github.com/affaan-m/ECC/tree/main/.agents/skills)
-
-Read relevant skill instructions, compare them with local capabilities, and explain what to reuse, adapt, or write anew. Report unavailable sources; do not treat an unsuccessful search as evidence that no suitable skill exists.
-
-## Architecture rules
-
-- Follow the [Agent Skills specification](https://agentskills.io/specification) for core skill fields. The `requires` convention below is an explicit project extension, not a standard or native harness feature. Preserve documented harness-specific fields where applicable.
-- Match each skill directory name to the `name` in its `SKILL.md` frontmatter.
-- Keep reusable assets independent of absolute machine paths and individual harnesses unless the coupling is explicit.
-- Keep detailed reusable workflows in skills. Keep only startup routing, project configuration, security boundaries, and owner authority in `AGENTS.md`.
-- Preserve security boundaries and required workflow gates when simplifying imported instructions.
-- Prefer direct, testable instructions over commentary about intent.
-- Do not duplicate workspace commands outside the workspace skills.
-
-## Plan the document set
-
-Before initial authoring or substantial restructuring:
-
-1. Inspect source, entrypoints, contracts, and relevant tests read-only. Trace actual calls and data flow. Issues and diagrams are not implementation evidence. Record unknowns.
-2. Propose a connected map listing each document's purpose, questions, type, covered code, execution paths, relationships, implementation status, and gaps.
-3. Obtain owner agreement before creating pages. Split by responsibilities and execution or failure boundaries, not one document per source file or a fixed HLD/LLD pair.
-4. Version revised design documents. Keep the latest version as the main page and identify the previous version when reporting changes.
-
-Use `arch/index.md` as the approved catalog linking overviews, component HLDs, LLDs, walkthroughs, and references. Before a catalog exists, keep the proposed map in the issue or approval proposal, without placeholder pages. Routine updates follow the approved catalog and scope.
+- **Write for contributors new to this skill collection.** Explain repository-specific concepts (categorized source layout versus flat target installs, `requires` versus catalog `prerequisites`, authored versus adapted versus upstream skills) before using them.
+- **Separate fact from proposal.** Label implemented behavior, accepted designs, and open proposals clearly. Design approval is not proof of implementation.
+- **Keep one source of truth.** Maintain one canonical explanation per topic and link to it instead of repeating it. `catalog/skill-catalog.yaml` is the single inventory for skills, groups, prerequisites, and legal records.
+- **Use the shared docs tool.** Follow VitePress (`docs/.vitepress/config.mjs`) declared in `AGENTS.md` without adding separate site setups or migrations unless approved. No `arch/` directory exists yet; keep proposed design maps in issues or PRs until an `arch/` document set is approved.
 
 ## Document contracts
 
-Apply relevant contracts and mark inapplicable subjects. Link canonical explanations instead of repeating them.
+When authoring design docs in `arch/` (or issue/PR design proposals), split docs by responsibility and failure boundary rather than one file per script or skill. Link `arch/index.md` to all active pages once created.
 
-- **HLDs.** Explain purpose, boundaries, responsibilities, dependencies, contracts, state ownership, control/data flow, external interactions, trust, failures, concurrency, and resource lifecycle. Link supporting LLDs and source. Attribute rationale to accepted decisions; distinguish observations and inferences.
-- **LLDs.** Identify modules, types, functions, callers, and callees. Explain inputs, outputs, preconditions, algorithms, branches, state transitions, side effects, configuration, budgets, concurrency, retries, deadlines, cancellation, cleanup, errors, and artifacts. Show execution order and transformations. Link the HLD, source, and tests. Comments and generated API documentation do not replace LLDs.
-- **Walkthroughs and diagrams.** Trace synthetic input through actual entrypoints, model/tool interactions, validation, outputs, and failures. Connect HLDs and LLDs. Distinguish control/data flow, conditions, concurrency, and failures. Verify graph relationships in source. Explain data changes; label illustrative output and unexecuted examples. Use available `archify` or `excalidraw` skills for diagrams; otherwise use MermaidJS.
-- **Prompts and context.** Identify sources, versions, assembly functions, message roles/order, injected context, tools, schemas, continuation, response processing, indexing, queries, and context selection. Distinguish templates, assembled requests, and provider serialization. Link authoritative prompts. Use sanitized synthetic examples, never credentials, private configuration, or reviewed source. Documentation does not authorize prompt/policy changes.
-- **Errors and status.** Identify origins, triggers, propagation, affected stages, retryability, stopping/continuing behavior, omissions, surviving artifacts, and user observations. Map diagnostics, file outcomes, run statuses, and CLI exits separately. Distinguish optional warnings, required failures, completed execution, and clean reviews. Verify against source/tests; never invent codes or infer success from absent findings.
+- **HLDs.** Purpose, boundaries, responsibilities, dependencies, state ownership, control and data flow, trust boundaries, failure modes, and resource lifecycle.
+- **LLDs.** Modules or skill components, public interfaces, inputs and outputs, state transitions, concurrency, retries, cleanup, errors, and links to source and tests.
+- **Walkthroughs and diagrams.** Trace a concrete input through real entrypoints, branches, and failures verified against source. Use `archify` or `excalidraw` when available, otherwise Mermaid.
+- **Prompts and instruction contracts.** Identify skill sources, `requires` load order, routing triggers, injected context, and tool or safety boundaries using sanitized synthetic examples, never credentials or private config.
+- **Errors and status.** Map error origins, propagation, retryability, stopping behavior, exit codes, and observable outcomes directly from source and tests.
 
-## Evidence and maintenance
+## Maintenance
 
-Follow `document-project`, `asd-ste100-technical`, and `unslop`. For VitePress configuration/build work, also read `.agents/skills/document-project/references/vitepress.md`.
-
-Identify the verified revision. Link behavior to source paths and symbols; use fixed revision links for historical evidence.
-
-For every implementation change, update affected pages and diagrams or explain why none is needed. Update catalog relationships, navigation, and owned links with component/document additions, moves, or removals. Preserve useful incoming URLs.
-
-Follow `VALIDATION.md` before validation/delivery. Report builds, source/diagram checks, executed examples, agent walkthroughs, and human testing separately. Rendering alone proves neither correctness nor understanding.
+- Follow `document-project`, `asd-ste100-technical`, and `unslop`.
+- Update affected design pages and diagrams with any architectural or catalog-contract change, or explain concretely why none is needed.
+- **Do not write unit tests for documentation prose.** Verify links, builds, and source accuracy per `VALIDATION.md`, never by writing unit tests for prose.
