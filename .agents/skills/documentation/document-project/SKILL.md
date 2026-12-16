@@ -21,9 +21,10 @@ For an internal-only change, give a concrete impact-based reason if no reader do
 
 ## 3. Write one usable path
 
-- **Lead with the outcome.** State the result and project-specific prerequisites first, including versions, environment, working directory, inputs, and credentials or permissions. Pick one recommended route, introduce alternatives only when the reader must choose, and keep architecture, maintenance, and release procedures out of first-use guides.
+- **Lead with the outcome.** For tutorials and how-to guides, state the result and project-specific prerequisites first, including versions, environment, working directory, inputs, and credentials or permissions. Pick one recommended route, introduce alternatives only when the reader must choose, and keep architecture, maintenance, and release procedures out of first-use guides.
 - **Walk one coherent example.** Name starting files and inputs, show copyable commands without shell prompts, and explain placeholders before use. Give one action per step in execution order, putting warnings before destructive, paid, or sensitive operations. Show an **observable** result after each step and state recovery for likely failures.
 - **Match the real workflow.** Prefer a supported installer or UI when appropriate, and document required terminal setup directly instead of skipping it or inventing a GUI.
+- **Cover reference and architecture pages.** For lookup and design pages, document verified contracts, boundaries, control and data flow, state ownership, and failure paths rather than inventing a tutorial example.
 
 When a guide lacks prerequisites, exact commands, expected results, or failure recovery, read [writing examples and scenario checks](references/examples.md).
 
@@ -35,7 +36,7 @@ For approved site setup, configuration, migration, or build work, read [VitePres
 
 ## 5. Walkthrough, verify, and stop
 
-Walk every changed guide from its stated start without relying on unwritten project knowledge. Check prerequisites, files, placeholders, actions, results, and recovery, and repair every gap you find. Run examples only with authorization and non-sensitive inputs, keep illustrative output separate from observed results, and keep traceability notes in the review record rather than adding citations beside every step.
+For task guides, walk every changed procedure from its stated start without relying on unwritten project knowledge. Check prerequisites, files, placeholders, actions, results, and recovery, and repair every gap you find. For reference and architecture pages, verify symbols, entrypoints, control and data flow, links, and diagrams against source. Run examples only with authorization and non-sensitive inputs, keep illustrative output separate from observed results, and keep traceability notes in the review record rather than adding citations beside every step.
 
 Run the site's build and link checks, and inspect navigation, moved links, and assets. A passing build proves neither working examples nor usability.
 

@@ -190,12 +190,12 @@ export const notes = {
     stop: "The external package and runtime/browser setup need approval. Upstream 3.3 may produce explainer pages for complex work by default; honor the user's selected mode and existing project rules. Do not change global agent rules during setup. A rendered HTML file alone is not proof that delivery and browser gates passed; visual inspection is a separate claim.",
   },
   excalidraw: {
-    when: "You want an editable Excalidraw scene with a PNG or SVG for a project structure, workflow, or component explanation.",
+    when: "You want an editable Excalidraw scene with paired light and dark SVGs for a project structure, workflow, or component explanation.",
     result:
-      "A rendered image, retained scene JSON, and the checks required by the local rendering workflow.",
+      "Paired light and dark SVGs, retained scene JSON, and the checks required by the local rendering workflow.",
     prompt:
-      "Use excalidraw to explain these components. Deliver the image first, retain the editable scene, and propose any missing local renderer or browser setup before installing it.",
-    stop: "The local rendering toolchain is a separate setup requirement. Do not deliver only diagram source when the requested artifact is an image, or silently substitute a remote renderer.",
+      "Use excalidraw to explain these components. Deliver paired light and dark SVGs first, retain the editable scene, and propose any missing local renderer or browser setup before installing it.",
+    stop: "The local rendering toolchain is a separate setup requirement. Do not deliver only diagram source when the requested artifact is an SVG diagram, or silently substitute a remote renderer.",
   },
   "background-agents-router": {
     when: "You want the parent to choose each worker’s model from a tier map.",

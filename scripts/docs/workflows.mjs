@@ -344,8 +344,9 @@ export const workflows = [
     id: "draw-with-excalidraw",
     title: "Deliver an editable image diagram",
     group: "documentation",
-    when: "A reader needs a PNG or SVG, with an editable scene for later changes.",
-    outcome: "An image-first delivery with retained scene JSON and the local workflow's checks.",
+    when: "A reader needs paired light and dark SVGs, with an editable scene for later changes.",
+    outcome:
+      "An SVG-first delivery with light and dark variants, retained scene JSON, and the local workflow's checks.",
     steps: [
       work("excalidraw", "Trace scoped relationships"),
       gate("excalidraw", "Approve missing renderer"),

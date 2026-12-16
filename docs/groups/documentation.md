@@ -34,9 +34,9 @@ Remove AI-generated prose patterns while preserving meaning.
 
 ## [`excalidraw`](/skills/excalidraw)
 
-Generate PNG or SVG diagrams with local Excalidraw rendering. Use for project structure, component relationships, workflows, or revisions to an existing diagram. Retain scene JSON as editable source and deliver images first.
+Generate paired light and dark SVG diagrams with local Excalidraw rendering and retain editable scene JSON.
 
-**Choose it when:** You want an editable Excalidraw scene with a PNG or SVG for a project structure, workflow, or component explanation.
+**Choose it when:** You want an editable Excalidraw scene with paired light and dark SVGs for a project structure, workflow, or component explanation.
 
 ## [`archify`](/skills/archify)
 
@@ -51,4 +51,4 @@ Create validated diagrams, explainers, stories, and source-backed Code Analysis 
 - [Keep a developer task usable](/workflows/maintain-task-based-docs) — Implementation changed first use, configuration, behavior, or maintenance instructions.
 - [Shorten a technical answer without losing meaning](/workflows/shorten-without-loss) — A useful answer is buried under repetition or generic framing.
 - [Explain relationships with interactive HTML](/workflows/explain-with-archify) — The reader needs to explore a workflow, architecture, dependency map, state model, or other supported structure.
-- [Deliver an editable image diagram](/workflows/draw-with-excalidraw) — A reader needs a PNG or SVG, with an editable scene for later changes.
+- [Deliver an editable image diagram](/workflows/draw-with-excalidraw) — A reader needs paired light and dark SVGs, with an editable scene for later changes.
