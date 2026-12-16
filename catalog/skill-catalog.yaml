@@ -444,7 +444,7 @@ skills:
         spdx: MIT
   excalidraw:
     kind: authored
-    description: "Generate PNG or SVG diagrams with local Excalidraw rendering. Use for project structure, component relationships, workflows, or revisions to an existing diagram. Retain scene JSON as editable source and deliver images first."
+    description: "Generate paired light and dark SVG diagrams with local Excalidraw rendering and retain editable scene JSON."
     source:
       type: local
       path: .agents/skills/documentation/excalidraw

@@ -4,15 +4,15 @@ title: "excalidraw"
 
 # excalidraw
 
-Generate PNG or SVG diagrams with local Excalidraw rendering. Use for project structure, component relationships, workflows, or revisions to an existing diagram. Retain scene JSON as editable source and deliver images first.
+Generate paired light and dark SVG diagrams with local Excalidraw rendering and retain editable scene JSON.
 
 **Group:** [Documentation](/groups/documentation) · **Availability:** Authored here · **Scope:** project
 
 ## When to choose it
 
-You want an editable Excalidraw scene with a PNG or SVG for a project structure, workflow, or component explanation.
+You want an editable Excalidraw scene with paired light and dark SVGs for a project structure, workflow, or component explanation.
 
-**Expected result:** A rendered image, retained scene JSON, and the checks required by the local rendering workflow.
+**Expected result:** Paired light and dark SVGs, retained scene JSON, and the checks required by the local rendering workflow.
 
 ## Install this skill
 
@@ -33,7 +33,7 @@ See [installation choices](/guide/install) for prerequisites and direct install 
 Load the installed skill in your harness, then adapt this request to your project. This is a prompt, not a shell command.
 
 ```text
-Use excalidraw to explain these components. Deliver the image first, retain the editable scene, and propose any missing local renderer or browser setup before installing it.
+Use excalidraw to explain these components. Deliver paired light and dark SVGs first, retain the editable scene, and propose any missing local renderer or browser setup before installing it.
 ```
 
 ## Requirements and boundaries
@@ -46,7 +46,7 @@ Resolve required instructions in their declared order before applying the skill.
 
 - Requires Node.js 22 or newer, the official @excalidraw/cli 0.3.0 package, and an installed Chrome, Chromium, Edge, or Firefox.
 
-The local rendering toolchain is a separate setup requirement. Do not deliver only diagram source when the requested artifact is an image, or silently substitute a remote renderer.
+The local rendering toolchain is a separate setup requirement. Do not deliver only diagram source when the requested artifact is an SVG diagram, or silently substitute a remote renderer.
 
 ## Source and harness support
 

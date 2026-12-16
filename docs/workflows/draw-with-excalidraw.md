@@ -6,9 +6,9 @@ title: "Deliver an editable image diagram"
 
 This is a focused procedure. For its place in a larger workflow, see [Supporting tools and additional workflows](/workflows/supporting-tools).
 
-A reader needs a PNG or SVG, with an editable scene for later changes.
+A reader needs paired light and dark SVGs, with an editable scene for later changes.
 
-**Finish with:** An image-first delivery with retained scene JSON and the local workflow's checks.
+**Finish with:** An SVG-first delivery with light and dark variants, retained scene JSON, and the local workflow's checks.
 
 ## Read the diagram
 
